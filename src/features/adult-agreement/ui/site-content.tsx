@@ -1,8 +1,9 @@
 "use client";
 
-import { ReactNode, useEffect, useState } from "react";
+import { ReactNode, useEffect, useSyncExternalStore } from "react";
 
 import { selectAgreementState, sessionSliceActions } from "@/entities/session";
+import { useClient, STORAGE_AGREEMENT_KEY } from "@/shared/lib";
 import { useAppSelector, useAppDispatch } from "@/shared/lib";
 import AdultAgreement from "./adult-agreement";
 
@@ -13,22 +14,17 @@ type SiteContentProps = {
 const SiteContent = ({ children }: SiteContentProps) => {
   const isAgree = useAppSelector(selectAgreementState);
   const dispatch = useAppDispatch();
-
-  const [isMounted, setIsMounted] = useState(false);
+  const isClient = useClient();
 
   useEffect(() => {
-    const storageAgree = localStorage.getItem("adultAgree");
+    const storageAgree = localStorage.getItem(STORAGE_AGREEMENT_KEY);
     if (storageAgree)
       dispatch(
         sessionSliceActions.setAgreementState(JSON.parse(`${storageAgree}`)),
       );
-    if (!storageAgree)
-      localStorage.setItem("adultAgree", JSON.stringify(isAgree));
+  }, [dispatch]);
 
-    queueMicrotask(() => setIsMounted(true)); // откладываем в микротаску для исключения потенциального каскада
-  }, [isAgree, dispatch]);
-
-  if (!isMounted) return null; // исключаем первый рендер до выполнения useEffect
+  if (!isClient) return null;
 
   if (!isAgree) return <AdultAgreement />;
 

@@ -4,9 +4,13 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect } from "react";
 
 import { selectAgreementState, sessionSliceActions } from "@/entities/session";
-import { useAppDispatch, useAppSelector } from "@/shared/lib";
-import { AppRoute } from "@/shared/lib";
-import { cn } from "@/shared/lib";
+import {
+  useAppDispatch,
+  useAppSelector,
+  AppRoute,
+  cn,
+  STORAGE_AGREEMENT_KEY,
+} from "@/shared/lib";
 import { Button } from "@/shared/ui";
 import { agreementImagePath } from "../lib";
 
@@ -51,11 +55,11 @@ const AdultAgreement = () => {
 
   const handleAcceptClick = () => {
     dispatch(sessionSliceActions.setAgreementState(true));
-    localStorage.setItem("adultAgree", JSON.stringify(true));
+    localStorage.setItem(STORAGE_AGREEMENT_KEY, JSON.stringify(true));
   };
 
   const handleDeniedClick = () => {
-    localStorage.setItem("adultAgree", JSON.stringify(false));
+    localStorage.setItem(STORAGE_AGREEMENT_KEY, JSON.stringify(false));
     router.push(AppRoute.NotFound);
   };
 

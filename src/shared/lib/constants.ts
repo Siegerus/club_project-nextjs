@@ -11,8 +11,6 @@ export const LoadingStatus = {
   Failed: "Failed",
 } as const;
 
-export const requestTimeout = 5000;
-
 export const APIRoute = {
   Login: "/login",
   Logout: "/logout",
@@ -29,3 +27,7 @@ export const UserMessage = {
   LoadingError: "Ошибка загрузки данных...",
   EmptyData: "Нет актуальных данных...",
 } as const;
+
+export const requestTimeout = 5000;
+
+export const STORAGE_AGREEMENT_KEY = "adult-agree";
