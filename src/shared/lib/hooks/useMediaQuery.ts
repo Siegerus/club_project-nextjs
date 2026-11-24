@@ -1,26 +1,69 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore, useCallback } from "react";
 
-export const useMediaQuery = (query: string): boolean => {
-  const [matches, setMatches] = useState<boolean>(false);
+const useMediaQuery = (query: string): boolean => {
+  const subscribe = useCallback(
+    (cb: () => void) => {
+      const matchQueryList = window.matchMedia(query);
 
-  useEffect(() => {
-    if (typeof window === "undefined") return;
+      matchQueryList.addEventListener("change", cb);
 
-    const media = window.matchMedia(query);
-    queueMicrotask(() => setMatches(media.matches));
-
-    const handleWindowResize = (e: MediaQueryListEvent) => {
-      setMatches(e.matches);
-    };
-
-    media.addEventListener("change", handleWindowResize);
-
-    return () => {
-      media.removeEventListener("change", handleWindowResize);
-    };
-  }, [query]);
+      return () => {
+        matchQueryList.removeEventListener("change", cb);
+      };
+    },
+    [query],
+  );
+  const matches = useSyncExternalStore(
+    subscribe,
+    () => window.matchMedia(query).matches,
+    () => false,
+  );
 
   return matches;
 };
+
+export default useMediaQuery;
+
+// "use client";
+
+// import { useCallback, useSyncExternalStore } from "react";
+
+// export const useMediaQuery = (query: string): boolean => {
+//   const subscribe = useCallback(
+//     (cb: () => void) => {
+//       const mql = window.matchMedia(query);
+//       mql.addEventListener("change", cb);
+//       return () => mql.removeEventListener("change", cb);
+//     },
+//     [query],
+//   );
+
+//   return useSyncExternalStore(
+//     subscribe,
+//     () => window.matchMedia(query).matches,
+//     () => false,
+//   );
+// };
+
+// "use client";
+
+// import { useCallback, useSyncExternalStore } from "react";
+
+// export const useMediaQuery = (query: string): boolean => {
+//   const subscribe = useCallback(
+//     (cb: () => void) => {
+//       const mql = window.matchMedia(query);
+//       mql.addEventListener("change", cb);
+//       return () => mql.removeEventListener("change", cb);
+//     },
+//     [query],
+//   );
+
+//   return useSyncExternalStore(
+//     subscribe,
+//     () => window.matchMedia(query).matches,
+//     () => false,
+//   );
+// };

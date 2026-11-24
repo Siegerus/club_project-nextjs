@@ -1,6 +1,6 @@
 import { KeyboardEvent, RefObject } from "react";
 
-export const useTabKeys = (
+const useTabKeys = (
   refs: RefObject<HTMLButtonElement[]>,
   setCallback: (index: number) => void,
 ) => {
@@ -38,3 +38,5 @@ export const useTabKeys = (
   };
   return handleKeyDown;
 };
+
+export default useTabKeys;

@@ -6,6 +6,7 @@ export {
   useAppSelector,
   useMediaQuery,
   useTabKeys,
+  useClient,
   type RootState,
   type AppDispatch,
 } from "./hooks/";

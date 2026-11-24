@@ -12,7 +12,7 @@ export const timeConfigs: TimeUnit[] = [
   { id: "seconds", label: "секунд" },
 ];
 
-export const initialTimeValues: TimeValue = {
+export const zeroTimeValues: TimeValue = {
   days: "00",
   hours: "00",
   minutes: "00",

@@ -5,5 +5,6 @@ export {
   type RootState,
   type AppDispatch,
 } from "./useAppStore";
-export { useMediaQuery } from "./useMediaQuery";
-export { useTabKeys } from "./useTabKeys";
+export { default as useMediaQuery } from "./useMediaQuery";
+export { default as useTabKeys } from "./useTabKeys";
+export { default as useClient } from "./useClient";
