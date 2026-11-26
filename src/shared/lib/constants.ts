@@ -2,6 +2,7 @@ export const SliceNameSpace = {
   Session: "session",
   Event: "events",
   Comments: "comments",
+  User: "user",
 } as const;
 
 export const LoadingStatus = {
@@ -14,7 +15,7 @@ export const LoadingStatus = {
 export const AuthStatus = {
   Unknown: "Unknown",
   Auth: "Auth",
-  NoAuth: "Auth",
+  NoAuth: "NoAuth",
 };
 
 export const APIRoute = {
