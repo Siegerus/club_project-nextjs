@@ -3,16 +3,10 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect } from "react";
 
-import { selectAgreementState, sessionSliceActions } from "@/entities/session";
-import {
-  useAppDispatch,
-  useAppSelector,
-  AppRoute,
-  cn,
-  STORAGE_AGREEMENT_KEY,
-} from "@/shared/lib";
+import { sessionSliceActions } from "@/entities/session";
+import { useAppDispatch, AppRoute, cn } from "@/shared/lib";
 import { Button } from "@/shared/ui";
-import { agreementImagePath } from "../lib";
+import { agreementImagePath, setAgreementCookie } from "../lib";
 
 import {
   adultAgreementTitle,
@@ -51,23 +45,22 @@ const bgStyle = {
 const AdultAgreement = () => {
   const router = useRouter();
   const dispatch = useAppDispatch();
-  const isAgree = useAppSelector(selectAgreementState);
 
   const handleAcceptClick = () => {
     dispatch(sessionSliceActions.setAgreementState(true));
-    localStorage.setItem(STORAGE_AGREEMENT_KEY, JSON.stringify(true));
+    setAgreementCookie(true);
   };
 
-  const handleDeniedClick = () => {
-    localStorage.setItem(STORAGE_AGREEMENT_KEY, JSON.stringify(false));
+  const handleDenied = useCallback(() => {
+    setAgreementCookie(false);
     router.push(AppRoute.NotFound);
-  };
+  }, [router]);
 
   const handleDeniedKeydown = useCallback(
     (e: KeyboardEvent) => {
-      if (e.key === "Escape") router.push(AppRoute.NotFound);
+      if (e.key === "Escape") handleDenied();
     },
-    [router],
+    [handleDenied],
   );
 
   useEffect(() => {
@@ -75,9 +68,8 @@ const AdultAgreement = () => {
     return () => {
       document.removeEventListener("keydown", handleDeniedKeydown);
     };
-  }, [isAgree, handleDeniedKeydown]);
+  }, [handleDeniedKeydown]);
 
-  if (isAgree) return null;
   return (
     <div className={styles.root} style={bgStyle}>
       <div className={styles.wrapper}>
@@ -100,7 +92,7 @@ const AdultAgreement = () => {
           </Button>
           <Button
             className={styles.button}
-            onClick={handleDeniedClick}
+            onClick={handleDenied}
             variant="no-bg"
           >
             <span>{deniedText}</span>

@@ -1,34 +1,27 @@
 "use client";
 
-import { ReactNode, useEffect, useSyncExternalStore } from "react";
+import { ReactNode, useEffect } from "react";
 
 import { selectAgreementState, sessionSliceActions } from "@/entities/session";
-import { useClient, STORAGE_AGREEMENT_KEY } from "@/shared/lib";
 import { useAppSelector, useAppDispatch } from "@/shared/lib";
 import AdultAgreement from "./adult-agreement";
 
 type SiteContentProps = {
   children: ReactNode;
+  initialAgreeValue: boolean;
 };
 
-const SiteContent = ({ children }: SiteContentProps) => {
+const SiteContent = ({ children, initialAgreeValue }: SiteContentProps) => {
   const isAgree = useAppSelector(selectAgreementState);
   const dispatch = useAppDispatch();
-  const isClient = useClient();
 
   useEffect(() => {
-    const storageAgree = localStorage.getItem(STORAGE_AGREEMENT_KEY);
-    if (storageAgree)
-      dispatch(
-        sessionSliceActions.setAgreementState(JSON.parse(`${storageAgree}`)),
-      );
-  }, [dispatch]);
+    dispatch(sessionSliceActions.setAgreementState(initialAgreeValue));
+  }, [dispatch, initialAgreeValue]);
 
-  if (!isClient) return null;
+  if (isAgree || initialAgreeValue) return children;
 
-  if (!isAgree) return <AdultAgreement />;
-
-  return children;
+  return <AdultAgreement />;
 };
 
 export default SiteContent;
