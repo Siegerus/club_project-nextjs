@@ -11,6 +11,12 @@ export const LoadingStatus = {
   Failed: "Failed",
 } as const;
 
+export const AuthStatus = {
+  Unknown: "Unknown",
+  Auth: "Auth",
+  NoAuth: "Auth",
+};
+
 export const APIRoute = {
   Login: "/login",
   Logout: "/logout",
