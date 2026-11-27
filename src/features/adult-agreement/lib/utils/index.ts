@@ -1,1 +1,1 @@
-export { getAgreementCookie, setAgreementCookie } from "./agreement-cookie";
+export { getAgreementCookie } from "./agreement-cookie";

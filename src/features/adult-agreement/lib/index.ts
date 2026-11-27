@@ -1,2 +1,2 @@
 export * from "./constants";
-export { getAgreementCookie, setAgreementCookie } from "./utils";
+export { getAgreementCookie } from "./utils";

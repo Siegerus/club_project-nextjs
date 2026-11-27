@@ -1,11 +1,4 @@
-import {
-  ADULT_AGREEMENT_COOKIE_KEY,
-  ADULT_AGREEMENT_COOKIE_MAX_AGE,
-} from "@/shared/lib/constants";
-
-export const setAgreementCookie = (value: boolean) => {
-  document.cookie = `${ADULT_AGREEMENT_COOKIE_KEY}=${encodeURIComponent(String(value))}; path=/; max-age=${ADULT_AGREEMENT_COOKIE_MAX_AGE}; samesite=lax; secure;`;
-};
+import { ADULT_AGREEMENT_COOKIE_KEY } from "@/shared/lib/constants";
 
 export const getAgreementCookie = (): boolean | null => {
   if (typeof document === "undefined") return null;

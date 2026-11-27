@@ -4,9 +4,16 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect } from "react";
 
 import { sessionSliceActions } from "@/entities/session";
-import { useAppDispatch, AppRoute, cn } from "@/shared/lib";
+import {
+  useAppDispatch,
+  AppRoute,
+  cn,
+  setCookie,
+  ADULT_AGREEMENT_COOKIE_KEY,
+  ADULT_AGREEMENT_COOKIE_MAX_AGE,
+} from "@/shared/lib";
 import { Button } from "@/shared/ui";
-import { agreementImagePath, setAgreementCookie } from "../lib";
+import { agreementImagePath } from "../lib";
 
 import {
   adultAgreementTitle,
@@ -48,11 +55,15 @@ const AdultAgreement = () => {
 
   const handleAcceptClick = () => {
     dispatch(sessionSliceActions.setAgreementState(true));
-    setAgreementCookie(true);
+    setCookie(ADULT_AGREEMENT_COOKIE_KEY, "true", {
+      maxAge: ADULT_AGREEMENT_COOKIE_MAX_AGE,
+    });
   };
 
   const handleDenied = useCallback(() => {
-    setAgreementCookie(false);
+    setCookie(ADULT_AGREEMENT_COOKIE_KEY, "false", {
+      maxAge: ADULT_AGREEMENT_COOKIE_MAX_AGE,
+    });
     router.push(AppRoute.NotFound);
   }, [router]);
 
