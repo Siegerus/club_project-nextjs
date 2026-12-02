@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import { AppRoute, cn } from "@/shared/lib";
+import { AppRoute, cn, AuthStatus } from "@/shared/lib";
 import { Button, LinkButton } from "@/shared/ui";
 import { Logo } from "@/shared/ui";
 import { headerButtonText } from "../lib";
@@ -22,7 +22,7 @@ const styles = {
     "rounded-full bg-main-bg md:bg-transparent",
   ),
   button: buttonCommon,
-  buttonSpan: "tracking-tight",
+  buttonSpan: "tracking-tight text-xl",
   accountButton: cn(
     buttonCommon,
     "max-w-[210px] min-w-[unset] 2xl:min-w-[unset] 3xl:max-w-[210px] 3xl:min-w-[unset] 2xl:py-[14px] 2xl:pr-[24px] 2xl:pl-[14px]",
@@ -39,36 +39,41 @@ const Header = () => {
         <div className={styles.inner}>
           <Logo />
           <NavMenu />
-
-          <CheckAuth>
-            {/* <LinkButton path={AppRoute.Authorization} className={styles.button}>
-            <span className={styles.buttonSpan}>{headerButtonText}</span>
-          </LinkButton> */}
-            <Button className={styles.accountButton}>
-              <div className={styles.accountInner}>
-                <div className={styles.accountAvatar}>
-                  <Image
-                    className="w-full h-full rounded-full"
-                    width={40}
-                    height={40}
-                    src="/"
-                    alt=""
-                  />
+          <CheckAuth
+            authNodeSlot={
+              <Button className={styles.accountButton}>
+                <div className={styles.accountInner}>
+                  <div className={styles.accountAvatar}>
+                    <Image
+                      className="w-full h-full rounded-full"
+                      width={40}
+                      height={40}
+                      src="/"
+                      alt=""
+                    />
+                  </div>
+                  <span className={styles.buttonSpan}>Аккаунт</span>
+                  <div className={styles.accountIcon}>
+                    <Image
+                      className="w-full h-full"
+                      width={16}
+                      height={18}
+                      src="/icons/nav-account-arrow.svg"
+                      alt=""
+                    />
+                  </div>
                 </div>
-                <span className={(styles.buttonSpan, "text-xl")}>Аккаунт</span>
-                <div className={styles.accountIcon}>
-                  <Image
-                    className="w-full h-full"
-                    width={16}
-                    height={18}
-                    src="/icons/nav-account-arrow.svg"
-                    alt=""
-                  />
-                </div>
-              </div>
-            </Button>
-          </CheckAuth>
-
+              </Button>
+            }
+            noAuthNodeSlot={
+              <LinkButton
+                path={AppRoute.Authorization}
+                className={styles.button}
+              >
+                <span className={styles.buttonSpan}>{headerButtonText}</span>
+              </LinkButton>
+            }
+          ></CheckAuth>
           <MobileMenuToggle />
         </div>
         <NavMenu tablet />

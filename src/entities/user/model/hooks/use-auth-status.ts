@@ -1,16 +1,25 @@
 import { useEffect } from "react";
 import { useAppDispatch, useAppSelector } from "@/shared/lib";
-import { selectAuthStatus } from "../user-slice";
+import {
+  selectAuthStatus,
+  selectUserError,
+  selectUserLoadingStatus,
+  userSliceActions,
+} from "../user-slice";
 
 export const useAuthStatus = () => {
   const dispatch = useAppDispatch();
   const status = useAppSelector(selectAuthStatus);
+  const errorText = useAppSelector(selectUserError);
+  const loadingStatus = useAppSelector(selectUserLoadingStatus);
 
-  // useEffect(() => {
-  //   if (!user) {
-  //     dispatch(getUser());
-  //   }
-  // }, [dispatch, user]);
+  useEffect(() => {
+    dispatch(userSliceActions.getUserToken());
+  }, [dispatch]);
 
-  // return { user, isLoading };
+  const reload = () => {
+    dispatch(userSliceActions.getUserToken());
+  };
+
+  return { status, errorText, loadingStatus, reload };
 };

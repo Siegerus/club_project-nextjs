@@ -1,1 +1,1 @@
-export { userSlice } from "./model";
+export { userSlice, useAuthStatus } from "./model";

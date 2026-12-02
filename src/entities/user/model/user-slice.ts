@@ -1,4 +1,4 @@
-import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { createSlice } from "@reduxjs/toolkit";
 
 import { SliceNameSpace, LoadingStatus, AuthStatus } from "@/shared/lib";
 import { getUserToken } from "./get-user-token";
@@ -12,7 +12,7 @@ type UserState = {
 
 const initialUserState: UserState = {
   userToken: null,
-  userAuthStatus: AuthStatus.NoAuth,
+  userAuthStatus: AuthStatus.Auth,
   userLoadingStatus: LoadingStatus.Idle,
   userError: null,
 };
@@ -44,6 +44,12 @@ const userSlice = createSlice({
     selectUserError: (state) => state.userError,
   },
 });
+
+export const userSliceActions = {
+  ...userSlice.actions,
+  getUserToken,
+};
+
 export const {
   selectAuthStatus,
   selectUserToken,
