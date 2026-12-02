@@ -1,10 +1,9 @@
 import Image from "next/image";
 
-import { AppRoute, cn, AuthStatus } from "@/shared/lib";
-import { Button, LinkButton } from "@/shared/ui";
-import { Logo } from "@/shared/ui";
+import { CheckAuth } from "@/entities/user";
+import { AppRoute, cn } from "@/shared/lib";
+import { Button, LinkButton, Logo } from "@/shared/ui";
 import { headerButtonText } from "../lib";
-import CheckAuth from "./check-auth";
 import MobileMenuToggle from "./mobile-menu-toggle";
 import NavMenu from "./nav-menu";
 

@@ -2,13 +2,13 @@
 
 import { useEffect } from "react";
 
+import { useAppDispatch, useAppSelector } from "@/shared/lib";
 import {
   eventSliceActions,
   selectActiveEvent,
   selectActiveEventError,
   selectActiveEventLoadingStatus,
 } from "../event-slice";
-import { useAppDispatch, useAppSelector } from "@/shared/lib";
 
 export const useActiveEvent = (eventId: string) => {
   const dispatch = useAppDispatch();
