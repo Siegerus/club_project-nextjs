@@ -4,6 +4,7 @@ import { AppRoute, cn } from "@/shared/lib";
 import { Button, LinkButton } from "@/shared/ui";
 import { Logo } from "@/shared/ui";
 import { headerButtonText } from "../lib";
+import CheckAuth from "./check-auth";
 import MobileMenuToggle from "./mobile-menu-toggle";
 import NavMenu from "./nav-menu";
 
@@ -39,33 +40,35 @@ const Header = () => {
           <Logo />
           <NavMenu />
 
-          {/* <LinkButton path={AppRoute.Authorization} className={styles.button}>
+          <CheckAuth>
+            {/* <LinkButton path={AppRoute.Authorization} className={styles.button}>
             <span className={styles.buttonSpan}>{headerButtonText}</span>
           </LinkButton> */}
+            <Button className={styles.accountButton}>
+              <div className={styles.accountInner}>
+                <div className={styles.accountAvatar}>
+                  <Image
+                    className="w-full h-full rounded-full"
+                    width={40}
+                    height={40}
+                    src="/"
+                    alt=""
+                  />
+                </div>
+                <span className={(styles.buttonSpan, "text-xl")}>Аккаунт</span>
+                <div className={styles.accountIcon}>
+                  <Image
+                    className="w-full h-full"
+                    width={16}
+                    height={18}
+                    src="/icons/nav-account-arrow.svg"
+                    alt=""
+                  />
+                </div>
+              </div>
+            </Button>
+          </CheckAuth>
 
-          <Button className={styles.accountButton}>
-            <div className={styles.accountInner}>
-              <div className={styles.accountAvatar}>
-                <Image
-                  className="w-full h-full rounded-full"
-                  width={40}
-                  height={40}
-                  src=""
-                  alt=""
-                />
-              </div>
-              <span className={(styles.buttonSpan, "text-xl")}>Аккаунт</span>
-              <div className={styles.accountIcon}>
-                <Image
-                  className="w-full h-full"
-                  width={16}
-                  height={18}
-                  src="/icons/nav-account-arrow.svg"
-                  alt=""
-                />
-              </div>
-            </div>
-          </Button>
           <MobileMenuToggle />
         </div>
         <NavMenu tablet />

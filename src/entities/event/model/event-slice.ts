@@ -25,7 +25,7 @@ export const eventSliceInitial: EventSlice = {
   activeEventError: null,
 };
 
-export const eventSlice = createSlice({
+const eventSlice = createSlice({
   name: SliceNameSpace.Event,
   initialState: eventSliceInitial,
   reducers: {

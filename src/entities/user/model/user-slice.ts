@@ -17,7 +17,7 @@ const initialUserState: UserState = {
   userError: null,
 };
 
-export const userSlice = createSlice({
+const userSlice = createSlice({
   name: SliceNameSpace.User,
   initialState: initialUserState,
   reducers: {},
@@ -37,4 +37,18 @@ export const userSlice = createSlice({
       state.userLoadingStatus = LoadingStatus.Failed;
     });
   },
+  selectors: {
+    selectAuthStatus: (state) => state.userAuthStatus,
+    selectUserToken: (state) => state.userToken,
+    selectUserLoadingStatus: (state) => state.userLoadingStatus,
+    selectUserError: (state) => state.userError,
+  },
 });
+export const {
+  selectAuthStatus,
+  selectUserToken,
+  selectUserLoadingStatus,
+  selectUserError,
+} = userSlice.selectors;
+
+export default userSlice;
