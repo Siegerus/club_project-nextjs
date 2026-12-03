@@ -2,9 +2,12 @@ import Image from "next/image";
 
 import { cn } from "@/shared/lib";
 
+type AccountMenuProps = {
+  wrapperClass?: string;
+};
+
 const styles = {
   root: cn(
-    "absolute right-0 top-full z-30 mt-5 md:mt-[35px]",
     "flex w-[407px] max-w-[calc(100vw_-_40px)] flex-col gap-[30px] md:gap-10",
     "rounded-base bg-main-bg p-5",
     "backdrop-blur-[72px]",
@@ -30,9 +33,13 @@ const styles = {
   ),
 };
 
-const AccountMenu = () => {
+const AccountMenu = ({ wrapperClass }: AccountMenuProps) => {
   return (
-    <div className={styles.root} role="dialog" aria-label="Меню аккаунта">
+    <div
+      className={cn(styles.root, wrapperClass)}
+      role="dialog"
+      aria-label="Меню аккаунта"
+    >
       <div className={styles.info}>
         <Image
           className={styles.avatar}

@@ -3,21 +3,25 @@
 import Image from "next/image";
 import { useState } from "react";
 
-import { cn } from "@/shared/lib";
 import { Button } from "@/shared/ui";
 import AccountMenu from "./account-menu";
+
 type OpenAccountMenuProps = {
-  buttonClass: string;
+  buttonClass?: string;
+  accountMenuClass?: string;
 };
 
 const styles = {
-  accountInner: "",
-  accountAvatar: "",
-  buttonText: "",
-  accountIcon: "",
+  innerWrapper: "flex items-center justify-between w-full",
+  buttonAvatar: "w-[40px] h-[40px]  rounded-full bg-main-bg",
+  buttonText: "tracking-tight text-xl",
+  buttonIcon: "w-[16px] h-[18px]",
 };
 
-const OpenAccountMenu = ({ buttonClass }: OpenAccountMenuProps) => {
+const OpenAccountMenu = ({
+  buttonClass,
+  accountMenuClass,
+}: OpenAccountMenuProps) => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
 
   const handleButtonClick = () => {
@@ -27,8 +31,8 @@ const OpenAccountMenu = ({ buttonClass }: OpenAccountMenuProps) => {
   return (
     <>
       <Button className={buttonClass} onClick={handleButtonClick}>
-        <div className={styles.accountInner}>
-          <div className={styles.accountAvatar}>
+        <div className={styles.innerWrapper}>
+          <div className={styles.buttonAvatar}>
             <Image
               className="w-full h-full rounded-full"
               width={40}
@@ -38,7 +42,7 @@ const OpenAccountMenu = ({ buttonClass }: OpenAccountMenuProps) => {
             />
           </div>
           <span className={styles.buttonText}>Аккаунт</span>
-          <div className={styles.accountIcon}>
+          <div className={styles.buttonIcon}>
             <Image
               className="w-full h-full"
               width={16}
@@ -49,7 +53,7 @@ const OpenAccountMenu = ({ buttonClass }: OpenAccountMenuProps) => {
           </div>
         </div>
       </Button>
-      {isOpen && <AccountMenu />}
+      {isOpen && <AccountMenu wrapperClass={accountMenuClass} />}
     </>
   );
 };

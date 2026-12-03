@@ -15,21 +15,19 @@ const buttonCommon = cn(
 const styles = {
   header: "w-[100%] pt-[30px] pb-[10px] md:py-0",
   inner: cn(
-    "flex justify-between items-center min-h-[53.3px]",
+    "relative flex justify-between items-center min-h-[53.3px]",
     "p-[14px] md:p-0 md:pt-[40px] 2xl:pt-[20px]",
     "rounded-full bg-main-bg md:bg-transparent",
   ),
   button: buttonCommon,
-  buttonSpan: "tracking-tight text-xl",
+  buttonText: "tracking-tight text-xl",
   accountButton: cn(
     buttonCommon,
     "max-w-[210px] min-w-[unset] 2xl:min-w-[unset] 3xl:max-w-[210px] 3xl:min-w-[unset] 2xl:py-[14px] 2xl:pr-[24px] 2xl:pl-[14px]",
   ),
-  accountInner: "flex items-center justify-between w-full",
-  accountIcon: "w-[16px] h-[18px]",
-  accountAvatar: "w-[40px] h-[40px]  rounded-full bg-main-bg",
-};
 
+  accountMenu: "absolute right-0 top-full z-30 mt-[40px] md:mt-[35px]",
+};
 const Header = () => {
   return (
     <header className={styles.header}>
@@ -39,23 +37,23 @@ const Header = () => {
           <NavMenu />
           <CheckAuth
             authNodeSlot={
-              <OpenAccountMenu buttonClass={styles.accountButton} />
+              <OpenAccountMenu
+                buttonClass={styles.accountButton}
+                accountMenuClass={styles.accountMenu}
+              />
             }
             noAuthNodeSlot={
               <LinkButton
                 path={AppRoute.Authorization}
                 className={styles.button}
               >
-                <span className={styles.buttonSpan}>{headerButtonText}</span>
+                <span className={styles.buttonText}>{headerButtonText}</span>
               </LinkButton>
             }
           />
           <MobileMenuToggle />
         </div>
         <NavMenu tablet />
-        {/* <div className="relative">
-          <AccountMenu />
-        </div> */}
       </div>
     </header>
   );
