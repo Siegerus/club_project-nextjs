@@ -10,8 +10,8 @@ type AccountMenuProps = {
 
 const styles = {
   root: cn(
-    "flex w-[407px] max-w-[calc(100vw_-_40px)] flex-col gap-[30px] md:gap-10",
-    "rounded-base bg-main-bg p-5",
+    "flex w-full md:w-[407px] max-w-[calc(100vw_-_40px)] flex-col gap-[40px] md:gap-10",
+    "rounded-small md:rounded-base bg-main-bg p-5",
     "backdrop-blur-[72px]",
   ),
   info: cn("flex items-center gap-[14px]", "pb-5 border-b-2 border-white/10"),
@@ -24,8 +24,8 @@ const styles = {
   menuItemBetween: "flex items-center justify-between gap-3 text-white",
   menuItemGroup: "flex items-center gap-3",
   icon: "w-6 h-6 shrink-0",
-  menuText: "text-lg xl:text-xl leading-middle",
-  balance: "text-lg xl:text-xl leading-middle text-white-70",
+  menuText: "text-lg xl:text-xl leading-large",
+  balance: "text-lg xl:text-xl leading-large text-white-70",
   logout: cn(
     "flex items-center justify-center w-full",
     "px-5 md:px-[50px] pt-[14px] pb-[16px]",

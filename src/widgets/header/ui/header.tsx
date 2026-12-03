@@ -23,11 +23,12 @@ const styles = {
   buttonText: "tracking-tight",
   accountButton: cn(
     buttonCommon,
-    "max-w-[181px] lg:max-w-[210px] min-w-[unset] lg:min-w-[unset] xl:min-w-[unset] 2xl:min-w-[unset] 3xl:max-w-[210px] 3xl:min-w-[unset] ",
-    "p-0 md:pt-[14px] md:pr-[24px] md:pb-[16px] md:pl-[14px] xl:py-[14px] xl:pr-[24px] xl:pl-[14px] 2xl:py-[14px] 2xl:pr-[24px] 2xl:pl-[14px]",
+    "block w-auto md:w-[197px] 2xl:w-[197px] md:max-w-[181px] lg:max-w-[210px] min-w-[unset] lg:min-w-[unset] xl:min-w-[unset] 2xl:min-w-[unset] 3xl:max-w-[210px] 3xl:min-w-[unset] ",
+    "mr-[20px] md:mr-0 p-0 md:pt-[14px] md:pr-[24px] md:pb-[16px] md:pl-[14px] xl:py-[14px] xl:pr-[24px] xl:pl-[14px] 2xl:py-[14px] 2xl:pr-[24px] 2xl:pl-[14px]",
   ),
 
-  accountMenu: "absolute right-0 top-full z-30 mt-[40px]",
+  accountMenu:
+    "absolute right-0 top-full z-30 mt-[10px] md:mt-[125px] xl:mt-[40px]",
 };
 const Header = () => {
   return (
@@ -36,23 +37,25 @@ const Header = () => {
         <div className={styles.inner}>
           <Logo />
           <NavMenu />
-          <CheckAuth
-            authNodeSlot={
-              <OpenAccountMenu
-                buttonClass={styles.accountButton}
-                accountMenuClass={styles.accountMenu}
-              />
-            }
-            noAuthNodeSlot={
-              <LinkButton
-                path={AppRoute.Authorization}
-                className={styles.button}
-              >
-                <span className={styles.buttonText}>{headerButtonText}</span>
-              </LinkButton>
-            }
-          />
-          <MobileMenuToggle />
+          <div className="flex items-center">
+            <CheckAuth
+              authNodeSlot={
+                <OpenAccountMenu
+                  buttonClass={styles.accountButton}
+                  accountMenuClass={styles.accountMenu}
+                />
+              }
+              noAuthNodeSlot={
+                <LinkButton
+                  path={AppRoute.Authorization}
+                  className={styles.button}
+                >
+                  <span className={styles.buttonText}>{headerButtonText}</span>
+                </LinkButton>
+              }
+            />
+            <MobileMenuToggle />
+          </div>
         </div>
         <NavMenu tablet />
       </div>

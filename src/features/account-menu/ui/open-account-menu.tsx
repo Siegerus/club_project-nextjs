@@ -13,7 +13,8 @@ type OpenAccountMenuProps = {
 
 const styles = {
   innerWrapper: "flex items-center justify-between w-full",
-  buttonAvatar: "w-[40px] h-[40px]  rounded-full bg-main-bg",
+  buttonAvatar:
+    "w-[24px] h-[24px] md:w-[40px] md:h-[40px] rounded-full bg-main-bg",
   buttonText: "hidden md:inline tracking-tight text-base lg:text-xl",
   buttonIcon: "hidden md:block w-[16px] h-[18px]",
 };
