@@ -1,6 +1,6 @@
+import { motion } from "framer-motion";
 import Image from "next/image";
 import { RefObject } from "react";
-
 import { cn } from "@/shared/lib";
 
 type AccountMenuProps = {
@@ -37,7 +37,10 @@ const styles = {
 
 const AccountMenu = ({ wrapperClass, modalRootRef }: AccountMenuProps) => {
   return (
-    <div
+    <motion.div
+      initial={{ opacity: 0, y: -20 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -20 }}
       ref={modalRootRef}
       className={cn(styles.root, wrapperClass)}
       role="dialog"
@@ -102,7 +105,7 @@ const AccountMenu = ({ wrapperClass, modalRootRef }: AccountMenuProps) => {
       <button className={styles.logout} type="button">
         Выйти
       </button>
-    </div>
+    </motion.div>
   );
 };
 

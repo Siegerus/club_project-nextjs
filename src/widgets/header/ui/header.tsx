@@ -27,8 +27,9 @@ const styles = {
     "mr-[20px] md:mr-0 p-0 md:pt-[14px] md:pr-[24px] md:pb-[16px] md:pl-[14px] xl:py-[14px] xl:pr-[24px] xl:pl-[14px] 2xl:py-[14px] 2xl:pr-[24px] 2xl:pl-[14px]",
   ),
 
+  /* [calc(100vw_-_40px)] */
   accountMenu:
-    "absolute right-0 top-full z-30 mt-[10px] md:mt-[125px] xl:mt-[40px]",
+    "z-30 absolute right-0 top-[calc(100%_+_10px)] md:top-[calc(100%_+_125px)] xl:top-[calc(100%_+_40px)]",
 };
 const Header = () => {
   return (

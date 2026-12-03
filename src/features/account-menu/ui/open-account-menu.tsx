@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatePresence } from "framer-motion";
 import Image from "next/image";
 
 import { useModal } from "@/shared/lib";
@@ -59,12 +60,14 @@ const OpenAccountMenu = ({
           </div>
         </div>
       </Button>
-      {isModalOpen && (
-        <AccountMenu
-          wrapperClass={accountMenuClass}
-          modalRootRef={modalRootRef}
-        />
-      )}
+      <AnimatePresence>
+        {isModalOpen && (
+          <AccountMenu
+            wrapperClass={accountMenuClass}
+            modalRootRef={modalRootRef}
+          />
+        )}
+      </AnimatePresence>
     </>
   );
 };
