@@ -1,10 +1,100 @@
-type AccountMenuProps = {};
+import Image from "next/image";
 
-const AccountMenu = (props: AccountMenuProps) => {
+import { cn } from "@/shared/lib";
+
+const styles = {
+  root: cn(
+    "absolute right-0 top-full z-30 mt-5 md:mt-[35px]",
+    "flex w-[407px] max-w-[calc(100vw_-_40px)] flex-col gap-[30px] md:gap-10",
+    "rounded-base bg-main-bg p-5",
+    "backdrop-blur-[72px]",
+  ),
+  info: cn("flex items-center gap-[14px]", "pb-5 border-b-2 border-white/10"),
+  avatar: "w-10 h-10 shrink-0 rounded-full object-cover",
+  userInfo: "flex flex-col justify-center",
+  userName: "text-lg xl:text-xl leading-main text-white",
+  userEmail: "text-lg xl:text-xl leading-main text-white-70",
+  menu: "flex flex-col gap-[30px]",
+  menuItem: "flex items-center gap-3 text-white",
+  menuItemBetween: "flex items-center justify-between gap-3 text-white",
+  menuItemGroup: "flex items-center gap-3",
+  icon: "w-6 h-6 shrink-0",
+  menuText: "text-lg xl:text-xl leading-middle",
+  balance: "text-lg xl:text-xl leading-middle text-white-70",
+  logout: cn(
+    "flex items-center justify-center w-full",
+    "px-5 md:px-[50px] pt-[14px] pb-[16px]",
+    "rounded-full border-[1.5px] border-white bg-transparent",
+    "text-lg xl:text-xl font-semibold leading-main tracking-base text-white",
+    "cursor-pointer duration-[400ms] button-interactive_blank",
+  ),
+};
+
+const AccountMenu = () => {
   return (
-    <>
-      <div>AccountMenu</div>
-    </>
+    <div className={styles.root} role="dialog" aria-label="Меню аккаунта">
+      <div className={styles.info}>
+        <Image
+          className={styles.avatar}
+          src="/images/avatar.png"
+          width={40}
+          height={40}
+          alt="Аватар пользователя"
+        />
+        <div className={styles.userInfo}>
+          <span className={styles.userName}>Дарья</span>
+          <span className={styles.userEmail}>info@gmail.com</span>
+        </div>
+      </div>
+
+      <nav aria-label="Разделы аккаунта">
+        <ul className={styles.menu}>
+          <li>
+            <a className={styles.menuItem} href="#">
+              <Image
+                className={styles.icon}
+                src="/icons/account-menu-user.svg"
+                width={24}
+                height={24}
+                alt=""
+              />
+              <span className={styles.menuText}>Аккаунт</span>
+            </a>
+          </li>
+          <li>
+            <a className={styles.menuItemBetween} href="#">
+              <span className={styles.menuItemGroup}>
+                <Image
+                  className={styles.icon}
+                  src="/icons/account-menu-wallet.svg"
+                  width={24}
+                  height={24}
+                  alt=""
+                />
+                <span className={styles.menuText}>Баланс притяжений</span>
+              </span>
+              <span className={styles.balance}>100</span>
+            </a>
+          </li>
+          <li>
+            <a className={styles.menuItem} href="#">
+              <Image
+                className={styles.icon}
+                src="/icons/account-menu-settings.svg"
+                width={24}
+                height={24}
+                alt=""
+              />
+              <span className={styles.menuText}>Настройки</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <button className={styles.logout} type="button">
+        Выйти
+      </button>
+    </div>
   );
 };
 
