@@ -20,13 +20,14 @@ const styles = {
     "rounded-full bg-main-bg md:bg-transparent",
   ),
   button: buttonCommon,
-  buttonText: "tracking-tight text-xl",
+  buttonText: "tracking-tight",
   accountButton: cn(
     buttonCommon,
-    "max-w-[210px] min-w-[unset] 2xl:min-w-[unset] 3xl:max-w-[210px] 3xl:min-w-[unset] 2xl:py-[14px] 2xl:pr-[24px] 2xl:pl-[14px]",
+    "max-w-[181px] lg:max-w-[210px] min-w-[unset] lg:min-w-[unset] xl:min-w-[unset] 2xl:min-w-[unset] 3xl:max-w-[210px] 3xl:min-w-[unset] ",
+    "p-0 md:pt-[14px] md:pr-[24px] md:pb-[16px] md:pl-[14px] xl:py-[14px] xl:pr-[24px] xl:pl-[14px] 2xl:py-[14px] 2xl:pr-[24px] 2xl:pl-[14px]",
   ),
 
-  accountMenu: "absolute right-0 top-full z-30 mt-[40px] md:mt-[35px]",
+  accountMenu: "absolute right-0 top-full z-30 mt-[40px]",
 };
 const Header = () => {
   return (

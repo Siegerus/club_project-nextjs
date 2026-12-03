@@ -1,9 +1,11 @@
 import Image from "next/image";
+import { RefObject } from "react";
 
 import { cn } from "@/shared/lib";
 
 type AccountMenuProps = {
   wrapperClass?: string;
+  modalRootRef: RefObject<HTMLDivElement | null>;
 };
 
 const styles = {
@@ -33,9 +35,10 @@ const styles = {
   ),
 };
 
-const AccountMenu = ({ wrapperClass }: AccountMenuProps) => {
+const AccountMenu = ({ wrapperClass, modalRootRef }: AccountMenuProps) => {
   return (
     <div
+      ref={modalRootRef}
       className={cn(styles.root, wrapperClass)}
       role="dialog"
       aria-label="Меню аккаунта"

@@ -1,9 +1,10 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
-function useModal() {
+function useModal(scrollLocked: boolean = true) {
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const modalRootRef = useRef<HTMLDivElement | null>(null);
+  const toggleNodeRef = useRef<HTMLButtonElement | null>(null);
 
   const handleOpenModal = () => {
     setIsModalOpen(true);
@@ -12,21 +13,29 @@ function useModal() {
     setIsModalOpen(false);
   };
 
+  const handleToggleModal = () => {
+    setIsModalOpen((prevState) => !prevState);
+  };
+
   useEffect(() => {
     if (!isModalOpen) return;
 
     const handleClickClose = (e: MouseEvent | KeyboardEvent) => {
       const target = e.target as Node | null;
       if (target && modalRootRef.current?.contains(target)) return;
+      if (target && toggleNodeRef.current?.contains(target)) return;
+
       handleCloseModal();
     };
 
     const handleKeyClose = (e: KeyboardEvent) => {
-      if (e.key === "Escape") handleClickClose(e);
+      if (e.key === "Escape") handleCloseModal();
     };
 
     document.body.addEventListener("click", handleClickClose);
     document.body.addEventListener("keydown", handleKeyClose);
+
+    if (!scrollLocked) return;
 
     document.body.style.overflow = isModalOpen ? "hidden" : "auto";
     document.body.classList.add("modal-open");
@@ -37,13 +46,15 @@ function useModal() {
       document.body.style.overflow = "auto";
       document.body.classList.remove("modal-open");
     };
-  }, [isModalOpen]);
+  }, [isModalOpen, scrollLocked]);
 
   return {
     isModalOpen,
     handleOpenModal,
     handleCloseModal,
+    handleToggleModal,
     modalRootRef,
+    toggleNodeRef,
   };
 }
 

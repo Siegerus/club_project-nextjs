@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
 
+import { useModal } from "@/shared/lib";
 import { Button } from "@/shared/ui";
 import AccountMenu from "./account-menu";
 
@@ -14,23 +14,28 @@ type OpenAccountMenuProps = {
 const styles = {
   innerWrapper: "flex items-center justify-between w-full",
   buttonAvatar: "w-[40px] h-[40px]  rounded-full bg-main-bg",
-  buttonText: "tracking-tight text-xl",
-  buttonIcon: "w-[16px] h-[18px]",
+  buttonText: "hidden md:inline tracking-tight text-base lg:text-xl",
+  buttonIcon: "hidden md:block w-[16px] h-[18px]",
 };
 
 const OpenAccountMenu = ({
   buttonClass,
   accountMenuClass,
 }: OpenAccountMenuProps) => {
-  const [isOpen, setIsOpen] = useState<boolean>(false);
+  const { isModalOpen, handleToggleModal, modalRootRef, toggleNodeRef } =
+    useModal(false);
 
   const handleButtonClick = () => {
-    setIsOpen((prevState) => !prevState);
+    handleToggleModal();
   };
 
   return (
     <>
-      <Button className={buttonClass} onClick={handleButtonClick}>
+      <Button
+        className={buttonClass}
+        onClick={handleButtonClick}
+        ref={toggleNodeRef}
+      >
         <div className={styles.innerWrapper}>
           <div className={styles.buttonAvatar}>
             <Image
@@ -53,7 +58,12 @@ const OpenAccountMenu = ({
           </div>
         </div>
       </Button>
-      {isOpen && <AccountMenu wrapperClass={accountMenuClass} />}
+      {isModalOpen && (
+        <AccountMenu
+          wrapperClass={accountMenuClass}
+          modalRootRef={modalRootRef}
+        />
+      )}
     </>
   );
 };
