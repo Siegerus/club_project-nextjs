@@ -1,8 +1,7 @@
-import Image from "next/image";
-
+import { OpenAccountMenu } from "@/features/account-menu";
 import { CheckAuth } from "@/entities/user";
 import { AppRoute, cn } from "@/shared/lib";
-import { Button, LinkButton, Logo } from "@/shared/ui";
+import { LinkButton, Logo } from "@/shared/ui";
 import { headerButtonText } from "../lib";
 import MobileMenuToggle from "./mobile-menu-toggle";
 import NavMenu from "./nav-menu";
@@ -40,29 +39,7 @@ const Header = () => {
           <NavMenu />
           <CheckAuth
             authNodeSlot={
-              <Button className={styles.accountButton}>
-                <div className={styles.accountInner}>
-                  <div className={styles.accountAvatar}>
-                    <Image
-                      className="w-full h-full rounded-full"
-                      width={40}
-                      height={40}
-                      src="/"
-                      alt=""
-                    />
-                  </div>
-                  <span className={styles.buttonSpan}>Аккаунт</span>
-                  <div className={styles.accountIcon}>
-                    <Image
-                      className="w-full h-full"
-                      width={16}
-                      height={18}
-                      src="/icons/nav-account-arrow.svg"
-                      alt=""
-                    />
-                  </div>
-                </div>
-              </Button>
+              <OpenAccountMenu buttonClass={styles.accountButton} />
             }
             noAuthNodeSlot={
               <LinkButton
@@ -72,10 +49,13 @@ const Header = () => {
                 <span className={styles.buttonSpan}>{headerButtonText}</span>
               </LinkButton>
             }
-          ></CheckAuth>
+          />
           <MobileMenuToggle />
         </div>
         <NavMenu tablet />
+        {/* <div className="relative">
+          <AccountMenu />
+        </div> */}
       </div>
     </header>
   );

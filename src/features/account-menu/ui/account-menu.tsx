@@ -46,7 +46,6 @@ const AccountMenu = () => {
           <span className={styles.userEmail}>info@gmail.com</span>
         </div>
       </div>
-
       <nav aria-label="Разделы аккаунта">
         <ul className={styles.menu}>
           <li>
@@ -90,7 +89,6 @@ const AccountMenu = () => {
           </li>
         </ul>
       </nav>
-
       <button className={styles.logout} type="button">
         Выйти
       </button>

@@ -1,1 +1,1 @@
-export { default as AccountMenu } from "./account-menu";
+export { default as OpenAccountMenu } from "./open-account-menu";

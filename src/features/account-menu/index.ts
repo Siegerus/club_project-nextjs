@@ -1,1 +1,1 @@
-export { AccountMenu } from "./ui";
+export { OpenAccountMenu } from "./ui";
