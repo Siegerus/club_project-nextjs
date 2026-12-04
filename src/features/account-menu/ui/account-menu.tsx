@@ -1,3 +1,5 @@
+"use client";
+
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { RefObject } from "react";
@@ -45,6 +47,7 @@ const AccountMenu = ({ wrapperClass, modalRootRef }: AccountMenuProps) => {
       className={cn(styles.root, wrapperClass)}
       role="dialog"
       aria-label="Меню аккаунта"
+      aria-modal="true"
     >
       <div className={styles.info}>
         <Image

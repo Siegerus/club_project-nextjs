@@ -35,14 +35,18 @@ function useModal(scrollLocked: boolean = true) {
     document.body.addEventListener("click", handleClickClose);
     document.body.addEventListener("keydown", handleKeyClose);
 
-    if (!scrollLocked) return;
-
-    document.body.style.overflow = isModalOpen ? "hidden" : "auto";
-    document.body.classList.add("modal-open");
-
     return () => {
       document.body.removeEventListener("click", handleClickClose);
       document.body.removeEventListener("keydown", handleKeyClose);
+    };
+  }, [isModalOpen]);
+
+  useEffect(() => {
+    if (!isModalOpen || !scrollLocked) return;
+    document.body.style.overflow = "hidden";
+    document.body.classList.add("modal-open");
+
+    return () => {
       document.body.style.overflow = "auto";
       document.body.classList.remove("modal-open");
     };
