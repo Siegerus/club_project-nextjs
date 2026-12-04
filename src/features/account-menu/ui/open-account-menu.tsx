@@ -1,0 +1,77 @@
+"use client";
+
+import { AnimatePresence } from "framer-motion";
+import Image from "next/image";
+
+import { useModal, cn } from "@/shared/lib";
+import { Button } from "@/shared/ui";
+import { openButtonText, openButtonIconPath } from "../lib";
+import AccountMenu from "./account-menu";
+
+type OpenAccountMenuProps = {
+  buttonClass?: string;
+  accountMenuClass?: string;
+};
+
+const styles = {
+  innerWrapper: "flex items-center justify-between w-full",
+  buttonAvatar:
+    "w-[24px] h-[24px] md:w-[40px] md:h-[40px] rounded-full bg-main-bg",
+  buttonText: "hidden md:inline tracking-tight text-base lg:text-xl",
+  buttonIcon: "hidden md:block w-[16px] h-[18px] duration-base",
+};
+
+const OpenAccountMenu = ({
+  buttonClass,
+  accountMenuClass,
+}: OpenAccountMenuProps) => {
+  const { isModalOpen, handleToggleModal, modalRootRef, toggleNodeRef } =
+    useModal(false);
+
+  const handleButtonClick = () => {
+    handleToggleModal();
+  };
+
+  return (
+    <>
+      <Button
+        className={buttonClass}
+        onClick={handleButtonClick}
+        ref={toggleNodeRef}
+        aria-label="Открыть меню аккаунта"
+      >
+        <div className={styles.innerWrapper}>
+          <div className={styles.buttonAvatar}>
+            <Image
+              className="w-full h-full rounded-full"
+              width={40}
+              height={40}
+              src="/"
+              alt=""
+            />
+          </div>
+          <span className={styles.buttonText}>{openButtonText}</span>
+          <div className={cn(styles.buttonIcon, isModalOpen && "rotate-x-180")}>
+            <Image
+              className="w-full h-full"
+              width={16}
+              height={18}
+              src={openButtonIconPath}
+              alt=""
+            />
+          </div>
+        </div>
+      </Button>
+      <AnimatePresence>
+        {isModalOpen && (
+          <AccountMenu
+            wrapperClass={accountMenuClass}
+            modalRootRef={modalRootRef}
+          />
+        )}
+      </AnimatePresence>
+    </>
+  );
+};
+
+export default OpenAccountMenu;

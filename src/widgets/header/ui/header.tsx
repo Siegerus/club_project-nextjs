@@ -1,8 +1,7 @@
-import Image from "next/image";
-
+import { OpenAccountMenu } from "@/features/account-menu";
 import { CheckAuth } from "@/entities/user";
 import { AppRoute, cn } from "@/shared/lib";
-import { Button, LinkButton, Logo } from "@/shared/ui";
+import { LinkButton, Logo } from "@/shared/ui";
 import { headerButtonText } from "../lib";
 import MobileMenuToggle from "./mobile-menu-toggle";
 import NavMenu from "./nav-menu";
@@ -16,21 +15,21 @@ const buttonCommon = cn(
 const styles = {
   header: "w-[100%] pt-[30px] pb-[10px] md:py-0",
   inner: cn(
-    "flex justify-between items-center min-h-[53.3px]",
+    "relative flex justify-between items-center min-h-[53.3px]",
     "p-[14px] md:p-0 md:pt-[40px] 2xl:pt-[20px]",
     "rounded-full bg-main-bg md:bg-transparent",
   ),
   button: buttonCommon,
-  buttonSpan: "tracking-tight text-xl",
+  buttonText: "tracking-tight",
   accountButton: cn(
     buttonCommon,
-    "max-w-[210px] min-w-[unset] 2xl:min-w-[unset] 3xl:max-w-[210px] 3xl:min-w-[unset] 2xl:py-[14px] 2xl:pr-[24px] 2xl:pl-[14px]",
+    "block w-auto md:w-[197px] 2xl:w-[197px] md:max-w-[181px] lg:max-w-[210px] min-w-[unset] lg:min-w-[unset] xl:min-w-[unset] 2xl:min-w-[unset] 3xl:max-w-[210px] 3xl:min-w-[unset] ",
+    "mr-[20px] md:mr-0 p-0 md:pt-[14px] md:pr-[24px] md:pb-[16px] md:pl-[14px] xl:py-[14px] xl:pr-[24px] xl:pl-[14px] 2xl:py-[14px] 2xl:pr-[24px] 2xl:pl-[14px]",
   ),
-  accountInner: "flex items-center justify-between w-full",
-  accountIcon: "w-[16px] h-[18px]",
-  accountAvatar: "w-[40px] h-[40px]  rounded-full bg-main-bg",
-};
 
+  accountMenu:
+    "z-30 absolute right-0 top-[calc(100%_+_10px)] md:top-[calc(100%_+_125px)] xl:top-[calc(100%_+_40px)]",
+};
 const Header = () => {
   return (
     <header className={styles.header}>
@@ -38,42 +37,25 @@ const Header = () => {
         <div className={styles.inner}>
           <Logo />
           <NavMenu />
-          <CheckAuth
-            authNodeSlot={
-              <Button className={styles.accountButton}>
-                <div className={styles.accountInner}>
-                  <div className={styles.accountAvatar}>
-                    <Image
-                      className="w-full h-full rounded-full"
-                      width={40}
-                      height={40}
-                      src="/"
-                      alt=""
-                    />
-                  </div>
-                  <span className={styles.buttonSpan}>Аккаунт</span>
-                  <div className={styles.accountIcon}>
-                    <Image
-                      className="w-full h-full"
-                      width={16}
-                      height={18}
-                      src="/icons/nav-account-arrow.svg"
-                      alt=""
-                    />
-                  </div>
-                </div>
-              </Button>
-            }
-            noAuthNodeSlot={
-              <LinkButton
-                path={AppRoute.Authorization}
-                className={styles.button}
-              >
-                <span className={styles.buttonSpan}>{headerButtonText}</span>
-              </LinkButton>
-            }
-          ></CheckAuth>
-          <MobileMenuToggle />
+          <div className="flex items-center">
+            <CheckAuth
+              authNodeSlot={
+                <OpenAccountMenu
+                  buttonClass={styles.accountButton}
+                  accountMenuClass={styles.accountMenu}
+                />
+              }
+              noAuthNodeSlot={
+                <LinkButton
+                  path={AppRoute.Authorization}
+                  className={styles.button}
+                >
+                  <span className={styles.buttonText}>{headerButtonText}</span>
+                </LinkButton>
+              }
+            />
+            <MobileMenuToggle />
+          </div>
         </div>
         <NavMenu tablet />
       </div>
