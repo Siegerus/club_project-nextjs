@@ -39,6 +39,7 @@ const styles = {
     "custom-radio-label",
     "peer-focus:before:bg-white peer-checked:before:bg-white",
     "peer-focus-visible:outline",
+    "cursor-pointer",
   ),
   radioInfo: "block ml-[30px] md:ml-[38px]",
   button: cn(

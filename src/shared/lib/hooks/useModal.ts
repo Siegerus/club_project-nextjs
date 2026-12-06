@@ -35,6 +35,7 @@ function useModal(scrollLocked: boolean = true) {
 
   const handleToggleModal = () => {
     setIsModalOpen((prevState) => !prevState);
+    toggleNodeRef.current?.focus();
   };
 
   // Close by body click

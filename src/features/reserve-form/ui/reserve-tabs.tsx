@@ -41,7 +41,7 @@ const ReserveTabs = () => {
 
   return (
     <>
-      <ul className={styles.tabList}>
+      <ul className={styles.tabList} role="tablist">
         {reserveTabsConfig.map((tab, i) => {
           const keyValue = `${tab.id}-${i}`;
           return (
