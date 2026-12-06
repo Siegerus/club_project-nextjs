@@ -35,8 +35,6 @@ const useTabKeys = (
         return;
     }
 
-    if (newIndex === index) return;
-
     setCallback(newIndex);
     if (refs.current.length) refs.current[newIndex]?.focus();
   };

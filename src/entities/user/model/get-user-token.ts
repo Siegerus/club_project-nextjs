@@ -12,4 +12,4 @@ export const getUserToken = createAsyncThunk<
     state: RootState;
     extra: AxiosInstance;
   }
->("session/getUserToken", async (_arg, { extra: api }) => fetchUserToken(api));
+>("user/getUserToken", async (_arg, { extra: api }) => fetchUserToken(api));
