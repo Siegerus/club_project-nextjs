@@ -1,15 +1,15 @@
 "use client";
 
 import { AuthStatus } from "@/shared/lib";
-import { useAuthStatus } from "../model";
+import { useAuthData } from "../model";
 
-type CheckAuthProps = {
+type AuthGateProps = {
   authNodeSlot: React.ReactNode;
   noAuthNodeSlot: React.ReactNode;
 };
 
-export const CheckAuth = ({ authNodeSlot, noAuthNodeSlot }: CheckAuthProps) => {
-  const { status } = useAuthStatus();
+export const AuthGate = ({ authNodeSlot, noAuthNodeSlot }: AuthGateProps) => {
+  const { status } = useAuthData();
 
   return status === AuthStatus.Auth ? authNodeSlot : noAuthNodeSlot;
 };

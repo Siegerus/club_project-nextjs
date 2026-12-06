@@ -19,7 +19,7 @@ export const AuthStatus = {
 };
 
 export const APIRoute = {
-  Login: "/login",
+  Login: "/mocks/user/user.json",
   Logout: "/logout",
   Events: "/mocks/events/events.json",
   ActiveEvent: "/mocks/events/active-event.json",

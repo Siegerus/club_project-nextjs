@@ -1,5 +1,5 @@
 import { OpenAccountMenu } from "@/features/account-menu";
-import { CheckAuth } from "@/entities/user";
+import { AuthGate } from "@/entities/user";
 import { AppRoute, cn } from "@/shared/lib";
 import { LinkButton, Logo } from "@/shared/ui";
 import { headerButtonText } from "../lib";
@@ -38,7 +38,7 @@ const Header = () => {
           <Logo />
           <NavMenu />
           <div className="flex items-center">
-            <CheckAuth
+            <AuthGate
               authNodeSlot={
                 <OpenAccountMenu
                   buttonClass={styles.accountButton}

@@ -13,7 +13,7 @@ export const getEventsData = createAsyncThunk<
     state: RootState;
     extra: AxiosInstance;
   }
->("event/fetchEventsData", async (_arg, { extra: api }) => {
+>("event/getEventsData", async (_arg, { extra: api }) => {
   const data = await fetchEventsData(api);
 
   return data;

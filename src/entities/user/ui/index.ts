@@ -1,1 +1,1 @@
-export { CheckAuth } from "./check-auth";
+export { AuthGate } from "./auth-gate";

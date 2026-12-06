@@ -4,7 +4,7 @@ import { type AxiosInstance } from "axios";
 import { type AppDispatch, type RootState } from "@/shared/lib";
 
 import { setCookie } from "@/shared/lib";
-import { sendUserData } from "../api";
+import { fetchUserData } from "../api";
 import { AuthData, UserData } from "./types";
 
 export const userLoginAction = createAsyncThunk<
@@ -16,9 +16,9 @@ export const userLoginAction = createAsyncThunk<
     extra: AxiosInstance;
   }
 >(
-  "user/sendUserData",
+  "user/userLoginAction",
   async ({ email, password }: AuthData, { extra: api }): Promise<UserData> => {
-    const data = await sendUserData(api, { email, password });
+    const data = await fetchUserData(api, { email, password });
 
     if (data.token)
       setCookie("token", data.token, { maxAge: 3600, secure: true });

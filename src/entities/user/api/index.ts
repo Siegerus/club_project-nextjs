@@ -1,2 +1,1 @@
-export { fetchUserToken } from "./fetch-user-token";
-export { sendUserData } from "./send-user-data";
+export { fetchUserData } from "./fetch-user-data";

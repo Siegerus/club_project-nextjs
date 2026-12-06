@@ -13,7 +13,7 @@ export const getCommentsData = createAsyncThunk<
     state: RootState;
     extra: AxiosInstance;
   }
->("comments/fetchCommentsData", async (_arg, { extra: api }) => {
+>("comments/getCommentsData", async (_arg, { extra: api }) => {
   const data = await fetchCommentsData(api);
 
   return data;

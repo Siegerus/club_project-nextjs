@@ -13,7 +13,7 @@ export const getActiveEvent = createAsyncThunk<
     state: RootState;
     extra: AxiosInstance;
   }
->("event/fetchActiveEvent", async (id: string, { extra: api }) => {
+>("event/getActiveEvent", async (id: string, { extra: api }) => {
   const data = fetchActiveEvent(api, id);
 
   return data;

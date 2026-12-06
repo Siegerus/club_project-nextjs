@@ -1,2 +1,2 @@
 export { userSlice, useAuthStatus } from "./model";
-export { CheckAuth } from "./ui";
+export { AuthGate } from "./ui";

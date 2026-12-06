@@ -5,23 +5,25 @@ import { useAppDispatch, useAppSelector } from "@/shared/lib";
 import {
   selectAuthStatus,
   selectUserError,
+  selectUserData,
   selectUserLoadingStatus,
   userSliceActions,
 } from "../user-slice";
 
-export const useAuthStatus = () => {
+export const useAuthData = () => {
   const dispatch = useAppDispatch();
   const status = useAppSelector(selectAuthStatus);
   const errorText = useAppSelector(selectUserError);
   const loadingStatus = useAppSelector(selectUserLoadingStatus);
+  const userData = useAppSelector(selectUserData);
 
   useEffect(() => {
-    // dispatch(userSliceActions.getUserToken());
+    dispatch(userSliceActions.checkAuthAction());
   }, [dispatch]);
 
   const reload = () => {
-    // dispatch(userSliceActions.getUserToken());
+    dispatch(userSliceActions.checkAuthAction());
   };
 
-  return { status, errorText, loadingStatus, reload };
+  return { status, errorText, loadingStatus, userData, reload };
 };
