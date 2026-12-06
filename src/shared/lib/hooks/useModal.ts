@@ -1,6 +1,25 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
+const SELECTOR = `a[href], area[href], button:not(:disabled),
+      input:not(:disabled):not([type='hidden']), select:not(:disabled),
+      textarea:not(:disabled), iframe, audio[controls], video[controls],
+      [contenteditable]:not([contenteditable='false']), [tabindex]:not([tabindex='-1'])`;
+
+const getFocusableElements = (root: HTMLElement | null) => {
+  const elements = root?.querySelectorAll<HTMLElement>(SELECTOR);
+
+  if (!elements?.length) return [];
+
+  return Array.from(elements).filter(
+    (element) =>
+      !element.hasAttribute("disabled") &&
+      element.getAttribute("aria-hidden") !== "true" &&
+      !element.hidden &&
+      element.tabIndex >= 0,
+  );
+};
+
 function useModal(scrollLocked: boolean = true) {
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const modalRootRef = useRef<HTMLDivElement | null>(null);
@@ -11,12 +30,14 @@ function useModal(scrollLocked: boolean = true) {
   };
   const handleCloseModal = () => {
     setIsModalOpen(false);
+    toggleNodeRef.current?.focus();
   };
 
   const handleToggleModal = () => {
     setIsModalOpen((prevState) => !prevState);
   };
 
+  // Close by body click
   useEffect(() => {
     if (!isModalOpen) return;
 
@@ -29,7 +50,9 @@ function useModal(scrollLocked: boolean = true) {
     };
 
     const handleKeyClose = (e: KeyboardEvent) => {
-      if (e.key === "Escape") handleCloseModal();
+      if (e.key === "Escape") {
+        handleCloseModal();
+      }
     };
 
     document.body.addEventListener("click", handleClickClose);
@@ -41,6 +64,7 @@ function useModal(scrollLocked: boolean = true) {
     };
   }, [isModalOpen]);
 
+  // Lock scroll
   useEffect(() => {
     if (!isModalOpen || !scrollLocked) return;
     document.body.style.overflow = "hidden";
@@ -51,6 +75,51 @@ function useModal(scrollLocked: boolean = true) {
       document.body.classList.remove("modal-open");
     };
   }, [isModalOpen, scrollLocked]);
+
+  // Trap focus
+  useEffect(() => {
+    if (!isModalOpen) return;
+
+    getFocusableElements(modalRootRef?.current)[0]?.focus();
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Tab") return;
+
+      const elements = getFocusableElements(modalRootRef?.current);
+
+      if (!elements.length) {
+        e.preventDefault();
+        modalRootRef.current?.focus();
+        return;
+      }
+
+      const firstElement = elements[0];
+      const lastElement = elements[elements?.length - 1];
+      const activeFocusElement = document.activeElement;
+      const isActiveInsideModal =
+        !!modalRootRef.current?.contains(activeFocusElement);
+
+      if (
+        !e.shiftKey &&
+        (activeFocusElement === lastElement || !isActiveInsideModal)
+      ) {
+        e.preventDefault();
+        firstElement.focus();
+      }
+      if (
+        e.shiftKey &&
+        (activeFocusElement === firstElement || !isActiveInsideModal)
+      ) {
+        e.preventDefault();
+        lastElement.focus();
+      }
+    };
+
+    document.body.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isModalOpen]);
 
   return {
     isModalOpen,
