@@ -48,6 +48,7 @@ const AccountMenu = ({ wrapperClass, modalRootRef }: AccountMenuProps) => {
       role="dialog"
       aria-label="Меню аккаунта"
       aria-modal="true"
+      tab-index="-1"
     >
       <div className={styles.info}>
         <Image

@@ -41,6 +41,7 @@ const Modal = ({
         transition={{ duration: 0.5 }}
         role="dialog"
         aria-modal="true"
+        tabIndex={-1}
       >
         <div className={cn(styles.wrapper, wrapperClass)}>{children}</div>
         <ClosingItem
