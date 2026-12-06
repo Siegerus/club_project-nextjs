@@ -16,11 +16,11 @@ export const useAuthStatus = () => {
   const loadingStatus = useAppSelector(selectUserLoadingStatus);
 
   useEffect(() => {
-    dispatch(userSliceActions.getUserToken());
+    // dispatch(userSliceActions.getUserToken());
   }, [dispatch]);
 
   const reload = () => {
-    dispatch(userSliceActions.getUserToken());
+    // dispatch(userSliceActions.getUserToken());
   };
 
   return { status, errorText, loadingStatus, reload };

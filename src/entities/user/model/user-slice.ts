@@ -1,12 +1,10 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 import { SliceNameSpace, LoadingStatus, AuthStatus } from "@/shared/lib";
-import { getUserToken } from "./get-user-token";
 import type { UserData } from "./types";
 import { userLoginAction } from "./user-login-action";
 
 type UserState = {
-  userToken: string | null;
   userData: UserData | null;
   userAuthStatus: (typeof AuthStatus)[keyof typeof AuthStatus];
   userLoadingStatus: (typeof LoadingStatus)[keyof typeof LoadingStatus];
@@ -14,7 +12,6 @@ type UserState = {
 };
 
 const initialUserState: UserState = {
-  userToken: null,
   userData: null,
   userAuthStatus: AuthStatus.Auth,
   userLoadingStatus: LoadingStatus.Idle,
@@ -27,20 +24,6 @@ const userSlice = createSlice({
   reducers: {},
 
   extraReducers(builder) {
-    builder.addCase(getUserToken.pending, (state) => {
-      state.userLoadingStatus = LoadingStatus.Loading;
-      state.userError = null;
-    });
-    builder.addCase(getUserToken.fulfilled, (state, action) => {
-      state.userToken = action.payload;
-      state.userError = null;
-      state.userLoadingStatus = LoadingStatus.Success;
-    });
-    builder.addCase(getUserToken.rejected, (state, action) => {
-      state.userError = action.error.message || "Error data fetch";
-      state.userLoadingStatus = LoadingStatus.Failed;
-    });
-
     builder.addCase(userLoginAction.pending, (state) => {
       state.userLoadingStatus = LoadingStatus.Loading;
       state.userError = null;
@@ -49,7 +32,7 @@ const userSlice = createSlice({
       userLoginAction.fulfilled,
       (state, action: PayloadAction<UserData>) => {
         state.userAuthStatus = AuthStatus.Auth;
-        state.userToken = action.payload.token;
+        state.userData = action.payload;
         state.userLoadingStatus = LoadingStatus.Success;
         state.userError = null;
       },
@@ -57,12 +40,12 @@ const userSlice = createSlice({
     builder.addCase(userLoginAction.rejected, (state, action) => {
       state.userAuthStatus = AuthStatus.NoAuth;
       state.userLoadingStatus = LoadingStatus.Failed;
-      state.userError = action.error.message || "Error data send";
+      state.userError = action.error.message || "Error data fetch";
     });
   },
   selectors: {
     selectAuthStatus: (state) => state.userAuthStatus,
-    selectUserToken: (state) => state.userToken,
+    selectUserData: (state) => state.userData,
     selectUserLoadingStatus: (state) => state.userLoadingStatus,
     selectUserError: (state) => state.userError,
   },
@@ -70,12 +53,12 @@ const userSlice = createSlice({
 
 export const userSliceActions = {
   ...userSlice.actions,
-  getUserToken,
+  userLoginAction,
 };
 
 export const {
   selectAuthStatus,
-  selectUserToken,
+  selectUserData,
   selectUserLoadingStatus,
   selectUserError,
 } = userSlice.selectors;
