@@ -6,7 +6,7 @@ import dynamic from "next/dynamic";
 import { cn, useModal } from "@/shared/lib";
 import { Button } from "@/shared/ui";
 import { openButtonText, reserveAdditionalInfo } from "../lib";
-const ReserveModal = dynamic(() => import("./reserve-modal"), { ssr: false });
+const ReserveModal = dynamic(() => import("./reserve-modal"), { ssr: true });
 
 type ReserveModalOpenProps = {
   buttonClass?: string;
@@ -27,14 +27,20 @@ const ReserveModalOpen = ({
   buttonClass,
   buttonText = openButtonText,
 }: ReserveModalOpenProps) => {
-  const { isModalOpen, handleOpenModal, handleCloseModal, modalRootRef } =
-    useModal();
+  const {
+    isModalOpen,
+    handleOpenModal,
+    handleCloseModal,
+    modalRootRef,
+    toggleNodeRef,
+  } = useModal();
 
   const handleButtonClick = () => handleOpenModal();
 
   return (
     <>
       <Button
+        ref={toggleNodeRef}
         className={buttonClass}
         onClick={handleButtonClick}
         aria-haspopup="dialog"

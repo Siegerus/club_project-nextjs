@@ -7,7 +7,7 @@ import { PropsWithChildren } from "react";
 import { useModal } from "@/shared/lib";
 import { Button } from "@/shared/ui";
 
-const JoinModal = dynamic(() => import("./join-modal"), { ssr: false });
+const JoinModal = dynamic(() => import("./join-modal"), { ssr: true });
 
 type JoinModalOpenProps = PropsWithChildren<{
   buttonClass?: string;
@@ -21,13 +21,19 @@ const JoinModalOpen = ({
   buttonVariant,
   children,
 }: JoinModalOpenProps) => {
-  const { isModalOpen, handleOpenModal, handleCloseModal, modalRootRef } =
-    useModal();
+  const {
+    isModalOpen,
+    handleOpenModal,
+    handleCloseModal,
+    modalRootRef,
+    toggleNodeRef,
+  } = useModal();
 
   return (
     <>
       {children}
       <Button
+        ref={toggleNodeRef}
         className={buttonClass}
         onClick={handleOpenModal}
         variant={buttonVariant}
