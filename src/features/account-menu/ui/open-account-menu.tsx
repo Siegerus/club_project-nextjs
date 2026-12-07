@@ -33,7 +33,7 @@ const OpenAccountMenu = ({
 }: OpenAccountMenuProps) => {
   const { isModalOpen, handleToggleModal, modalRootRef, toggleNodeRef } =
     useModal(false);
-  const { userData, loadingStatus } = useCurrentUser();
+  const { userData, loadingStatus, logout } = useCurrentUser();
 
   const avatarIcon = userData?.avatar || avatarPlaceholderPath;
 
@@ -47,7 +47,11 @@ const OpenAccountMenu = ({
         className={buttonClass}
         onClick={handleButtonClick}
         ref={toggleNodeRef}
-        aria-label="Открыть меню аккаунта"
+        aria-label={
+          isModalOpen ? "Закрыть меню аккаунта" : "Открыть меню аккаунта"
+        }
+        aria-haspopup="dialog"
+        aria-expanded={isModalOpen}
       >
         <div className={styles.innerWrapper}>
           <div className={styles.buttonAvatar}>
@@ -76,16 +80,20 @@ const OpenAccountMenu = ({
           <AccountMenu
             userAvatar={avatarIcon}
             userData={userData}
+            logout={logout}
             wrapperClass={accountMenuClass}
             modalRootRef={modalRootRef}
+            key="account-menu"
           />
         )}
         {isModalOpen &&
-          (!userData || loadingStatus !== LoadingStatus.Success) && (
+          !userData &&
+          loadingStatus !== LoadingStatus.Success && (
             <AccountMenuSkeleton
               status={loadingStatus}
               wrapperClass={accountMenuClass}
               modalRootRef={modalRootRef}
+              key="account-menu-skeleton"
             />
           )}
       </AnimatePresence>

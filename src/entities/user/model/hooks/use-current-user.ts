@@ -17,10 +17,13 @@ export const useCurrentUser = () => {
   const errorText = useAppSelector(selectUserError);
   const loadingStatus = useAppSelector(selectUserLoadingStatus);
   const userData = useAppSelector(selectUserData);
+  const logout = useCallback(() => {
+    dispatch(userSliceActions.userLogoutAction());
+  }, [dispatch]);
 
   const reload = useCallback(() => {
     dispatch(userSliceActions.checkAuthAction());
   }, [dispatch]);
 
-  return { status, errorText, loadingStatus, userData, reload };
+  return { status, errorText, loadingStatus, userData, logout, reload };
 };

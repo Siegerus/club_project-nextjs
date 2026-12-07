@@ -2,7 +2,9 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 import { RefObject } from "react";
+
 import type { UserData } from "@/entities/user";
 import { cn } from "@/shared/lib";
 import { accounLink, balanceLink, settingLink, exitButtonText } from "../lib";
@@ -10,6 +12,7 @@ import { accounLink, balanceLink, settingLink, exitButtonText } from "../lib";
 type AccountMenuProps = {
   userAvatar: string;
   userData: UserData;
+  logout: () => void;
   wrapperClass?: string;
   modalRootRef: RefObject<HTMLDivElement | null>;
 };
@@ -44,11 +47,15 @@ const styles = {
 const AccountMenu = ({
   userAvatar,
   userData,
+  logout,
   wrapperClass,
   modalRootRef,
 }: AccountMenuProps) => {
   const { balance, email, name } = userData;
 
+  const handleButtonClick = () => {
+    logout();
+  };
   return (
     <motion.div
       initial={{ opacity: 0, y: -20 }}
@@ -77,7 +84,7 @@ const AccountMenu = ({
       <nav aria-label="Разделы аккаунта">
         <ul className={styles.menu}>
           <li>
-            <a className={styles.menuItem} href="#">
+            <Link className={styles.menuItem} href="#">
               <Image
                 className={styles.icon}
                 src={accounLink.iconPath}
@@ -86,10 +93,10 @@ const AccountMenu = ({
                 alt=""
               />
               <span className={styles.menuText}>{accounLink.text}</span>
-            </a>
+            </Link>
           </li>
           <li>
-            <a className={styles.menuItemBetween} href="#">
+            <Link className={styles.menuItemBetween} href="#">
               <span className={styles.menuItemGroup}>
                 <Image
                   className={styles.icon}
@@ -101,10 +108,10 @@ const AccountMenu = ({
                 <span className={styles.menuText}>{balanceLink.text}</span>
               </span>
               <span className={styles.balance}>{balance}</span>
-            </a>
+            </Link>
           </li>
           <li>
-            <a className={styles.menuItem} href="#">
+            <Link className={styles.menuItem} href="#">
               <Image
                 className={styles.icon}
                 src={settingLink.iconPath}
@@ -113,11 +120,15 @@ const AccountMenu = ({
                 alt=""
               />
               <span className={styles.menuText}>{settingLink.text}</span>
-            </a>
+            </Link>
           </li>
         </ul>
       </nav>
-      <button className={styles.logout} type="button">
+      <button
+        className={styles.logout}
+        onClick={handleButtonClick}
+        type="button"
+      >
         {exitButtonText}
       </button>
     </motion.div>

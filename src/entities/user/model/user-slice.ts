@@ -9,6 +9,7 @@ import {
 import { checkAuthAction } from "./check-auth-action";
 import { type UserData } from "./types";
 import { userLoginAction } from "./user-login-action";
+import { userLogoutAction } from "./user-logout-action";
 
 type UserState = {
   userData: UserData | null;
@@ -79,6 +80,7 @@ const userSlice = createSlice({
 export const userSliceActions = {
   ...userSlice.actions,
   userLoginAction,
+  userLogoutAction,
   checkAuthAction,
 };
 
