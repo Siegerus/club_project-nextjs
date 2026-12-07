@@ -1,1 +1,2 @@
-export { fetchUserData } from "./fetch-user-data";
+export { fetchCurrenttUser } from "./fetch-current-user";
+export { sendLoginData } from "./send-login-data";

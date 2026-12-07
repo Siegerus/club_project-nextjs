@@ -16,7 +16,7 @@ export const AuthStatus = {
   Unknown: "Unknown",
   Auth: "Auth",
   NoAuth: "NoAuth",
-};
+} as const;
 
 export const APIRoute = {
   Login: "/mocks/user/user.json",

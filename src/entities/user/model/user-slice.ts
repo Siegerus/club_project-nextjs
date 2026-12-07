@@ -1,6 +1,11 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
-import { SliceNameSpace, LoadingStatus, AuthStatus } from "@/shared/lib";
+import {
+  SliceNameSpace,
+  LoadingStatus,
+  AuthStatus,
+  UserMessage,
+} from "@/shared/lib";
 import { checkAuthAction } from "./check-auth-action";
 import { type UserData } from "./types";
 import { userLoginAction } from "./user-login-action";
@@ -40,9 +45,13 @@ const userSlice = createSlice({
     builder.addCase(userLoginAction.rejected, (state, action) => {
       state.userAuthStatus = AuthStatus.NoAuth;
       state.userLoadingStatus = LoadingStatus.Failed;
-      state.userError = action.error.message || "Error data fetch";
+      state.userError = action.error.message || UserMessage.LoadingError;
     });
 
+    builder.addCase(checkAuthAction.pending, (state) => {
+      state.userLoadingStatus = LoadingStatus.Loading;
+      state.userError = null;
+    });
     builder.addCase(
       checkAuthAction.fulfilled,
       (state, action: PayloadAction<UserData>) => {
@@ -54,11 +63,11 @@ const userSlice = createSlice({
     );
     builder.addCase(checkAuthAction.rejected, (state, action) => {
       state.userAuthStatus = AuthStatus.NoAuth;
+      state.userData = null;
       state.userLoadingStatus = LoadingStatus.Failed;
-      state.userError = action.error.message || "Error data fetch";
+      state.userError = action.error.message || UserMessage.LoadingError;
     });
   },
-
   selectors: {
     selectAuthStatus: (state) => state.userAuthStatus,
     selectUserData: (state) => state.userData,

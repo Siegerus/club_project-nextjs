@@ -1,6 +1,6 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
-import { SliceNameSpace, LoadingStatus } from "@/shared/lib";
+import { SliceNameSpace, LoadingStatus, UserMessage } from "@/shared/lib";
 import { getActiveEvent } from "./get-active-event";
 import { getEventsData } from "./get-events-data";
 import { EventItem } from "./types";
@@ -48,7 +48,7 @@ const eventSlice = createSlice({
     );
     builder.addCase(getEventsData.rejected, (state, payload) => {
       state.eventsLoadingStatus = LoadingStatus.Failed;
-      state.eventsError = payload.error.message ?? "Ошибка загрузки данных";
+      state.eventsError = payload.error.message || UserMessage.LoadingError;
     });
 
     builder.addCase(getActiveEvent.pending, (state) => {
@@ -65,7 +65,7 @@ const eventSlice = createSlice({
     builder.addCase(getActiveEvent.rejected, (state, payload) => {
       state.activeEventLoadingStatus = LoadingStatus.Failed;
       state.activeEventError =
-        payload.error.message ?? "Ошибка загрузки данных";
+        payload.error.message || UserMessage.LoadingError;
     });
   },
   selectors: {
