@@ -4,6 +4,7 @@ export type UserData = {
   email: string;
   name: string;
   avatar: string;
+  balance: number;
 };
 
 export type AuthData = {

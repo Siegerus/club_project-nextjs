@@ -3,9 +3,13 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { RefObject } from "react";
+import type { UserData } from "@/entities/user";
 import { cn } from "@/shared/lib";
+import { accounLink, balanceLink, settingLink, exitButtonText } from "../lib";
 
 type AccountMenuProps = {
+  userAvatar: string;
+  userData: UserData;
   wrapperClass?: string;
   modalRootRef: RefObject<HTMLDivElement | null>;
 };
@@ -37,7 +41,13 @@ const styles = {
   ),
 };
 
-const AccountMenu = ({ wrapperClass, modalRootRef }: AccountMenuProps) => {
+const AccountMenu = ({
+  userAvatar,
+  userData,
+  wrapperClass,
+  modalRootRef,
+}: AccountMenuProps) => {
+  const { balance, email, name } = userData;
   return (
     <motion.div
       initial={{ opacity: 0, y: -20 }}
@@ -53,14 +63,14 @@ const AccountMenu = ({ wrapperClass, modalRootRef }: AccountMenuProps) => {
       <div className={styles.info}>
         <Image
           className={styles.avatar}
-          src="/images/avatar.png"
+          src={userAvatar}
           width={40}
           height={40}
           alt="Аватар пользователя"
         />
         <div className={styles.userInfo}>
-          <span className={styles.userName}>Дарья</span>
-          <span className={styles.userEmail}>info@gmail.com</span>
+          <span className={styles.userName}>{name}</span>
+          <span className={styles.userEmail}>{email}</span>
         </div>
       </div>
       <nav aria-label="Разделы аккаунта">
@@ -69,12 +79,12 @@ const AccountMenu = ({ wrapperClass, modalRootRef }: AccountMenuProps) => {
             <a className={styles.menuItem} href="#">
               <Image
                 className={styles.icon}
-                src="/icons/account-menu-user.svg"
+                src={accounLink.iconPath}
                 width={24}
                 height={24}
                 alt=""
               />
-              <span className={styles.menuText}>Аккаунт</span>
+              <span className={styles.menuText}>{accounLink.text}</span>
             </a>
           </li>
           <li>
@@ -82,32 +92,32 @@ const AccountMenu = ({ wrapperClass, modalRootRef }: AccountMenuProps) => {
               <span className={styles.menuItemGroup}>
                 <Image
                   className={styles.icon}
-                  src="/icons/account-menu-wallet.svg"
+                  src={balanceLink.iconPath}
                   width={24}
                   height={24}
                   alt=""
                 />
-                <span className={styles.menuText}>Баланс притяжений</span>
+                <span className={styles.menuText}>{balanceLink.text}</span>
               </span>
-              <span className={styles.balance}>100</span>
+              <span className={styles.balance}>{balance}</span>
             </a>
           </li>
           <li>
             <a className={styles.menuItem} href="#">
               <Image
                 className={styles.icon}
-                src="/icons/account-menu-settings.svg"
+                src={settingLink.iconPath}
                 width={24}
                 height={24}
                 alt=""
               />
-              <span className={styles.menuText}>Настройки</span>
+              <span className={styles.menuText}>{settingLink.text}</span>
             </a>
           </li>
         </ul>
       </nav>
       <button className={styles.logout} type="button">
-        Выйти
+        {exitButtonText}
       </button>
     </motion.div>
   );

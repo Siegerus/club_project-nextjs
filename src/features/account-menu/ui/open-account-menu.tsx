@@ -3,9 +3,14 @@
 import { AnimatePresence } from "framer-motion";
 import Image from "next/image";
 
+import { useCurrentUser } from "@/entities/user";
 import { useModal, cn } from "@/shared/lib";
 import { Button } from "@/shared/ui";
-import { openButtonText, openButtonIconPath } from "../lib";
+import {
+  openButtonText,
+  openButtonIconPath,
+  avatarPlaceholderPath,
+} from "../lib";
 import AccountMenu from "./account-menu";
 
 type OpenAccountMenuProps = {
@@ -27,6 +32,9 @@ const OpenAccountMenu = ({
 }: OpenAccountMenuProps) => {
   const { isModalOpen, handleToggleModal, modalRootRef, toggleNodeRef } =
     useModal(false);
+  const { userData } = useCurrentUser();
+
+  const avatarIcon = userData?.avatar || avatarPlaceholderPath;
 
   const handleButtonClick = () => {
     handleToggleModal();
@@ -46,7 +54,7 @@ const OpenAccountMenu = ({
               className="w-full h-full rounded-full"
               width={40}
               height={40}
-              src="/"
+              src={avatarIcon}
               alt=""
             />
           </div>
@@ -63,8 +71,10 @@ const OpenAccountMenu = ({
         </div>
       </Button>
       <AnimatePresence>
-        {isModalOpen && (
+        {isModalOpen && userData && (
           <AccountMenu
+            userAvatar={avatarIcon}
+            userData={userData}
             wrapperClass={accountMenuClass}
             modalRootRef={modalRootRef}
           />
