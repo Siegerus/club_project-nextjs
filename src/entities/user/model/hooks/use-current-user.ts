@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
+import { useCallback } from "react";
+
 import { useAppDispatch, useAppSelector } from "@/shared/lib";
 import {
   selectAuthStatus,
@@ -10,20 +11,16 @@ import {
   userSliceActions,
 } from "../user-slice";
 
-export const useAuthData = () => {
+export const useCurrentUser = () => {
   const dispatch = useAppDispatch();
   const status = useAppSelector(selectAuthStatus);
   const errorText = useAppSelector(selectUserError);
   const loadingStatus = useAppSelector(selectUserLoadingStatus);
   const userData = useAppSelector(selectUserData);
 
-  useEffect(() => {
+  const reload = useCallback(() => {
     dispatch(userSliceActions.checkAuthAction());
   }, [dispatch]);
-
-  const reload = () => {
-    dispatch(userSliceActions.checkAuthAction());
-  };
 
   return { status, errorText, loadingStatus, userData, reload };
 };

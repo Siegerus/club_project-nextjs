@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useCallback, useEffect } from "react";
 
 import { useAppDispatch, useAppSelector } from "@/shared/lib";
 import {
@@ -23,9 +23,9 @@ export const useActiveEvent = (eventId: string) => {
     ); /* потом на бэк передать eventId */
   }, [dispatch, eventId]);
 
-  const reload = () => {
+  const reload = useCallback(() => {
     dispatch(eventSliceActions.getActiveEvent(eventId)); /* eventId */
-  };
+  }, [dispatch, eventId]);
 
   return { activeEvent, status, errorText, reload };
 };

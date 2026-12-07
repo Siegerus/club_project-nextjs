@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useCallback, useEffect } from "react";
 
 import { useAppDispatch, useAppSelector } from "@/shared/lib";
 import {
@@ -21,9 +21,9 @@ export const useComments = () => {
     dispatch(commentsSliceActions.getCommentsData());
   }, [dispatch]);
 
-  const reload = () => {
+  const reload = useCallback(() => {
     dispatch(commentsSliceActions.getCommentsData());
-  };
+  }, [dispatch]);
 
   return { comments, status, errorText, reload };
 };
