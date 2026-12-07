@@ -48,6 +48,7 @@ const AccountMenu = ({
   modalRootRef,
 }: AccountMenuProps) => {
   const { balance, email, name } = userData;
+
   return (
     <motion.div
       initial={{ opacity: 0, y: -20 }}
@@ -58,7 +59,7 @@ const AccountMenu = ({
       role="dialog"
       aria-label="Меню аккаунта"
       aria-modal="true"
-      tab-index="-1"
+      tabIndex={-1}
     >
       <div className={styles.info}>
         <Image

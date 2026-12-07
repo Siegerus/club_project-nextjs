@@ -4,7 +4,7 @@ import { AnimatePresence } from "framer-motion";
 import Image from "next/image";
 
 import { useCurrentUser } from "@/entities/user";
-import { useModal, cn } from "@/shared/lib";
+import { useModal, cn, LoadingStatus } from "@/shared/lib";
 import { Button } from "@/shared/ui";
 import {
   openButtonText,
@@ -12,6 +12,7 @@ import {
   avatarPlaceholderPath,
 } from "../lib";
 import AccountMenu from "./account-menu";
+import AccountMenuSkeleton from "./account-menu-skeleton";
 
 type OpenAccountMenuProps = {
   buttonClass?: string;
@@ -32,7 +33,7 @@ const OpenAccountMenu = ({
 }: OpenAccountMenuProps) => {
   const { isModalOpen, handleToggleModal, modalRootRef, toggleNodeRef } =
     useModal(false);
-  const { userData } = useCurrentUser();
+  const { userData, loadingStatus } = useCurrentUser();
 
   const avatarIcon = userData?.avatar || avatarPlaceholderPath;
 
@@ -71,7 +72,7 @@ const OpenAccountMenu = ({
         </div>
       </Button>
       <AnimatePresence>
-        {isModalOpen && userData && (
+        {isModalOpen && userData && loadingStatus === LoadingStatus.Success && (
           <AccountMenu
             userAvatar={avatarIcon}
             userData={userData}
@@ -79,6 +80,14 @@ const OpenAccountMenu = ({
             modalRootRef={modalRootRef}
           />
         )}
+        {isModalOpen &&
+          (!userData || loadingStatus !== LoadingStatus.Success) && (
+            <AccountMenuSkeleton
+              status={loadingStatus}
+              wrapperClass={accountMenuClass}
+              modalRootRef={modalRootRef}
+            />
+          )}
       </AnimatePresence>
     </>
   );
