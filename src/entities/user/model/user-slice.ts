@@ -28,7 +28,14 @@ const initialUserState: UserState = {
 const userSlice = createSlice({
   name: SliceNameSpace.User,
   initialState: initialUserState,
-  reducers: {},
+  reducers: {
+    setAuthState: (
+      state,
+      action: PayloadAction<(typeof AuthStatus)[keyof typeof AuthStatus]>,
+    ) => {
+      state.userAuthStatus = action.payload;
+    },
+  },
   extraReducers(builder) {
     builder.addCase(userLoginAction.pending, (state) => {
       state.userLoadingStatus = LoadingStatus.Loading;

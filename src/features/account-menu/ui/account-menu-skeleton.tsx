@@ -24,7 +24,7 @@ const statusMessageMap = {
   [LoadingStatus.Idle]: UserMessage.LoadingProgress,
   [LoadingStatus.Loading]: UserMessage.LoadingProgress,
   [LoadingStatus.Failed]: UserMessage.LoadingError,
-  [LoadingStatus.Success]: "",
+  [LoadingStatus.Success]: UserMessage.EmptyData,
 } as const;
 
 const AccountMenuSkeleton = ({
