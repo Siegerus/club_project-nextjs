@@ -29,11 +29,11 @@ const userSlice = createSlice({
   name: SliceNameSpace.User,
   initialState: initialUserState,
   reducers: {
-    setAuthState: (
-      state,
-      action: PayloadAction<(typeof AuthStatus)[keyof typeof AuthStatus]>,
-    ) => {
-      state.userAuthStatus = action.payload;
+    setUnAuthState: (state) => {
+      state.userAuthStatus = AuthStatus.NoAuth;
+      state.userLoadingStatus = LoadingStatus.Idle;
+      state.userError = null;
+      state.userData = null;
     },
   },
   extraReducers(builder) {
