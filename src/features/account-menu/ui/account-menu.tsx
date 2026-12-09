@@ -6,12 +6,14 @@ import Link from "next/link";
 import { RefObject } from "react";
 
 import type { UserData } from "@/entities/user";
-import { cn } from "@/shared/lib";
+import { cn, LoadingStatus, AuthStatus } from "@/shared/lib";
 import { accounLink, balanceLink, settingLink, exitButtonText } from "../lib";
 
 type AccountMenuProps = {
   userAvatar: string;
   userData: UserData;
+  loadingStatus: (typeof LoadingStatus)[keyof typeof LoadingStatus];
+  authStatus: (typeof AuthStatus)[keyof typeof AuthStatus];
   logout: () => void;
   onClose: () => void;
   wrapperClass?: string;
@@ -48,8 +50,8 @@ const styles = {
 const AccountMenu = ({
   userAvatar,
   userData,
+  authStatus,
   logout,
-  onClose,
   wrapperClass,
   modalRootRef,
 }: AccountMenuProps) => {
@@ -57,8 +59,10 @@ const AccountMenu = ({
 
   const handleButtonClick = () => {
     logout();
-    onClose();
   };
+
+  const isDisabled = authStatus === AuthStatus.Unknown;
+
   return (
     <motion.div
       initial={{ opacity: 0, y: -20 }}
@@ -131,6 +135,7 @@ const AccountMenu = ({
         className={styles.logout}
         onClick={handleButtonClick}
         type="button"
+        disabled={isDisabled}
       >
         {exitButtonText}
       </button>

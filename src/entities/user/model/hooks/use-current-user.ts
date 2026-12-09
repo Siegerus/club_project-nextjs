@@ -13,8 +13,8 @@ import {
 
 export const useCurrentUser = () => {
   const dispatch = useAppDispatch();
-  const status = useAppSelector(selectAuthStatus);
-  const errorText = useAppSelector(selectUserError);
+  const authStatus = useAppSelector(selectAuthStatus);
+  const errorMessage = useAppSelector(selectUserError);
   const loadingStatus = useAppSelector(selectUserLoadingStatus);
   const userData = useAppSelector(selectUserData);
   const logout = useCallback(() => {
@@ -25,5 +25,5 @@ export const useCurrentUser = () => {
     dispatch(userSliceActions.checkAuthAction());
   }, [dispatch]);
 
-  return { status, errorText, loadingStatus, userData, logout, reload };
+  return { authStatus, errorMessage, loadingStatus, userData, logout, reload };
 };

@@ -4,7 +4,7 @@ import { AnimatePresence } from "framer-motion";
 import Image from "next/image";
 
 import { useCurrentUser } from "@/entities/user";
-import { useModal, cn, LoadingStatus } from "@/shared/lib";
+import { useModal, cn, LoadingStatus, AuthStatus } from "@/shared/lib";
 import { Button } from "@/shared/ui";
 import {
   openButtonText,
@@ -38,7 +38,7 @@ const OpenAccountMenu = ({
     modalRootRef,
     toggleNodeRef,
   } = useModal(false);
-  const { userData, loadingStatus, logout } = useCurrentUser();
+  const { userData, loadingStatus, logout, authStatus } = useCurrentUser();
 
   const avatarIcon = userData?.avatar || avatarPlaceholderPath;
 
@@ -86,6 +86,8 @@ const OpenAccountMenu = ({
             userAvatar={avatarIcon}
             userData={userData}
             logout={logout}
+            loadingStatus={loadingStatus}
+            authStatus={authStatus}
             onClose={handleCloseModal}
             wrapperClass={accountMenuClass}
             modalRootRef={modalRootRef}

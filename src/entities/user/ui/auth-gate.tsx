@@ -9,7 +9,9 @@ type AuthGateProps = {
 
 export const AuthGate = ({ authNodeSlot, noAuthNodeSlot }: AuthGateProps) => {
   useCheckAuth();
-  const { status } = useCurrentUser();
+  const { authStatus } = useCurrentUser();
 
-  return status === AuthStatus.Auth ? authNodeSlot : noAuthNodeSlot;
+  return authStatus === AuthStatus.Auth || authStatus === AuthStatus.Unknown
+    ? authNodeSlot
+    : noAuthNodeSlot;
 };

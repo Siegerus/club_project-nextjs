@@ -6,7 +6,6 @@ import {
   AuthStatus,
   UserMessage,
 } from "@/shared/lib";
-import { setCookie } from "@/shared/lib";
 import { checkAuthAction } from "./check-auth-action";
 import { type UserData } from "./types";
 import { userLoginAction } from "./user-login-action";
@@ -21,7 +20,7 @@ type UserState = {
 
 const initialUserState: UserState = {
   userData: null,
-  userAuthStatus: AuthStatus.Auth,
+  userAuthStatus: AuthStatus.NoAuth,
   userLoadingStatus: LoadingStatus.Idle,
   userError: null,
 };
@@ -77,19 +76,24 @@ const userSlice = createSlice({
       state.userError = action.error.message || UserMessage.LoadingError;
     });
 
+    builder.addCase(userLogoutAction.pending, (state) => {
+      state.userAuthStatus = AuthStatus.Unknown;
+      // state.userLoadingStatus = LoadingStatus.Loading;
+      state.userError = null;
+    });
     builder.addCase(userLogoutAction.fulfilled, (state) => {
       state.userAuthStatus = AuthStatus.NoAuth;
-      state.userLoadingStatus = LoadingStatus.Idle;
+      // state.userLoadingStatus = LoadingStatus.Success;
       state.userError = null;
       state.userData = null;
-      setCookie("token", "", { maxAge: -1, secure: true });
     });
     builder.addCase(userLogoutAction.rejected, (state, action) => {
-      state.userAuthStatus = AuthStatus.NoAuth;
-      state.userLoadingStatus = LoadingStatus.Idle;
-      state.userError = action.error.message || UserMessage.LoadingError;
-      state.userData = null;
-      setCookie("token", "", { maxAge: -1, secure: true });
+      state.userAuthStatus = AuthStatus.Auth;
+      state.userError = action.error.message || "User logout Failed";
+
+      // state.userAuthStatus = AuthStatus.NoAuth;
+      // state.userError = null;
+      // state.userData = null;
     });
   },
   selectors: {

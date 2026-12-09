@@ -294,6 +294,11 @@
     border: 1.5px solid #fff;
     color: #fff;
   }
+
+  &:disabled {
+    border: 1.50px solid rgba(60, 39, 32, 0.6);
+    color: rgba(217, 217, 217, 0.6);
+  }
 }
  
 
