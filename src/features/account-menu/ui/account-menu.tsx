@@ -13,6 +13,7 @@ type AccountMenuProps = {
   userAvatar: string;
   userData: UserData;
   logout: () => void;
+  onClose: () => void;
   wrapperClass?: string;
   modalRootRef: RefObject<HTMLDivElement | null>;
 };
@@ -48,6 +49,7 @@ const AccountMenu = ({
   userAvatar,
   userData,
   logout,
+  onClose,
   wrapperClass,
   modalRootRef,
 }: AccountMenuProps) => {
@@ -55,6 +57,7 @@ const AccountMenu = ({
 
   const handleButtonClick = () => {
     logout();
+    onClose();
   };
   return (
     <motion.div

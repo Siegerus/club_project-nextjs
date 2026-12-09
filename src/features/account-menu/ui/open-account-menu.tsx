@@ -31,8 +31,13 @@ const OpenAccountMenu = ({
   buttonClass,
   accountMenuClass,
 }: OpenAccountMenuProps) => {
-  const { isModalOpen, handleToggleModal, modalRootRef, toggleNodeRef } =
-    useModal(false);
+  const {
+    isModalOpen,
+    handleToggleModal,
+    handleCloseModal,
+    modalRootRef,
+    toggleNodeRef,
+  } = useModal(false);
   const { userData, loadingStatus, logout } = useCurrentUser();
 
   const avatarIcon = userData?.avatar || avatarPlaceholderPath;
@@ -81,14 +86,14 @@ const OpenAccountMenu = ({
             userAvatar={avatarIcon}
             userData={userData}
             logout={logout}
+            onClose={handleCloseModal}
             wrapperClass={accountMenuClass}
             modalRootRef={modalRootRef}
             key="account-menu"
           />
         )}
         {isModalOpen &&
-          !userData &&
-          loadingStatus !== LoadingStatus.Success && (
+          !(userData && loadingStatus === LoadingStatus.Success) && (
             <AccountMenuSkeleton
               status={loadingStatus}
               wrapperClass={accountMenuClass}

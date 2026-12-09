@@ -7,9 +7,9 @@ import MobileMenuToggle from "./mobile-menu-toggle";
 import NavMenu from "./nav-menu";
 
 const buttonCommon = cn(
-  "hidden mx-0 md:flex w-[197px] lg:min-w-[250px] xl:min-w-[220px] 2xl:w-[16.4%] 2xl:min-w-[250px] 3xl:min-w-[223px] 3xl:max-w-[unset]",
+  "hidden mx-0 md:flex w-[197px] lg:min-w-[250px] xl:min-w-[220px] 2xl:w-[16.4%] 2xl:min-w-[250px] 3xl:max-w-[unset]",
   "md:pt-[18px] md:pb-[20px] md:px-[30px] xl:pt-[21px] xl:pb-[24px] xl:px-[16px] 2xl:pt-[21px] 2xl:pb-[24px] 2xl:px-[16px]",
-  "text-white md:text-base lg:text-[22px] xl:text-xl 2xl:text-[22px] 3xl:text-2xl leading-middle xl:leading-one font-medium bg-main-bg",
+  "text-white md:text-base lg:text-[22px] xl:text-xl 2xl:text-[20px] 3xl:text-2xl leading-middle xl:leading-one font-medium bg-main-bg",
 );
 
 const styles = {
@@ -40,10 +40,12 @@ const Header = () => {
           <div className="flex items-center">
             <AuthGate
               authNodeSlot={
-                <OpenAccountMenu
-                  buttonClass={styles.accountButton}
-                  accountMenuClass={styles.accountMenu}
-                />
+                <div className="flex justify-end xl:min-w-[250px] ">
+                  <OpenAccountMenu
+                    buttonClass={styles.accountButton}
+                    accountMenuClass={styles.accountMenu}
+                  />
+                </div>
               }
               noAuthNodeSlot={
                 <LinkButton

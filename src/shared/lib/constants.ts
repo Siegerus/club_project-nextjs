@@ -27,6 +27,7 @@ export const APIRoute = {
 } as const;
 
 export const UserMessage = {
+  LoginEmpty: "Нет авторизации",
   LoginError: "Ошибка авторизации",
   LoginSuccess: "Вы успешно авторизовались",
   LoginFailed: "Неправильный логин или пароль",

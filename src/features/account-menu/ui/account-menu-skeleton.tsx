@@ -21,7 +21,7 @@ const styles = {
 };
 
 const statusMessageMap = {
-  [LoadingStatus.Idle]: UserMessage.LoadingProgress,
+  [LoadingStatus.Idle]: UserMessage.LoginEmpty,
   [LoadingStatus.Loading]: UserMessage.LoadingProgress,
   [LoadingStatus.Failed]: UserMessage.LoadingError,
   [LoadingStatus.Success]: UserMessage.EmptyData,

@@ -14,9 +14,15 @@ export const userLogoutAction = createAsyncThunk<
     extra: AxiosInstance;
   }
 >("user/userLogoutAction", async (_arg, { extra: api, dispatch }) => {
-  setCookie("token", "", { maxAge: -1, secure: true });
+  try {
+    await logoutUser(api);
+  } catch (error) {
+    throw new Error(
+      error instanceof Error ? error.message : "Failed to logout user",
+    );
+  }
 
-  dispatch(userSliceActions.setUnAuthState());
+  // setCookie("token", "", { maxAge: -1, secure: true });
 
-  await logoutUser(api);
+  // dispatch(userSliceActions.setUnAuthState());
 });

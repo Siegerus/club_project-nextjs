@@ -6,6 +6,7 @@ import {
   AuthStatus,
   UserMessage,
 } from "@/shared/lib";
+import { setCookie } from "@/shared/lib";
 import { checkAuthAction } from "./check-auth-action";
 import { type UserData } from "./types";
 import { userLoginAction } from "./user-login-action";
@@ -74,6 +75,21 @@ const userSlice = createSlice({
       state.userData = null;
       state.userLoadingStatus = LoadingStatus.Failed;
       state.userError = action.error.message || UserMessage.LoadingError;
+    });
+
+    builder.addCase(userLogoutAction.fulfilled, (state) => {
+      state.userAuthStatus = AuthStatus.NoAuth;
+      state.userLoadingStatus = LoadingStatus.Idle;
+      state.userError = null;
+      state.userData = null;
+      setCookie("token", "", { maxAge: -1, secure: true });
+    });
+    builder.addCase(userLogoutAction.rejected, (state, action) => {
+      state.userAuthStatus = AuthStatus.NoAuth;
+      state.userLoadingStatus = LoadingStatus.Idle;
+      state.userError = action.error.message || UserMessage.LoadingError;
+      state.userData = null;
+      setCookie("token", "", { maxAge: -1, secure: true });
     });
   },
   selectors: {
