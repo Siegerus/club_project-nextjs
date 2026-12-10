@@ -280,6 +280,20 @@
       background: unset;
     }
   }
+
+  &:disabled {
+    color: rgba(217, 217, 217, 0.6);
+    background: rgba(60, 39, 32, 0.6);
+
+    &::before {
+      opacity: 0;
+    }
+
+    &:hover {
+      background: rgba(60, 39, 32, 0.6);
+      color: rgba(217, 217, 217, 0.6);
+    }
+  }
 }
 
 @utility button-interactive_blank {
@@ -298,6 +312,11 @@
   &:disabled {
     border: 1.50px solid rgba(60, 39, 32, 0.6);
     color: rgba(217, 217, 217, 0.6);
+
+    &:hover {
+      border: 1.50px solid rgba(60, 39, 32, 0.6);
+      background: unset;
+    }
   }
 }
  

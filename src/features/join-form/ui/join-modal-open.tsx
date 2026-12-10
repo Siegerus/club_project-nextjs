@@ -37,6 +37,7 @@ const JoinModalOpen = ({
         className={buttonClass}
         onClick={handleOpenModal}
         variant={buttonVariant}
+        disabled
       >
         <span>{buttonText}</span>
       </Button>

@@ -24,7 +24,7 @@ const styles = {
   accountButton: cn(
     buttonCommon,
     "block w-auto md:w-[197px] 2xl:w-[197px] md:max-w-[181px] lg:max-w-[210px] min-w-[unset] lg:min-w-[unset] xl:min-w-[unset] 2xl:min-w-[unset] 3xl:max-w-[210px] 3xl:min-w-[unset] ",
-    "mr-[20px] md:mr-0 p-0 md:pt-[14px] md:pr-[24px] md:pb-[16px] md:pl-[14px] xl:py-[14px] xl:pr-[24px] xl:pl-[14px] 2xl:py-[14px] 2xl:pr-[24px] 2xl:pl-[14px]",
+    "mr-[20px] md:mr-0 p-0 md:pt-[14px] md:pr-[24px] md:pb-[16px] md:pl-[14px] lg:py-[14px] xl:py-[13px] xl:pr-[24px] xl:pl-[14px] 2xl:py-[13px] 2xl:pr-[24px] 2xl:pl-[14px]",
   ),
 
   accountMenu:
@@ -40,7 +40,7 @@ const Header = () => {
           <div className="flex items-center">
             <AuthGate
               authNodeSlot={
-                <div className="flex justify-end xl:min-w-[250px] ">
+                <div className="flex justify-end xl:min-w-[220px] 2xl:min-w-[250px] ">
                   <OpenAccountMenu
                     buttonClass={styles.accountButton}
                     accountMenuClass={styles.accountMenu}
