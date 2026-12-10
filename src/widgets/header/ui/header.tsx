@@ -15,7 +15,8 @@ const buttonCommon = cn(
 const styles = {
   header: "w-[100%] pt-[30px] pb-[10px] md:py-0",
   inner: cn(
-    "relative flex justify-between items-center min-h-[53.3px]",
+    "relative flex justify-between items-center",
+    "min-h-[53.3px]",
     "p-[14px] md:p-0 md:pt-[40px] 2xl:pt-[20px]",
     "rounded-full bg-main-bg md:bg-transparent",
   ),
@@ -23,12 +24,18 @@ const styles = {
   buttonText: "tracking-tight",
   accountButton: cn(
     buttonCommon,
-    "block w-auto md:w-[197px] 2xl:w-[197px] md:max-w-[181px] lg:max-w-[210px] min-w-[unset] lg:min-w-[unset] xl:min-w-[unset] 2xl:min-w-[unset] 3xl:max-w-[210px] 3xl:min-w-[unset] ",
-    "mr-[20px] md:mr-0 p-0 md:pt-[14px] md:pr-[24px] md:pb-[16px] md:pl-[14px] lg:py-[14px] xl:py-[13px] xl:pr-[24px] xl:pl-[14px] 2xl:py-[13px] 2xl:pr-[24px] 2xl:pl-[14px]",
+    "block w-auto md:w-[197px] 2xl:w-[197px]",
+    "md:max-w-[181px] lg:max-w-[210px] 3xl:max-w-[210px]",
+    "min-w-[unset] lg:min-w-[unset] xl:min-w-[unset] 2xl:min-w-[unset] 3xl:min-w-[unset]",
+    "mr-[20px] md:mr-0",
+    "p-0 md:pt-[14px] md:pr-[24px] md:pb-[16px] md:pl-[14px]",
+    "lg:py-[14px] xl:py-[13px] xl:pr-[24px] xl:pl-[14px]",
+    "2xl:py-[13px] 2xl:pr-[24px] 2xl:pl-[14px]",
   ),
-
-  accountMenu:
-    "z-30 absolute right-0 top-[calc(100%_+_10px)] md:top-[calc(100%_+_125px)] xl:top-[calc(100%_+_40px)]",
+  accountMenu: cn(
+    "z-30 absolute right-0",
+    "top-[calc(100%_+_10px)] md:top-[calc(100%_+_125px)] xl:top-[calc(100%_+_40px)]",
+  ),
 };
 const Header = () => {
   return (

@@ -4,13 +4,10 @@ import { AnimatePresence } from "framer-motion";
 import Image from "next/image";
 
 import { useCurrentUser } from "@/entities/user";
-import { useModal, cn, LoadingStatus, AuthStatus } from "@/shared/lib";
+import { useModal, cn, LoadingStatus } from "@/shared/lib";
+import { avatarPlaceholderPath } from "@/shared/lib";
 import { Button } from "@/shared/ui";
-import {
-  openButtonText,
-  openButtonIconPath,
-  avatarPlaceholderPath,
-} from "../lib";
+import { openButtonText, openButtonIconPath } from "../lib";
 import AccountMenu from "./account-menu";
 import AccountMenuSkeleton from "./account-menu-skeleton";
 

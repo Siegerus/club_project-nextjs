@@ -38,5 +38,7 @@ export const UserMessage = {
 
 export const requestTimeout = 5000;
 
+export const avatarPlaceholderPath = "/icons/user-avatar.svg";
+
 export const ADULT_AGREEMENT_COOKIE_KEY = "adult-agree";
 export const ADULT_AGREEMENT_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;

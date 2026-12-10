@@ -10,7 +10,10 @@ export const navItems: NavItemType[] = [
   { text: "Контакты", path: AppRoute.Contacts },
 ];
 
-export const authButtonText = "Войти или Зарегистрироваться";
+export const navButtonText = {
+  noAuth: "Войти или Зарегистрироваться",
+  auth: "Выйти из аккаунта",
+};
 
 export const headerButtonText = "Регистрация/Вход";
 

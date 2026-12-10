@@ -5,7 +5,7 @@ import { cn } from "@/shared/lib";
 type HamburgerProps = {
   isActive?: boolean;
   className?: string;
-  onClick?: (e: MouseEvent) => void;
+  onClose?: () => void;
 };
 
 const styles = {
@@ -18,16 +18,20 @@ const styles = {
 const Hamburger = ({
   isActive = false,
   className,
-  onClick,
+  onClose,
 }: HamburgerProps) => {
   const stickClass = cn(styles.stick, isActive && styles.active);
 
   const buttonLabel = isActive ? "Закрыть меню" : "Открыть меню";
 
+  const handleHamburgerClick = () => {
+    if (onClose) onClose();
+  };
+
   return (
     <button
       className={cn(styles.wrapper, className)}
-      onClick={onClick}
+      onClick={handleHamburgerClick}
       aria-label={buttonLabel}
     >
       <span className={stickClass}></span>

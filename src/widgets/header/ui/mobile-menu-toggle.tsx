@@ -15,11 +15,11 @@ const MobileMenuToggle = () => {
 
   return (
     <>
-      <Hamburger isActive={isVisible} onClick={handleNavClick} />
+      <Hamburger isActive={isVisible} onClose={handleNavClick} />
       <AnimatePresence>
         {isVisible && (
-          <NavMobile onClick={handleNavClick}>
-            <Hamburger isActive={isVisible} onClick={handleNavClick} />
+          <NavMobile onClose={handleNavClick}>
+            <Hamburger isActive={isVisible} onClose={handleNavClick} />
           </NavMobile>
         )}
       </AnimatePresence>

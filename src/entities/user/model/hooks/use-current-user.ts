@@ -17,6 +17,7 @@ export const useCurrentUser = () => {
   const errorMessage = useAppSelector(selectUserError);
   const loadingStatus = useAppSelector(selectUserLoadingStatus);
   const userData = useAppSelector(selectUserData);
+
   const logout = useCallback(() => {
     dispatch(userSliceActions.userLogoutAction());
   }, [dispatch]);

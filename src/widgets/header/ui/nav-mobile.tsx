@@ -1,18 +1,20 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { MouseEvent, PropsWithChildren } from "react";
+import Link from "next/link";
+import { PropsWithChildren, useEffect } from "react";
 
 import { confidantial, contacts } from "@/entities/company";
-import { AppRoute, cn } from "@/shared/lib";
-import { LinkButton } from "@/shared/ui";
+import { AuthGate, useCurrentUser } from "@/entities/user";
+import { AppRoute, cn, AuthStatus, avatarPlaceholderPath } from "@/shared/lib";
+import { LinkButton, Button } from "@/shared/ui";
 import { Logo } from "@/shared/ui";
 import { NavItem } from "@/shared/ui";
 import { OuterInfo } from "@/shared/ui";
-import { navItems, authButtonText, mobileNavArrowPath } from "../lib";
+import { navItems, navButtonText, mobileNavArrowPath } from "../lib";
 import NavSocial from "./nav-social";
 
 type NavMobileProps = PropsWithChildren<{
-  onClick?: (e: MouseEvent) => void;
+  onClose?: () => void;
 }>;
 
 const styles = {
@@ -46,9 +48,36 @@ const styles = {
   authButton: "w-full max-w-[320px] mt-[10px] py-[14px] px-0 text-sm",
   phoneLink: "ml-[10px]",
   mailLink: "ml-[15px]",
+  accounLink:
+    "flex items-center justify-between w-full p-[10px] rounded-full bg-main-bg box-shadow-main",
+  accounWrapper: "flex items-center",
+  accounIcon: "w-[30px] h-[30px] mr-[10px] rounded-full",
+  accounText: "text-base tracking-base leading-main text-white-70 ",
 };
 
-const NavMobile = ({ onClick, children }: NavMobileProps) => {
+const NavMobile = ({ onClose, children }: NavMobileProps) => {
+  const { userData, authStatus, logout } = useCurrentUser();
+
+  const name = userData?.name ?? "UserName";
+
+  const avatarIcon = userData?.avatar || avatarPlaceholderPath;
+
+  const isDisabled = authStatus === AuthStatus.Unknown;
+  const isAuth =
+    authStatus === AuthStatus.Auth || authStatus === AuthStatus.Unknown;
+
+  const handleLinkClick = () => {
+    if (onClose) onClose();
+  };
+
+  const handleButtonClick = () => {
+    logout();
+  };
+
+  useEffect(() => {
+    if (authStatus === AuthStatus.NoAuth && onClose) onClose();
+  }, [authStatus, onClose]);
+
   return (
     <motion.div
       className={styles.wrapper}
@@ -63,6 +92,31 @@ const NavMobile = ({ onClick, children }: NavMobileProps) => {
       </div>
       <nav className={styles.nav} aria-label="Основное меню">
         <ul className={styles.list}>
+          {isAuth && (
+            <li className="w-full">
+              <Link className={styles.accounLink} href={"#"}>
+                <div className={styles.accounWrapper}>
+                  <Image
+                    className={styles.accounIcon}
+                    src={avatarIcon}
+                    alt="Аккаунт"
+                    width={30}
+                    height={30}
+                  />
+                  <span className={styles.accounText}>{name}</span>
+                </div>
+                <div className={styles.arrow}>
+                  <Image
+                    className={styles.icon}
+                    src={mobileNavArrowPath}
+                    alt="Стрелка"
+                    width={7}
+                    height={13}
+                  />
+                </div>
+              </Link>
+            </li>
+          )}
           {navItems.map((item) => (
             <NavItem
               key={item.text}
@@ -70,7 +124,7 @@ const NavMobile = ({ onClick, children }: NavMobileProps) => {
               path={item.path}
               className={styles.item}
               linkClassName={styles.link}
-              onClick={onClick}
+              onClick={handleLinkClick}
             >
               <div className={styles.arrow}>
                 <Image
@@ -102,13 +156,27 @@ const NavMobile = ({ onClick, children }: NavMobileProps) => {
         </div>
         <NavSocial />
         <div className={styles.confidential}>{confidantial}</div>
-        <LinkButton
-          path={AppRoute.Authorization}
-          className={styles.authButton}
-          variant="no-bg"
-        >
-          <span>{authButtonText}</span>
-        </LinkButton>
+        <AuthGate
+          authNodeSlot={
+            <Button
+              className={styles.authButton}
+              onClick={handleButtonClick}
+              variant="no-bg"
+              disabled={isDisabled}
+            >
+              <span>{navButtonText.auth}</span>
+            </Button>
+          }
+          noAuthNodeSlot={
+            <LinkButton
+              path={AppRoute.Authorization}
+              className={styles.authButton}
+              variant="no-bg"
+            >
+              <span>{navButtonText.noAuth}</span>
+            </LinkButton>
+          }
+        />
       </nav>
     </motion.div>
   );

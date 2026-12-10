@@ -82,18 +82,17 @@ const userSlice = createSlice({
     });
     builder.addCase(userLogoutAction.fulfilled, (state) => {
       state.userAuthStatus = AuthStatus.NoAuth;
-      state.userLoadingStatus = LoadingStatus.Idle;
       state.userError = null;
       state.userData = null;
     });
     builder.addCase(userLogoutAction.rejected, (state, action) => {
-      // state.userAuthStatus = AuthStatus.Auth;x`
-      // state.userError = action.error.message || "User logout Failed";
+      state.userAuthStatus = AuthStatus.Auth;
+      state.userError = action.error.message || "User logout Failed";
 
-      state.userAuthStatus = AuthStatus.NoAuth;
-      state.userLoadingStatus = LoadingStatus.Idle;
-      state.userError = null;
-      state.userData = null;
+      // state.userAuthStatus = AuthStatus.NoAuth;
+      // state.userLoadingStatus = LoadingStatus.Idle;
+      // state.userError = null;
+      // state.userData = null;
     });
   },
   selectors: {
