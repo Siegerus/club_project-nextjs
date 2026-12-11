@@ -1,25 +1,31 @@
 "use client";
 import { AnimatePresence } from "framer-motion";
 import dynamic from "next/dynamic";
-import { useState } from "react";
 
+import { useModal } from "@/shared/lib";
 import { Hamburger } from "@/shared/ui";
 const NavMobile = dynamic(() => import("./nav-mobile"), { ssr: false });
 
 const MobileMenuToggle = () => {
-  const [isVisible, setIsVisible] = useState<boolean>(false);
-
-  const handleNavClick = () => {
-    setIsVisible((prevState) => !prevState);
-  };
+  const {
+    isModalOpen,
+    handleCloseModal,
+    handleOpenModal,
+    modalRootRef,
+    toggleNodeRef,
+  } = useModal<HTMLDivElement>(true);
 
   return (
     <>
-      <Hamburger isActive={isVisible} onClose={handleNavClick} />
+      <Hamburger
+        isActive={isModalOpen}
+        onClose={handleOpenModal}
+        ref={toggleNodeRef}
+      />
       <AnimatePresence>
-        {isVisible && (
-          <NavMobile onClose={handleNavClick}>
-            <Hamburger isActive={isVisible} onClose={handleNavClick} />
+        {isModalOpen && (
+          <NavMobile onClose={handleCloseModal} ref={modalRootRef}>
+            <Hamburger isActive={isModalOpen} onClose={handleCloseModal} />
           </NavMobile>
         )}
       </AnimatePresence>

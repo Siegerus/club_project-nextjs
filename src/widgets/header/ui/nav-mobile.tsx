@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { PropsWithChildren, useEffect } from "react";
+import { PropsWithChildren, useEffect, RefObject } from "react";
 
 import { confidantial, contacts } from "@/entities/company";
 import { AuthGate, useCurrentUser } from "@/entities/user";
@@ -14,6 +14,7 @@ import { navItems, navButtonText, mobileNavArrowPath } from "../lib";
 import NavSocial from "./nav-social";
 
 type NavMobileProps = PropsWithChildren<{
+  ref: RefObject<HTMLDivElement | null>;
   onClose?: () => void;
 }>;
 
@@ -55,7 +56,7 @@ const styles = {
   accounText: "text-base tracking-base leading-main text-white-70 ",
 };
 
-const NavMobile = ({ onClose, children }: NavMobileProps) => {
+const NavMobile = ({ onClose, ref, children }: NavMobileProps) => {
   const { userData, authStatus, logout } = useCurrentUser();
 
   const name = userData?.name ?? "UserName";
@@ -80,6 +81,7 @@ const NavMobile = ({ onClose, children }: NavMobileProps) => {
 
   return (
     <motion.div
+      ref={ref}
       className={styles.wrapper}
       initial={{ x: "-100%" }}
       animate={{ x: "0%" }}

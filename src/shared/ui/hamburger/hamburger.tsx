@@ -1,10 +1,11 @@
-import { MouseEvent } from "react";
+import { RefObject } from "react";
 
 import { cn } from "@/shared/lib";
 
 type HamburgerProps = {
   isActive?: boolean;
   className?: string;
+  ref?: RefObject<HTMLButtonElement | null>;
   onClose?: () => void;
 };
 
@@ -18,6 +19,7 @@ const styles = {
 const Hamburger = ({
   isActive = false,
   className,
+  ref,
   onClose,
 }: HamburgerProps) => {
   const stickClass = cn(styles.stick, isActive && styles.active);
@@ -30,6 +32,7 @@ const Hamburger = ({
 
   return (
     <button
+      ref={ref}
       className={cn(styles.wrapper, className)}
       onClick={handleHamburgerClick}
       aria-label={buttonLabel}
