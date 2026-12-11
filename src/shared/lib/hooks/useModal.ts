@@ -20,9 +20,9 @@ const getFocusableElements = (root: HTMLElement | null) => {
   );
 };
 
-function useModal(scrollLocked: boolean = true) {
+function useModal<T extends HTMLElement>(scrollLocked: boolean = true) {
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
-  const modalRootRef = useRef<HTMLDivElement | null>(null);
+  const modalRootRef = useRef<T | null>(null);
   const toggleNodeRef = useRef<HTMLButtonElement | null>(null);
 
   const handleOpenModal = () => {

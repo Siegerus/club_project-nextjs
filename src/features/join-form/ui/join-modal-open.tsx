@@ -27,7 +27,7 @@ const JoinModalOpen = ({
     handleCloseModal,
     modalRootRef,
     toggleNodeRef,
-  } = useModal();
+  } = useModal<HTMLDivElement>();
 
   return (
     <>

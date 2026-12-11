@@ -33,7 +33,7 @@ const ReserveModalOpen = ({
     handleCloseModal,
     modalRootRef,
     toggleNodeRef,
-  } = useModal();
+  } = useModal<HTMLDivElement>();
 
   const handleButtonClick = () => handleOpenModal();
 

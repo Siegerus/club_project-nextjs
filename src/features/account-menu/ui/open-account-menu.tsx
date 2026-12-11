@@ -34,7 +34,7 @@ const OpenAccountMenu = ({
     handleCloseModal,
     modalRootRef,
     toggleNodeRef,
-  } = useModal(false);
+  } = useModal<HTMLDivElement>(false);
   const { userData, loadingStatus, logout, authStatus } = useCurrentUser();
 
   const avatarIcon = userData?.avatar || avatarPlaceholderPath;
