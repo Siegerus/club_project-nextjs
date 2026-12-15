@@ -6,7 +6,7 @@ import Link from "next/link";
 import { RefObject } from "react";
 
 import type { UserData } from "@/entities/user";
-import { cn, LoadingStatus, AuthStatus } from "@/shared/lib";
+import { cn, LoadingStatus, AuthStatus, AppRoute } from "@/shared/lib";
 import { accounLink, balanceLink, settingLink, exitButtonText } from "../lib";
 
 type AccountMenuProps = {
@@ -91,7 +91,7 @@ const AccountMenu = ({
       <nav aria-label="Разделы аккаунта">
         <ul className={styles.menu}>
           <li>
-            <Link className={styles.menuItem} href="#">
+            <Link className={styles.menuItem} href={AppRoute.Account}>
               <Image
                 className={styles.icon}
                 src={accounLink.iconPath}
@@ -103,7 +103,7 @@ const AccountMenu = ({
             </Link>
           </li>
           <li>
-            <Link className={styles.menuItemBetween} href="#">
+            <Link className={styles.menuItemBetween} href={AppRoute.Balance}>
               <span className={styles.menuItemGroup}>
                 <Image
                   className={styles.icon}
@@ -118,7 +118,7 @@ const AccountMenu = ({
             </Link>
           </li>
           <li>
-            <Link className={styles.menuItem} href="#">
+            <Link className={styles.menuItem} href={AppRoute.Account}>
               <Image
                 className={styles.icon}
                 src={settingLink.iconPath}
