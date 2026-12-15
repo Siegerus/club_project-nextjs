@@ -9,5 +9,9 @@ export const AppRoute = {
   Authorization: "/authorization",
   Faq: "/faq",
   Loyalty: "/loyalty",
+  Account: "/account/settings",
+  Security: "/account/security",
+  Balance: "/account/balance",
+  Purchases: "/account/purchases",
   NotFound: "/404",
 } as const;
