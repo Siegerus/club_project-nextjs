@@ -1,5 +1,4 @@
 import { Header } from "@/widgets/header";
-import { Container } from "@/shared/ui";
 
 const AccountLayout = ({
   children,
@@ -9,9 +8,7 @@ const AccountLayout = ({
   return (
     <>
       <Header />
-      <main className="flex-1">
-        <Container>{children}</Container>
-      </main>
+      <main className="flex-1">{children}</main>
     </>
   );
 };

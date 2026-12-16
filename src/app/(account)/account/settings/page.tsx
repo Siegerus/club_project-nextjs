@@ -1,5 +1,12 @@
+import { AccountSection } from "@/widgets/account-section";
+import { Container } from "@/shared/ui";
+
 const Settings = () => {
-  return <div>Settings</div>;
+  return (
+    <Container>
+      <AccountSection />
+    </Container>
+  );
 };
 
 export default Settings;
