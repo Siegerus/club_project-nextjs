@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { useState } from "react";
 
 import { cn } from "@/shared/lib";
 import {
@@ -9,44 +12,61 @@ import {
 
 const styles = {
   root: cn(
-    "flex w-full lg:w-[22%] flex-col gap-[20px]",
-    "rounded-small bg-main-bg p-[20px] backdrop-blur-[12px]",
-    "lg:rounded-base lg:p-[30px]",
+    "flex w-full xl:w-[22%] flex-col gap-[20px]",
+    "p-[20px] 2xl:p-[25px] 3xl:p-[30px] mt-[10px] md:mt-[20px] xl:mt-0",
+    "rounded-small xl:rounded-base backdrop-blur-[12px] bg-main-bg ",
   ),
-  header: cn(
+  button: cn(
     "flex items-center justify-between gap-[20px]",
     "border-b-2 border-white/20 pb-[10px]",
+    "cursor-pointer",
   ),
-  title: "text-sm font-extrabold leading-middle text-white md:text-xl",
-  arrow: "h-[24px] w-[24px] shrink-0",
-  contact: "flex items-center gap-[12px]",
+  title:
+    "text-sm font-extrabold leading-middle text-white md:text-xl xl:text-lg 3xl:text-xl",
+  arrow: "h-[24px] w-[24px] shrink-0 duration-base",
+  contactList: "flex items-center",
+  contactItem:
+    "flex items-center gap-[12px] h-0 overflow-hidden opacity-0 duration-base",
   contactIcon: "h-[24px] w-[24px] shrink-0",
-  contactText: "text-sm leading-middle text-white md:text-base lg:text-xl",
+  contactText:
+    "text-sm leading-middle text-white md:text-base lg:text-xl xl:text-lg 3xl:text-xl",
 };
 
 const AccountHelp = () => {
+  const [isListVisible, setIsListVisible] = useState<boolean>(true);
+
+  const handleButtonClick = () => {
+    setIsListVisible((prevState) => !prevState);
+  };
   return (
     <section className={styles.root} aria-label={accountHelpTitle}>
-      <div className={styles.header}>
+      <button className={styles.button} onClick={handleButtonClick}>
         <h2 className={styles.title}>{accountHelpTitle}</h2>
         <Image
-          className={styles.arrow}
+          className={cn(styles.arrow, isListVisible && "rotate-x-180")}
           src={accountHelpArrowIconPath}
           width={24}
           height={24}
           alt=""
         />
-      </div>
-      <div className={styles.contact}>
-        <Image
-          className={styles.contactIcon}
-          src={accountHelpContact.iconPath}
-          width={24}
-          height={24}
-          alt=""
-        />
-        <span className={styles.contactText}>{accountHelpContact.text}</span>
-      </div>
+      </button>
+      <ul className={styles.contactList}>
+        <li
+          className={cn(
+            styles.contactItem,
+            isListVisible && "max-h-[unset] h-auto opacity-[1]",
+          )}
+        >
+          <Image
+            className={styles.contactIcon}
+            src={accountHelpContact.iconPath}
+            width={24}
+            height={24}
+            alt=""
+          />
+          <span className={styles.contactText}>{accountHelpContact.text}</span>
+        </li>
+      </ul>
     </section>
   );
 };
