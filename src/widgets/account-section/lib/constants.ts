@@ -15,7 +15,7 @@ export const accountNavs: AccountNavItem[] = [
     isActive: true,
   },
   {
-    iconPath: "/icons/account-menu-settings.svg",
+    iconPath: "/icons/account-menu-security.svg",
     text: "Безопасность",
     path: AppRoute.Security,
     isActive: false,
@@ -27,7 +27,7 @@ export const accountNavs: AccountNavItem[] = [
     isActive: false,
   },
   {
-    iconPath: "/icons/events-ticket.svg",
+    iconPath: "/icons/account-menu-ticket.svg",
     text: "Мои покупки",
     path: AppRoute.Purchases,
     isActive: false,
