@@ -9,7 +9,6 @@ const styles = {
     "flex flex-col xl:flex-row items-start justify-between",
     "pt-[10px] md:pt-[20px] pb-[56px] md:pb-[85px] xl:pb-[210px]",
   ),
-
   content: "w-full xl:max-w-[53.8%] mt-[10px] md:mt-[20px] xl:mt-0 xl:flex-1",
 };
 
