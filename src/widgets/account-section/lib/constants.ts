@@ -37,8 +37,3 @@ export const accountNavs: AccountNavItem[] = [
 export const accountHelpTitle = "Онлайн-помощь";
 
 export const accountHelpArrowIconPath = "/icons/down.svg";
-
-export const accountHelpContact = {
-  iconPath: "/icons/telegram-white.svg",
-  text: "Telegram",
-};

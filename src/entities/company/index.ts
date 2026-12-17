@@ -12,4 +12,5 @@ export { loyaltyLevels, type LoyaltyLevel } from "./model/";
 export { FaqItems, type FaqItem } from "./model";
 export { reserveAdditionalPrice } from "./model";
 export { notFoundPage } from "./model";
+export { accountHelpItems } from "./model";
 export type { SocialConfig, SocialPlatform } from "./model";

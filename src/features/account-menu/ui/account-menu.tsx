@@ -118,7 +118,7 @@ const AccountMenu = ({
             </Link>
           </li>
           <li>
-            <Link className={styles.menuItem} href={AppRoute.Account}>
+            <Link className={styles.menuItem} href={AppRoute.Security}>
               <Image
                 className={styles.icon}
                 src={settingLink.iconPath}

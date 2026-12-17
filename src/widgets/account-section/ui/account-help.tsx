@@ -3,12 +3,9 @@
 import Image from "next/image";
 import { useState } from "react";
 
+import { accountHelpItems } from "@/entities/company";
 import { cn } from "@/shared/lib";
-import {
-  accountHelpArrowIconPath,
-  accountHelpContact,
-  accountHelpTitle,
-} from "../lib";
+import { accountHelpArrowIconPath, accountHelpTitle } from "../lib";
 
 const styles = {
   root: cn(
@@ -38,6 +35,9 @@ const AccountHelp = () => {
   const handleButtonClick = () => {
     setIsListVisible((prevState) => !prevState);
   };
+
+  const helpItems = accountHelpItems.length ? accountHelpItems : [];
+
   return (
     <section className={styles.root} aria-label={accountHelpTitle}>
       <button className={styles.button} onClick={handleButtonClick}>
@@ -51,21 +51,27 @@ const AccountHelp = () => {
         />
       </button>
       <ul className={styles.contactList}>
-        <li
-          className={cn(
-            styles.contactItem,
-            isListVisible && "max-h-[unset] h-auto opacity-[1]",
-          )}
-        >
-          <Image
-            className={styles.contactIcon}
-            src={accountHelpContact.iconPath}
-            width={24}
-            height={24}
-            alt=""
-          />
-          <span className={styles.contactText}>{accountHelpContact.text}</span>
-        </li>
+        {helpItems.map((item, i) => {
+          const keyValue = `${item.label}-${i}`;
+          return (
+            <li
+              key={keyValue}
+              className={cn(
+                styles.contactItem,
+                isListVisible && "max-h-[unset] h-auto opacity-[1]",
+              )}
+            >
+              <Image
+                className={styles.contactIcon}
+                src={item.iconPath}
+                width={24}
+                height={24}
+                alt=""
+              />
+              <span className={styles.contactText}>{item.label}</span>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );
