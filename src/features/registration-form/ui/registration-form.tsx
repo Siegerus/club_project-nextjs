@@ -27,7 +27,7 @@ const styles = {
     "tracking-base md:tracking-none",
   ),
   inputWrapper: "relative",
-  inputLabelClass: cn(
+  inputLabel: cn(
     "z-5 block absolute -top-[8px] left-[17px] px-[6px]",
     "text-sm md:text-base leading-main tracking-base md:tracking-none",
     "text-additional bg-main-label rounded-smallest",
@@ -41,16 +41,18 @@ const styles = {
   selectControl: cn(
     "w-full mb-[24px] md:mb-[30px] py-[15px] md:py-[17px]",
     "pl-[30px] pr-[23px] md:text-xl border-2 border-additional rounded-smallest",
+    "cursor-pointer",
   ),
   selectControlIcon: "w-[20px] h-[20px]",
   selectBody:
     "z-10 absolute top-[67px] left-0 w-full border-2 border-additional rounded-smallest",
-  radioClass: "checkbox-white",
-  radioLabelClass: cn(
+  radio: "checkbox-white",
+  radioLabel: cn(
     "block w-full",
     "before:absolute before:w-[13px] before:h-[13px]",
     "before:top-1/2 before:right-[10px] before:-translate-y-1/2",
     "custom-checkbox text-base tracking-base",
+    "cursor-pointer",
   ),
   button: cn(
     "max-w-[unset] py-[14px] px-[16px] mb-[10px] md:mb-[16px]",
@@ -104,8 +106,8 @@ const RegistrationForm = () => {
               controlClass={styles.selectControl}
               controlIconClass={styles.selectControlIcon}
               bodyClass={styles.selectBody}
-              radioClass={styles.radioClass}
-              labelClass={styles.radioLabelClass}
+              radioClass={styles.radio}
+              labelClass={styles.radioLabel}
               controlIconPath={seletIconPath}
               formValue={formValues[input.name]}
               onChange={handleInputChange}
@@ -116,7 +118,7 @@ const RegistrationForm = () => {
                 styles.input,
                 input.mbSmall && "mb-[10px] md:mb-[16px]",
               )}
-              labelClass={styles.inputLabelClass}
+              labelClass={styles.inputLabel}
               wrapperClass={styles.inputWrapper}
               key={keyValue}
               id={input.id}
