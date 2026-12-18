@@ -1,7 +1,7 @@
 "use client";
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
-import { useState, ChangeEvent } from "react";
+import { useState, ChangeEvent, useEffect, useRef } from "react";
 
 import { cn } from "@/shared/lib";
 import type { Radio } from "./types";
@@ -52,6 +52,7 @@ const Select = ({
   formValue,
 }: SelectProps) => {
   const [isBodyVisible, setIsBodyVisible] = useState<boolean>(false);
+  const rootRef = useRef<HTMLDivElement | null>(null);
 
   const controlIconClassName = cn(styles.controlIcon, controlIconClass);
   const activeControlClassName = cn(styles.activeControl, activeControlClass);
@@ -59,6 +60,10 @@ const Select = ({
     styles.control,
     isBodyVisible && activeControlClassName,
   );
+
+  const handleBodyClose = () => {
+    setIsBodyVisible(false);
+  };
 
   const handleRadioChange = (e: ChangeEvent<HTMLInputElement>) => {
     setIsBodyVisible(false);
@@ -69,6 +74,19 @@ const Select = ({
     setIsBodyVisible((prevState) => !prevState);
   };
 
+  useEffect(() => {
+    const handleClose = (e: MouseEvent) => {
+      const target = e.target as Node;
+      if (rootRef.current && rootRef.current.contains(target)) return;
+      handleBodyClose();
+    };
+
+    document.addEventListener("click", handleClose);
+    return () => {
+      document.removeEventListener("click", handleClose);
+    };
+  }, [rootRef]);
+
   const activeIndex = Math.max(
     0,
     radios.findIndex((radio) => radio.value === formValue),
@@ -77,7 +95,7 @@ const Select = ({
   const controlText = radios[activeIndex]?.label ?? "";
 
   return (
-    <div className={wrapperClass}>
+    <div ref={rootRef} className={wrapperClass}>
       <button
         className={cn(controlClassName, controlClass)}
         onClick={handleControlClick}

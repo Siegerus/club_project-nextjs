@@ -56,12 +56,12 @@ function useModal<T extends HTMLElement>(scrollLocked: boolean = true) {
       }
     };
 
-    document.body.addEventListener("click", handleClickClose);
-    document.body.addEventListener("keydown", handleKeyClose);
+    document.addEventListener("click", handleClickClose);
+    document.addEventListener("keydown", handleKeyClose);
 
     return () => {
-      document.body.removeEventListener("click", handleClickClose);
-      document.body.removeEventListener("keydown", handleKeyClose);
+      document.removeEventListener("click", handleClickClose);
+      document.removeEventListener("keydown", handleKeyClose);
     };
   }, [isModalOpen]);
 
