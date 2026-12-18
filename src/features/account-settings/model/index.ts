@@ -1,4 +1,5 @@
 export {
   accountSettingsSexRadios,
-  type AccountSettingsRadios,
+  accountSettingsDateRadios,
+  type AccountSettingsRadio,
 } from "./account-settings-inputs-config";

@@ -15,12 +15,19 @@ import {
   accountSettingsName,
   accountSettingsSubmitText,
 } from "../lib";
+import { accountSettingsSexRadios, accountSettingsDateRadios } from "../model";
 
-import { accountSettingsSexRadios } from "../model";
+const selectControlCommon = cn(
+  "flex items-center justify-between gap-[16px] w-full",
+  "rounded-[12px] border-2 border-additional",
+  "px-[30px] py-[19px] md:px-[30px] md:py-[20px]",
+  "text-base leading-middle",
+  "shadow-[0_1px_2px_rgba(16,24,40,0.05)] cursor-pointer",
+);
 
 const styles = {
   form: cn(
-    "flex w-full flex-col gap-[20px]",
+    "z-10 flex w-full flex-col gap-[20px]",
     "rounded-small bg-main-bg p-[20px] backdrop-blur-[12px]",
     "md:rounded-base md:p-[30px]",
   ),
@@ -54,16 +61,14 @@ const styles = {
   selectsRow:
     "flex flex-wrap items-end justify-center gap-[10px] xl:gap-[20px]",
   selectGroup: "flex flex-col gap-[10px] w-full",
-  selectControl: cn(
-    "flex items-center justify-between gap-[16px] w-full",
-    "rounded-[12px] border-2 border-additional",
+  selectControlSex: cn(
+    selectControlCommon,
     "px-[30px] py-[19px] md:px-[30px] md:py-[20px]",
-    "text-base leading-middle",
-    "shadow-[0_1px_2px_rgba(16,24,40,0.05)] cursor-pointer",
   ),
+  selectControlDate: cn(selectControlCommon, "p-[12px] text-white"),
   selectBody:
-    "z-10 absolute top-[67px] left-0 w-full border-2 border-additional rounded-[12px]",
-  genderControl: "text-white-40 xl:w-[375px]",
+    "z-10 absolute left-0 w-full border-2 border-additional rounded-[12px]",
+  // genderControl: "text-white-40 xl:w-[375px]",
   selectArrow: "h-[20px] w-[20px] shrink-0",
   dateRow: "flex items-center gap-[10px]",
   dateControl: "text-white",
@@ -79,6 +84,19 @@ const AccountSettingsForm = () => {
   const sexRadios = accountSettingsSexRadios.length
     ? accountSettingsSexRadios
     : [];
+
+  // const dateRadios = {
+  //   days: accountSettingsDateRadios.days.length
+  //     ? accountSettingsDateRadios.days
+  //     : [],
+  //   mounths: accountSettingsDateRadios.mounths.length
+  //     ? accountSettingsDateRadios.days
+  //     : [],
+  //   years: accountSettingsDateRadios.years.length
+  //     ? accountSettingsDateRadios.days
+  //     : [],
+  // };
+  const dateRadios = accountSettingsDateRadios;
 
   return (
     <form className={styles.form}>
@@ -134,7 +152,7 @@ const AccountSettingsForm = () => {
           <Select
             radios={sexRadios}
             wrapperClass="relative"
-            controlClass={styles.selectControl}
+            controlClass={styles.selectControlSex}
             labelClass={styles.radioLabel}
             controlIconPath={accountSettingsArrowIconPath}
             controlIconClass={styles.selectArrow}
@@ -151,11 +169,42 @@ const AccountSettingsForm = () => {
             />
           </div> */}
         </div>
-
         <div className={styles.selectGroup}>
           <span className={styles.label}>{accountSettingsBirthDateLabel}</span>
           <div className={styles.dateRow}>
-            {accountSettingsBirthDateValues.map((value) => (
+            {Object.entries(dateRadios).map(([dateKey, radios], i) => {
+              const keyValue = `${dateKey}-${i}`;
+              return (
+                <Select
+                  key={keyValue}
+                  radios={radios}
+                  wrapperClass="relative"
+                  controlClass={styles.selectControlDate}
+                  controlIconPath={accountSettingsArrowIconPath}
+                  controlIconClass={styles.selectArrow}
+                  bodyClass={styles.selectBody}
+                />
+              );
+            })}
+            {/* <Select
+              radios={[]}
+              controlClass={styles.selectControlDate}
+              controlIconPath={accountSettingsArrowIconPath}
+              controlIconClass={styles.selectArrow}
+            />
+            <Select
+              radios={[]}
+              controlClass={styles.selectControlDate}
+              controlIconPath={accountSettingsArrowIconPath}
+              controlIconClass={styles.selectArrow}
+            />
+            <Select
+              radios={[]}
+              controlClass={styles.selectControlDate}
+              controlIconPath={accountSettingsArrowIconPath}
+              controlIconClass={styles.selectArrow}
+            /> */}
+            {/* {accountSettingsBirthDateValues.map((value) => (
               <div
                 className={cn(styles.selectControl, styles.dateControl)}
                 key={value}
@@ -169,7 +218,7 @@ const AccountSettingsForm = () => {
                   alt=""
                 />
               </div>
-            ))}
+            ))} */}
           </div>
         </div>
       </div>
