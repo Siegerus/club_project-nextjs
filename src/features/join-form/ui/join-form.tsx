@@ -26,8 +26,7 @@ const styles = {
   checkbox: cn(
     "relative min-w-[16px] min-h-[16px] md:min-w-[21px] md:min-h-[20px] mr-[8px]",
     "before:absolute before:w-[12px] before:h-[9px]",
-    "before:top-1/2 before:left-1/2 before:-translate-x-1/2 before:-translate-y-1/2",
-    "rounded-[4px] border-[1.5px] border-white bg-transparent custom-checkbox",
+    "rounded-[4px] border-[1.5px] border-white bg-transparent custom-checkbox before-item-centered ",
   ),
   checkboxWrapper: "mt-[30px] md:mt-[20px]",
   checkboxInfo: cn(
