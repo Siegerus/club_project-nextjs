@@ -1,13 +1,18 @@
-import type { Radio } from "@/shared/ui/select";
+import { HTMLInputTypeAttribute } from "react";
 
-export type AccountSettingsRadio = Radio;
+import type { Radio } from "@/shared/ui/select";
+import { AccountSettingsInputName } from "./types";
+
+export type AccountSettingsRadio = Radio & {
+  name: AccountSettingsInputName;
+};
 
 type DateField = "days" | "mounths" | "years";
 
 export type AccountSettingsDateRadio = {
   [K in DateField]: AccountSettingsRadio[];
 };
-// Эквивалентная короткая форма через встроенный утилитный тип:
+// Эквивалентная короткая форма через встроенный утилитарный тип:
 // export type AccountSettingsDateRadio = Record<DateField, AccountSettingsRadio[]>;
 
 export const accountSettingsSexRadios: AccountSettingsRadio[] = [
@@ -102,3 +107,31 @@ export const accountSettingsDateRadios: AccountSettingsDateRadio = {
     },
   ],
 };
+
+export type AccountSettingsInput = {
+  name: AccountSettingsInputName;
+  id: string;
+  type: HTMLInputTypeAttribute;
+  label: string;
+  placeholder: string;
+  autoComplete: string;
+};
+
+export const accountSettingsInputsConfig: AccountSettingsInput[] = [
+  {
+    name: "account-settings-name",
+    id: "account-settings-name",
+    type: "text",
+    label: "Ваше имя",
+    placeholder: "Имя",
+    autoComplete: "name",
+  },
+  {
+    name: "account-settings-nickname",
+    id: "account-settings-nickname",
+    type: "text",
+    label: "Никнейм",
+    placeholder: "Придумайте никнейм",
+    autoComplete: "name",
+  },
+];
