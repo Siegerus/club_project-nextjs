@@ -2,23 +2,13 @@ import type { Radio } from "@/shared/ui/select";
 
 export type AccountSettingsRadio = Radio;
 
-// type DateField = "days" | "mounths" | "years";
-
-// type DateField = {
-//   days: string;
-//   mounths: string;
-//   years: string;
-// };
-
-// export type AccountSettingsDateRadio = {
-//   [key: DateField]: AccountSettingsSexRadio[];
-// };
+type DateField = "days" | "mounths" | "years";
 
 export type AccountSettingsDateRadio = {
-  days: AccountSettingsRadio[];
-  mounths: AccountSettingsRadio[];
-  years: AccountSettingsRadio[];
+  [K in DateField]: AccountSettingsRadio[];
 };
+// Эквивалентная короткая форма через встроенный утилитный тип:
+// export type AccountSettingsDateRadio = Record<DateField, AccountSettingsRadio[]>;
 
 export const accountSettingsSexRadios: AccountSettingsRadio[] = [
   {
@@ -32,6 +22,21 @@ export const accountSettingsSexRadios: AccountSettingsRadio[] = [
     name: "account-settings-sex",
     label: "Парень",
     value: "male",
+  },
+];
+
+export const accountSettingsVariantRadios: AccountSettingsRadio[] = [
+  {
+    id: "account-settings-couple",
+    name: "account-settings-variant",
+    label: "Мы пара",
+    value: "couple",
+  },
+  {
+    id: "account-settings-single",
+    name: "account-settings-variant",
+    label: "Я одиночка",
+    value: "single",
   },
 ];
 

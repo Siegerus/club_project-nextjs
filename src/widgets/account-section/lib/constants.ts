@@ -36,4 +36,4 @@ export const accountNavs: AccountNavItem[] = [
 
 export const accountHelpTitle = "Онлайн-помощь";
 
-export const accountHelpArrowIconPath = "/icons/down.svg";
+export const accountHelpArrowIconPath = "/icons/arrow-down.svg";
