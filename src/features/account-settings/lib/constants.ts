@@ -9,19 +9,6 @@ export const accountSettingsCheckIconPath = {
 export const accountSettingsArrowMiddlePath = "/icons/arrow-down-middle.svg";
 export const accountSettingsArrowSmallPath = "/icons/arrow-down.svg";
 
-export const accountSettingsInputs = [
-  {
-    id: "account-settings-name",
-    label: "Ваше имя",
-    placeholder: "Имя",
-  },
-  {
-    id: "account-settings-nickname",
-    label: "Никнейм",
-    placeholder: "Придумайте никнейм",
-  },
-];
-
 export const accountSettingsGenderLabel = "Выберете пол";
 export const accountSettingsGenderValue = "Девушка";
 

@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { useState } from "react";
 
 import { cn } from "@/shared/lib";
 import { Input, Select, Button } from "@/shared/ui";
@@ -8,7 +11,6 @@ import {
   accountSettingsBirthDateLabel,
   accountSettingsEmail,
   accountSettingsGenderLabel,
-  accountSettingsInputs,
   accountSettingsName,
   accountSettingsSubmitText,
 } from "../lib";
@@ -16,6 +18,9 @@ import {
   accountSettingsSexRadios,
   accountSettingsDateRadios,
   accountSettingsVariantRadios,
+  accountSettingsInputsConfig,
+  initialFormValues,
+  type AccountSettingsFormValues,
 } from "../model";
 
 const selectControlCommon = cn(
@@ -94,25 +99,10 @@ const styles = {
 };
 
 const AccountSettingsForm = () => {
-  const sexRadios = accountSettingsSexRadios.length
-    ? accountSettingsSexRadios
-    : [];
+  const [formValues, setFormValues] =
+    useState<AccountSettingsFormValues>(initialFormValues);
 
-  const dateRadios = {
-    days: accountSettingsDateRadios.days.length
-      ? accountSettingsDateRadios.days
-      : [],
-    mounths: accountSettingsDateRadios.mounths.length
-      ? accountSettingsDateRadios.mounths
-      : [],
-    years: accountSettingsDateRadios.years.length
-      ? accountSettingsDateRadios.years
-      : [],
-  };
-
-  const variantRadios = accountSettingsVariantRadios.length
-    ? accountSettingsVariantRadios
-    : [];
+  const dateRadios = Object.entries(accountSettingsDateRadios);
 
   return (
     <form className={styles.form}>
@@ -131,14 +121,14 @@ const AccountSettingsForm = () => {
           </div>
         </div>
         <div className={styles.statusList}>
-          {variantRadios.map((radio) => (
+          {accountSettingsVariantRadios.map((radio) => (
             <label className={styles.status} key={radio.id}>
               <input
                 className={styles.statusInput}
                 type="radio"
                 name={radio.name}
                 value={radio.value}
-                defaultChecked={radio.value === "couple"}
+                checked={radio.value === formValues[radio.name]}
               />
               <span
                 className={cn(styles.statusCircle, styles.statusCircleChecked)}
@@ -149,7 +139,7 @@ const AccountSettingsForm = () => {
         </div>
       </div>
       <div className={styles.inputsRow}>
-        {accountSettingsInputs.map((input) => (
+        {accountSettingsInputsConfig.map((input) => (
           <div className={styles.inputGroup} key={input.id}>
             <label className={styles.label} htmlFor={input.id}>
               {input.label}
@@ -158,23 +148,24 @@ const AccountSettingsForm = () => {
               id={input.id}
               inputClass={styles.input}
               placeholder={input.placeholder}
+              value={formValues[input.name]}
             />
           </div>
         ))}
       </div>
-
       <div className={styles.selectsRow}>
         <div className={styles.selectGroup}>
           <span className={styles.label}>{accountSettingsGenderLabel}</span>
           <Select
             isDisabled
-            radios={sexRadios}
+            radios={accountSettingsSexRadios}
             wrapperClass="relative"
             controlClass={styles.selectControlSex}
             labelClass={styles.radioLabel}
             controlIconPath={accountSettingsArrowSmallPath}
             controlIconClass={styles.selectArrow}
             bodyClass={styles.selectBody}
+            formValue={formValues["account-settings-sex"]}
           />
         </div>
         <div className={styles.selectGroup}>
@@ -182,7 +173,7 @@ const AccountSettingsForm = () => {
             {accountSettingsBirthDateLabel}
           </span>
           <div className={styles.dateRow}>
-            {Object.entries(dateRadios).map(([dateKey, radios], i) => {
+            {dateRadios.map(([dateKey, radios], i) => {
               const keyValue = `${dateKey}-${i}`;
               return (
                 <Select
@@ -193,6 +184,7 @@ const AccountSettingsForm = () => {
                   controlIconPath={accountSettingsArrowSmallPath}
                   controlIconClass={styles.selectArrow}
                   bodyClass={styles.selectBody}
+                  formValue={formValues[radios[0].name]}
                 />
               );
             })}
