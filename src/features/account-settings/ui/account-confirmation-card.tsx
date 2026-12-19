@@ -4,37 +4,44 @@ import { cn } from "@/shared/lib";
 import {
   accountConfirmationStatus,
   accountConfirmationTitle,
-  accountSettingsArrowIconPath,
+  accountSettingsArrowMiddlePath,
   accountSettingsCheckIconPath,
 } from "../lib";
 
 const styles = {
   card: cn(
-    "flex items-center justify-between gap-[20px]",
+    "flex items-start md:items-center justify-between gap-[20px]",
     "rounded-small bg-main-bg py-[20px] pr-[20px] pl-[16px] backdrop-blur-[12px]",
-    "md:rounded-base md:p-[30px]",
+    "md:rounded-base md:p-[30px] cursor-pointer",
   ),
-  info: "flex items-center gap-[20px]",
-  icon: "h-[30px] w-[30px] shrink-0 md:h-[44px] md:w-[44px]",
-  textBlock: "flex flex-col gap-[10px]",
+  info: "flex items-start gap-[20px]",
+  icon: "h-[27px] w-[27px] shrink-0 md:h-[39px] md:w-[39px]",
+  textBlock: "flex flex-col justify-start gap-[10px]",
   title: cn(
     "text-base font-extrabold leading-middle text-white",
     "md:text-[32px] md:font-semibold md:leading-[0.8]",
   ),
   status:
-    "text-sm font-medium leading-middle text-white-70 md:text-base xl:text-xl",
-  arrow: "h-[30px] w-[30px] shrink-0 rotate-180",
+    "text-sm md:text-xl font-medium leading-middle text-left text-white-70 ",
+  arrow: "h-[30px] w-[30px] shrink-0",
 };
 
 const AccountConfirmationCard = () => {
   return (
-    <div className={styles.card}>
+    <button className={styles.card}>
       <div className={styles.info}>
         <Image
-          className={styles.icon}
-          src={accountSettingsCheckIconPath}
-          width={44}
-          height={44}
+          className={cn(styles.icon, "block md:hidden")}
+          src={accountSettingsCheckIconPath.mobile}
+          width={27}
+          height={27}
+          alt=""
+        />
+        <Image
+          className={cn(styles.icon, "hidden md:block")}
+          src={accountSettingsCheckIconPath.desktop}
+          width={39}
+          height={39}
           alt=""
         />
         <div className={styles.textBlock}>
@@ -44,12 +51,12 @@ const AccountConfirmationCard = () => {
       </div>
       <Image
         className={styles.arrow}
-        src={accountSettingsArrowIconPath}
+        src={accountSettingsArrowMiddlePath}
         width={30}
         height={30}
         alt=""
       />
-    </div>
+    </button>
   );
 };
 

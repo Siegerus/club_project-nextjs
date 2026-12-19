@@ -60,20 +60,20 @@ export const accountSettingsDateRadios: AccountSettingsDateRadio = {
     {
       id: "account-settings-date-mounth-1",
       name: "account-settings-date-mounth",
-      label: "январь",
-      value: "январь",
+      label: "Янв",
+      value: "Январь",
     },
     {
       id: "account-settings-date-mounth-2",
       name: "account-settings-date-mounth",
-      label: "февраль",
-      value: "февраль",
+      label: "Фев",
+      value: "Февраль",
     },
     {
       id: "account-settings-date-mounth-3",
       name: "account-settings-date-mounth",
-      label: "март",
-      value: "март",
+      label: "Мар",
+      value: "Март",
     },
   ],
   years: [

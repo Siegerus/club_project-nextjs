@@ -1,16 +1,14 @@
 import Image from "next/image";
 
 import { cn } from "@/shared/lib";
-import { Input, Select } from "@/shared/ui";
+import { Input, Select, Button } from "@/shared/ui";
 import {
-  accountSettingsArrowIconPath,
+  accountSettingsArrowSmallPath,
   accountSettingsAvatarPath,
   accountSettingsBirthDateLabel,
-  accountSettingsBirthDateValues,
   accountSettingsCheckIconPath,
   accountSettingsEmail,
   accountSettingsGenderLabel,
-  accountSettingsGenderValue,
   accountSettingsInputs,
   accountSettingsName,
   accountSettingsSubmitText,
@@ -21,7 +19,7 @@ const selectControlCommon = cn(
   "flex items-center justify-between gap-[16px] w-full",
   "rounded-[12px] border-2 border-additional",
   "px-[30px] py-[19px] md:px-[30px] md:py-[20px]",
-  "text-base leading-middle",
+  "text-base leading-middle md:leading-one",
   "shadow-[0_1px_2px_rgba(16,24,40,0.05)] cursor-pointer",
 );
 
@@ -44,7 +42,8 @@ const styles = {
   statusIcon: "h-[24px] w-[24px] shrink-0",
   statusCircle: "h-[20px] w-[20px] shrink-0 rounded-full border border-white",
   statusText: "text-sm font-medium leading-middle text-white md:text-xl",
-  inputsRow: "flex w-full flex-col gap-[20px] xl:flex-row",
+  inputsRow:
+    "flex w-full flex-col md:flex-row gap-[20px] 2xl:gap-[15px] 3xl:gap-[20px]",
   inputGroup: "flex w-full flex-col gap-[10px]",
   label: "text-sm font-medium leading-middle text-white md:text-base",
   input: cn(
@@ -58,25 +57,30 @@ const styles = {
     "before:top-1/2 before:right-[10px] before:-translate-y-1/2",
     "custom-checkbox text-base tracking-base cursor-pointer",
   ),
-  selectsRow:
-    "flex flex-wrap items-end justify-center gap-[10px] xl:gap-[20px]",
+  selectsRow: cn(
+    "flex flex-wrap lg:flex-nowrap xl:flex-wrap 2xl:flex-nowrap items-end justify-center",
+    "gap-[20px] 2xl:gap-[15px] 3xl:gap-[20px]",
+  ),
   selectGroup: "flex flex-col gap-[10px] w-full",
   selectControlSex: cn(
     selectControlCommon,
     "px-[30px] py-[19px] md:px-[30px] md:py-[20px]",
   ),
-  selectControlDate: cn(selectControlCommon, "p-[12px] text-white"),
+  selectDateWrapper: "relative w-[31%] md:w-[32%] xl:w-[32%] 2xl:w-[32%]",
+  selectControlDate: cn(
+    selectControlCommon,
+    "p-[12px] md:p-[20px] text-white gap-0",
+  ),
   selectBody:
-    "z-10 absolute left-0 w-full border-2 border-additional rounded-[12px]",
-  // genderControl: "text-white-40 xl:w-[375px]",
+    "z-15 absolute left-0 w-full border-2 border-additional rounded-[12px]",
   selectArrow: "h-[20px] w-[20px] shrink-0",
-  dateRow: "flex items-center gap-[10px]",
-  dateControl: "text-white",
-  submit: cn(
-    "mx-auto rounded-full font-semibold",
-    "px-[30px] pt-[14px] pb-[16px] text-sm",
-    "xl:px-[50px] xl:pt-[20px] xl:pb-[22px] xl:text-xl",
-    "bg-[#3C2720]/60 text-white-70",
+  dateRow: "flex items-center justify-between gap-[10px]",
+  submitButton: cn(
+    "md:max-w-[302px] 3xl:md:max-w-[302px] mx-auto",
+    "px-[30px] md:px-[30px] pt-[14px] md:pt-[20px] pb-[16px] md:pb-[22px]",
+    "xl:px-[30px] xl:pt-[20px] xl:pb-[22px] 2xl:px-[30px]",
+    "",
+    "bg-[#3C2720]/60 text-sm xl:text-xl font-semibold text-white-70 rounded-full",
   ),
 };
 
@@ -85,18 +89,17 @@ const AccountSettingsForm = () => {
     ? accountSettingsSexRadios
     : [];
 
-  // const dateRadios = {
-  //   days: accountSettingsDateRadios.days.length
-  //     ? accountSettingsDateRadios.days
-  //     : [],
-  //   mounths: accountSettingsDateRadios.mounths.length
-  //     ? accountSettingsDateRadios.days
-  //     : [],
-  //   years: accountSettingsDateRadios.years.length
-  //     ? accountSettingsDateRadios.days
-  //     : [],
-  // };
-  const dateRadios = accountSettingsDateRadios;
+  const dateRadios = {
+    days: accountSettingsDateRadios.days.length
+      ? accountSettingsDateRadios.days
+      : [],
+    mounths: accountSettingsDateRadios.mounths.length
+      ? accountSettingsDateRadios.mounths
+      : [],
+    years: accountSettingsDateRadios.years.length
+      ? accountSettingsDateRadios.years
+      : [],
+  };
 
   return (
     <form className={styles.form}>
@@ -118,7 +121,7 @@ const AccountSettingsForm = () => {
           <div className={styles.status}>
             <Image
               className={styles.statusIcon}
-              src={accountSettingsCheckIconPath}
+              src={accountSettingsCheckIconPath.mobile}
               width={24}
               height={24}
               alt=""
@@ -154,7 +157,7 @@ const AccountSettingsForm = () => {
             wrapperClass="relative"
             controlClass={styles.selectControlSex}
             labelClass={styles.radioLabel}
-            controlIconPath={accountSettingsArrowIconPath}
+            controlIconPath={accountSettingsArrowSmallPath}
             controlIconClass={styles.selectArrow}
             bodyClass={styles.selectBody}
           />
@@ -178,9 +181,9 @@ const AccountSettingsForm = () => {
                 <Select
                   key={keyValue}
                   radios={radios}
-                  wrapperClass="relative"
+                  wrapperClass={styles.selectDateWrapper}
                   controlClass={styles.selectControlDate}
-                  controlIconPath={accountSettingsArrowIconPath}
+                  controlIconPath={accountSettingsArrowSmallPath}
                   controlIconClass={styles.selectArrow}
                   bodyClass={styles.selectBody}
                 />
@@ -222,10 +225,9 @@ const AccountSettingsForm = () => {
           </div>
         </div>
       </div>
-
-      <button className={styles.submit} type="submit" disabled>
+      <Button className={styles.submitButton} type="submit">
         {accountSettingsSubmitText}
-      </button>
+      </Button>
     </form>
   );
 };
