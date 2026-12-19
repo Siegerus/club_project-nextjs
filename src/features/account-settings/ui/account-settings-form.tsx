@@ -88,8 +88,8 @@ const styles = {
     "md:max-w-[302px] 3xl:md:max-w-[302px] mx-auto",
     "px-[30px] md:px-[30px] pt-[14px] md:pt-[20px] pb-[16px] md:pb-[22px]",
     "xl:px-[30px] xl:pt-[20px] xl:pb-[22px] 2xl:px-[30px]",
-    "",
-    "bg-[#3C2720]/60 text-sm xl:text-xl font-semibold text-white-70 rounded-full",
+    "text-sm xl:text-xl font-semibold rounded-full",
+    "disabled:bg-[#3C2720]/60 disabled:text-white-70 button-interactive_fill",
   ),
 };
 
@@ -167,6 +167,7 @@ const AccountSettingsForm = () => {
         <div className={styles.selectGroup}>
           <span className={styles.label}>{accountSettingsGenderLabel}</span>
           <Select
+            isDisabled
             radios={sexRadios}
             wrapperClass="relative"
             controlClass={styles.selectControlSex}
