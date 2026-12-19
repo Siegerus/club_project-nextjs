@@ -6,14 +6,17 @@ import {
   accountSettingsArrowSmallPath,
   accountSettingsAvatarPath,
   accountSettingsBirthDateLabel,
-  accountSettingsCheckIconPath,
   accountSettingsEmail,
   accountSettingsGenderLabel,
   accountSettingsInputs,
   accountSettingsName,
   accountSettingsSubmitText,
 } from "../lib";
-import { accountSettingsSexRadios, accountSettingsDateRadios } from "../model";
+import {
+  accountSettingsSexRadios,
+  accountSettingsDateRadios,
+  accountSettingsVariantRadios,
+} from "../model";
 
 const selectControlCommon = cn(
   "flex items-center justify-between gap-[16px] w-full",
@@ -37,10 +40,16 @@ const styles = {
   name: "text-2xl font-semibold leading-middle text-white md:text-4xl",
   email: "text-sm font-medium leading-middle text-white-70 md:text-xl",
   statusList:
-    "md:ml-auto flex md:flex-col justify-between gap-[55px] md:gap-[10px] md:h-[72px]",
-  status: "flex items-center gap-[12px]",
+    "md:ml-auto flex md:flex-col justify-between gap-[55px] md:gap-[20px] md:h-[72px]",
+  status: "flex items-center gap-[8px] cursor-pointer",
   statusIcon: "h-[24px] w-[24px] shrink-0",
-  statusCircle: "h-[20px] w-[20px] shrink-0 rounded-full border border-white",
+  statusInput: "peer sr-only checkbox-black",
+  statusCircle:
+    "relative h-[20px] w-[20px] shrink-0 rounded-full border border-white",
+  statusCircleChecked: cn(
+    "before:w-[10px] before:h-[10px]",
+    "peer-checked:bg-additional peer-checked:border-none custom-checkbox before-item-centered",
+  ),
   statusText: "text-sm font-medium leading-middle text-white md:text-xl",
   inputsRow:
     "flex w-full flex-col md:flex-row gap-[20px] 2xl:gap-[15px] 3xl:gap-[20px]",
@@ -101,6 +110,10 @@ const AccountSettingsForm = () => {
       : [],
   };
 
+  const variantRadios = accountSettingsVariantRadios.length
+    ? accountSettingsVariantRadios
+    : [];
+
   return (
     <form className={styles.form}>
       <div className={styles.avatarRow}>
@@ -118,20 +131,21 @@ const AccountSettingsForm = () => {
           </div>
         </div>
         <div className={styles.statusList}>
-          <div className={styles.status}>
-            <Image
-              className={styles.statusIcon}
-              src={accountSettingsCheckIconPath.mobile}
-              width={24}
-              height={24}
-              alt=""
-            />
-            <span className={styles.statusText}>Мы пара</span>
-          </div>
-          <div className={styles.status}>
-            <span className={styles.statusCircle} />
-            <span className={styles.statusText}>Я одиночка</span>
-          </div>
+          {variantRadios.map((radio) => (
+            <label className={styles.status} key={radio.id}>
+              <input
+                className={styles.statusInput}
+                type="radio"
+                name={radio.name}
+                value={radio.value}
+                defaultChecked={radio.value === "couple"}
+              />
+              <span
+                className={cn(styles.statusCircle, styles.statusCircleChecked)}
+              />
+              <span className={styles.statusText}>{radio.label}</span>
+            </label>
+          ))}
         </div>
       </div>
       <div className={styles.inputsRow}>
@@ -161,19 +175,11 @@ const AccountSettingsForm = () => {
             controlIconClass={styles.selectArrow}
             bodyClass={styles.selectBody}
           />
-          {/* <div className={cn(styles.selectControl, styles.genderControl)}>
-            <span>{accountSettingsGenderValue}</span>
-            <Image
-              className={styles.selectArrow}
-              src={accountSettingsArrowIconPath}
-              width={20}
-              height={20}
-              alt=""
-            />
-          </div> */}
         </div>
         <div className={styles.selectGroup}>
-          <span className={styles.label}>{accountSettingsBirthDateLabel}</span>
+          <span className={cn(styles.label, "max-w-[86px] md:max-w-[unset]")}>
+            {accountSettingsBirthDateLabel}
+          </span>
           <div className={styles.dateRow}>
             {Object.entries(dateRadios).map(([dateKey, radios], i) => {
               const keyValue = `${dateKey}-${i}`;
@@ -189,39 +195,6 @@ const AccountSettingsForm = () => {
                 />
               );
             })}
-            {/* <Select
-              radios={[]}
-              controlClass={styles.selectControlDate}
-              controlIconPath={accountSettingsArrowIconPath}
-              controlIconClass={styles.selectArrow}
-            />
-            <Select
-              radios={[]}
-              controlClass={styles.selectControlDate}
-              controlIconPath={accountSettingsArrowIconPath}
-              controlIconClass={styles.selectArrow}
-            />
-            <Select
-              radios={[]}
-              controlClass={styles.selectControlDate}
-              controlIconPath={accountSettingsArrowIconPath}
-              controlIconClass={styles.selectArrow}
-            /> */}
-            {/* {accountSettingsBirthDateValues.map((value) => (
-              <div
-                className={cn(styles.selectControl, styles.dateControl)}
-                key={value}
-              >
-                <span>{value}</span>
-                <Image
-                  className={styles.selectArrow}
-                  src={accountSettingsArrowIconPath}
-                  width={20}
-                  height={20}
-                  alt=""
-                />
-              </div>
-            ))} */}
           </div>
         </div>
       </div>
