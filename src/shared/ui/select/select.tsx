@@ -17,6 +17,7 @@ type SelectProps = {
   controlIconClass?: string;
   iconWidth?: number;
   iconHeight?: number;
+  isDisabled?: boolean;
   radios: Radio[];
   formValue?: string;
   onChange?: (e: ChangeEvent<HTMLInputElement>) => void;
@@ -27,6 +28,7 @@ const styles = {
     "flex justify-between items-center",
     "px-[20px] py-[18px] md:py-[22px]",
     "text-base text-white-40 leading-[145%] tracking-base text-left",
+    "disabled:border-disabled-primary disabled:text-disabled-primary",
   ),
   activeControl: "outline-[6px] outline-focus-input text-white",
   controlIcon: "duration-base",
@@ -37,7 +39,6 @@ const styles = {
 };
 
 const Select = ({
-  radios,
   wrapperClass,
   controlClass,
   activeControlClass,
@@ -48,8 +49,10 @@ const Select = ({
   controlIconClass,
   iconWidth = 20,
   iconHeight = 20,
-  onChange,
+  isDisabled = false,
+  radios,
   formValue,
+  onChange,
 }: SelectProps) => {
   const [isBodyVisible, setIsBodyVisible] = useState<boolean>(false);
   const rootRef = useRef<HTMLDivElement | null>(null);
@@ -97,6 +100,7 @@ const Select = ({
   return (
     <div ref={rootRef} className={wrapperClass}>
       <button
+        disabled={isDisabled}
         className={cn(controlClassName, controlClass)}
         onClick={handleControlClick}
         type="button"
@@ -111,6 +115,7 @@ const Select = ({
             className={cn(
               controlIconClassName,
               isBodyVisible && "-scale-y-[1]",
+              isDisabled && "opacity-0",
             )}
             width={iconWidth}
             height={iconHeight}
