@@ -91,10 +91,7 @@ const Select = ({
     };
   }, [rootRef]);
 
-  const activeIndex = Math.max(
-    0,
-    radios.findIndex((radio) => radio.value === formValue),
-  );
+  const activeIndex = radios.findIndex((radio) => radio.value === formValue);
 
   const controlText =
     activeIndex !== -1 ? radios[activeIndex]?.label : notSelectedText;

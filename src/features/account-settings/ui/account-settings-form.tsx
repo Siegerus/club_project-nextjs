@@ -107,6 +107,8 @@ const styles = {
   ),
 };
 
+const DISABLED_SEX_VALUE = "disabled";
+
 const AccountSettingsForm = () => {
   const [formValues, setFormValues] =
     useState<AccountSettingsFormValues>(initialFormValues);
@@ -152,13 +154,7 @@ const AccountSettingsForm = () => {
   const isSelectDisabled = formValues["account-settings-variant"] === "couple";
 
   const isButtonDisabled = useMemo(
-    () =>
-      getDisableStatus<AccountSettingsFormValues>(
-        formValues,
-        isCoupleVariant,
-        DISABLED_SEX_VALUE,
-        "account-settings-sex",
-      ),
+    () => getDisableStatus(formValues, isCoupleVariant),
     [formValues, isCoupleVariant],
   );
 
