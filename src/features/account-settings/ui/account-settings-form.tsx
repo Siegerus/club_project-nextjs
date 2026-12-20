@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { ChangeEvent, useMemo, useState, SubmitEvent } from "react";
 
 import { cn } from "@/shared/lib";
 import { Input, Select, Button } from "@/shared/ui";
@@ -13,6 +13,7 @@ import {
   accountSettingsGenderLabel,
   accountSettingsName,
   accountSettingsSubmitText,
+  getDisableStatus,
 } from "../lib";
 import {
   accountSettingsSexRadios,
@@ -78,7 +79,7 @@ const styles = {
   selectGroup: "flex flex-col gap-[10px] w-full",
   selectControlSex: cn(
     selectControlCommon,
-    "px-[30px] py-[19px] md:px-[30px] md:py-[20px]",
+    "px-[30px] py-[19px] md:px-[30px] md:py-[20px] transition-[border-color] duration-base",
   ),
   selectDateWrapper: "relative w-[31%] md:w-[32%] xl:w-[32%] 2xl:w-[32%]",
   selectControlDate: cn(
@@ -94,18 +95,51 @@ const styles = {
     "px-[30px] md:px-[30px] pt-[14px] md:pt-[20px] pb-[16px] md:pb-[22px]",
     "xl:px-[30px] xl:pt-[20px] xl:pb-[22px] 2xl:px-[30px]",
     "text-sm xl:text-xl font-semibold rounded-full",
-    "disabled:bg-[#3C2720]/60 disabled:text-white-70 button-interactive_fill",
+    "disabled:bg-[#3C2720]/60 disabled:text-white-70 disabled:hover:text-white-70 button-interactive_fill",
   ),
 };
+
+const DISABLED_SEX_VALUE = "disabled";
 
 const AccountSettingsForm = () => {
   const [formValues, setFormValues] =
     useState<AccountSettingsFormValues>(initialFormValues);
 
+  const isCoupleVariant = formValues["account-settings-variant"] === "couple";
+
   const dateRadios = Object.entries(accountSettingsDateRadios);
 
+  const hanleInputChange = (
+    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
+    setFormValues((prevState) => {
+      const nextState = { ...prevState, [e.target.name]: e.target.value };
+
+      if (e.target.name === "account-settings-variant") {
+        nextState["account-settings-sex"] =
+          e.target.value === "couple"
+            ? DISABLED_SEX_VALUE
+            : prevState["account-settings-sex"];
+      }
+
+      return nextState;
+    });
+  };
+
+  const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    console.log(formValues);
+  };
+
+  const isSelectDisabled = formValues["account-settings-variant"] === "couple";
+
+  const isButtonDisabled = useMemo(
+    () => getDisableStatus(formValues, isCoupleVariant),
+    [formValues, isCoupleVariant],
+  );
+
   return (
-    <form className={styles.form}>
+    <form className={styles.form} onSubmit={handleSubmit}>
       <div className={styles.avatarRow}>
         <div className={styles.avatarBlock}>
           <Image
@@ -129,6 +163,7 @@ const AccountSettingsForm = () => {
                 name={radio.name}
                 value={radio.value}
                 checked={radio.value === formValues[radio.name]}
+                onChange={hanleInputChange}
               />
               <span
                 className={cn(styles.statusCircle, styles.statusCircleChecked)}
@@ -146,9 +181,13 @@ const AccountSettingsForm = () => {
             </label>
             <Input
               id={input.id}
+              name={input.name}
               inputClass={styles.input}
               placeholder={input.placeholder}
+              autoComplete={input.autoComplete}
+              type={input.type}
               value={formValues[input.name]}
+              onChange={hanleInputChange}
             />
           </div>
         ))}
@@ -157,7 +196,7 @@ const AccountSettingsForm = () => {
         <div className={styles.selectGroup}>
           <span className={styles.label}>{accountSettingsGenderLabel}</span>
           <Select
-            isDisabled
+            isDisabled={isSelectDisabled}
             radios={accountSettingsSexRadios}
             wrapperClass="relative"
             controlClass={styles.selectControlSex}
@@ -166,13 +205,14 @@ const AccountSettingsForm = () => {
             controlIconClass={styles.selectArrow}
             bodyClass={styles.selectBody}
             formValue={formValues["account-settings-sex"]}
+            onChange={hanleInputChange}
           />
         </div>
         <div className={styles.selectGroup}>
           <span className={cn(styles.label, "max-w-[86px] md:max-w-[unset]")}>
             {accountSettingsBirthDateLabel}
           </span>
-          <div className={styles.dateRow}>
+          <div role="group" className={styles.dateRow}>
             {dateRadios.map(([dateKey, radios], i) => {
               const keyValue = `${dateKey}-${i}`;
               return (
@@ -181,17 +221,23 @@ const AccountSettingsForm = () => {
                   radios={radios}
                   wrapperClass={styles.selectDateWrapper}
                   controlClass={styles.selectControlDate}
+                  labelClass={styles.radioLabel}
                   controlIconPath={accountSettingsArrowSmallPath}
                   controlIconClass={styles.selectArrow}
                   bodyClass={styles.selectBody}
                   formValue={formValues[radios[0].name]}
+                  onChange={hanleInputChange}
                 />
               );
             })}
           </div>
         </div>
       </div>
-      <Button className={styles.submitButton} type="submit">
+      <Button
+        className={styles.submitButton}
+        type="submit"
+        disabled={isButtonDisabled}
+      >
         {accountSettingsSubmitText}
       </Button>
     </form>

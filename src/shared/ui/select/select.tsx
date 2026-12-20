@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState, ChangeEvent, useEffect, useRef } from "react";
 
 import { cn } from "@/shared/lib";
+import { notSelectedText } from "./constants";
 import type { Radio } from "./types";
 
 type SelectProps = {
@@ -90,12 +91,10 @@ const Select = ({
     };
   }, [rootRef]);
 
-  const activeIndex = Math.max(
-    0,
-    radios.findIndex((radio) => radio.value === formValue),
-  );
+  const activeIndex = radios.findIndex((radio) => radio.value === formValue);
 
-  const controlText = radios[activeIndex]?.label ?? "";
+  const controlText =
+    activeIndex !== -1 ? radios[activeIndex]?.label : notSelectedText;
 
   return (
     <div ref={rootRef} className={wrapperClass}>
