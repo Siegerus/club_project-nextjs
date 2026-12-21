@@ -1,7 +1,6 @@
-import { HTMLInputTypeAttribute } from "react";
-
 import type { Radio } from "@/shared/ui/select";
-import { AccountSettingsInputName } from "./types";
+import { MOUNTHS } from "../lib";
+import { AccountSettingsInputName, AccountSettingsInput } from "./types";
 
 export type AccountSettingsRadio = Radio & {
   name: AccountSettingsInputName;
@@ -45,6 +44,61 @@ export const accountSettingsVariantRadios: AccountSettingsRadio[] = [
   },
 ];
 
+export const getDaysInMounth = (mounth: number, year: number): number => {
+  const date = new Date(year, mounth, 0).getDate();
+
+  return mounth && year ? date : 31;
+};
+
+// почему, если возвращать res, то есть ошибка, а нсли сразу return {}, то нет?
+export const getMounthsRadios = (
+  mounths: string[][],
+): AccountSettingsRadio[] => {
+  return mounths.map(([_, mounthName], i) => {
+    const value = String(i + 1);
+    const label = mounthName.split("").splice(0, 3).join("");
+    return {
+      id: `account-settings-date-mounth-${value}`,
+      name: "account-settings-date-mounth",
+      label,
+      value,
+    };
+  });
+};
+export const getYearsRadios = (
+  from: number,
+  to: number,
+): AccountSettingsRadio[] => {
+  const length = to - from + 1;
+  const arr = Array.from({ length }, (_, i) => to - i); // по убыванию
+
+  return arr.map((item) => {
+    const year = String(item);
+    return {
+      id: `account-settings-date-year-${year}`,
+      name: "account-settings-date-year",
+      label: year,
+      value: year,
+    };
+  });
+};
+
+export const getDayRadios = (nums: number): AccountSettingsRadio[] => {
+  const arr = Array.from({ length: nums }, (_, i) => i + 1);
+  return arr.map((item) => {
+    const day = String(item);
+    return {
+      id: `account-settings-date-day-${day}`,
+      name: "account-settings-date-day",
+      label: day,
+      value: day,
+    };
+  });
+};
+
+// console.log(getYearsRadios(2020, 2026));
+// console.log(getMounthsRadios(MOUNTHS));
+// getDayRadios
 export const accountSettingsDateRadios: AccountSettingsDateRadio = {
   days: [
     {
@@ -106,15 +160,6 @@ export const accountSettingsDateRadios: AccountSettingsDateRadio = {
       value: "2026",
     },
   ],
-};
-
-export type AccountSettingsInput = {
-  name: AccountSettingsInputName;
-  id: string;
-  type: HTMLInputTypeAttribute;
-  label: string;
-  placeholder: string;
-  autoComplete: string;
 };
 
 export const accountSettingsInputsConfig: AccountSettingsInput[] = [
