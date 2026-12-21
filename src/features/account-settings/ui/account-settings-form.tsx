@@ -14,7 +14,15 @@ import {
   accountSettingsName,
   accountSettingsSubmitText,
   getDisableStatus,
+  DISABLED_SEX_VALUE,
+  MOUNTHS,
+  selectDateYears,
+  getDayRadios,
+  getMounthsRadios,
+  getYearsRadios,
+  getDaysInMounth,
 } from "../lib";
+
 import {
   accountSettingsSexRadios,
   accountSettingsDateRadios,
@@ -99,8 +107,6 @@ const styles = {
   ),
 };
 
-const DISABLED_SEX_VALUE = "disabled";
-
 const AccountSettingsForm = () => {
   const [formValues, setFormValues] =
     useState<AccountSettingsFormValues>(initialFormValues);
@@ -134,7 +140,13 @@ const AccountSettingsForm = () => {
   const isSelectDisabled = formValues["account-settings-variant"] === "couple";
 
   const isButtonDisabled = useMemo(
-    () => getDisableStatus(formValues, isCoupleVariant),
+    () =>
+      getDisableStatus<AccountSettingsFormValues>(
+        formValues,
+        isCoupleVariant,
+        DISABLED_SEX_VALUE,
+        "account-settings-sex",
+      ),
     [formValues, isCoupleVariant],
   );
 
@@ -215,6 +227,10 @@ const AccountSettingsForm = () => {
           <div role="group" className={styles.dateRow}>
             {dateRadios.map(([dateKey, radios], i) => {
               const keyValue = `${dateKey}-${i}`;
+
+              {
+                console.log(radios);
+              }
               return (
                 <Select
                   key={keyValue}

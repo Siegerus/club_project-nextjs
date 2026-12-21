@@ -9,6 +9,7 @@ export {
 export type {
   AccountSettingsInputName,
   AccountSettingsFormValues,
+  AccountSettingsInput,
 } from "./types";
 
 export { initialFormValues } from "./initial-form-values";
