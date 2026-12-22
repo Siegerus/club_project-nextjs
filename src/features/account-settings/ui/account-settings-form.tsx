@@ -16,20 +16,20 @@ import {
   getDisableStatus,
   DISABLED_SEX_VALUE,
   MOUNTHS,
-  selectDateYears,
-  getDayRadios,
-  getMounthsRadios,
-  getYearsRadios,
+  rangeDateYears,
   getDaysInMounth,
 } from "../lib";
 
 import {
   accountSettingsSexRadios,
-  accountSettingsDateRadios,
   accountSettingsVariantRadios,
   accountSettingsInputsConfig,
   initialFormValues,
+  buildDayRadios,
+  buildMounthsRadios,
+  buildYearsRadios,
   type AccountSettingsFormValues,
+  type AccountSettingsDateRadio,
 } from "../model";
 
 const selectControlCommon = cn(
@@ -113,7 +113,19 @@ const AccountSettingsForm = () => {
 
   const isCoupleVariant = formValues["account-settings-variant"] === "couple";
 
-  const dateRadios = Object.entries(accountSettingsDateRadios);
+  const daysInMounth = () => {
+    const mounth = Number(formValues["account-settings-date-mounth"]);
+    const year = Number(formValues["account-settings-date-year"]);
+
+    return getDaysInMounth(mounth, year);
+  };
+
+  const dateObject = {
+    days: buildDayRadios(daysInMounth()),
+    mounths: buildMounthsRadios(MOUNTHS),
+    years: buildYearsRadios(rangeDateYears.from, rangeDateYears.to),
+  };
+  const dateRadios = Object.entries(dateObject);
 
   const hanleInputChange = (
     e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
