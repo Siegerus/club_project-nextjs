@@ -45,7 +45,7 @@ const styles = {
   ),
   selectControlIcon: "w-[20px] h-[20px]",
   selectBody:
-    "z-10 absolute top-[67px] left-0 w-full border-2 border-additional rounded-smallest",
+    "z-10 absolute top-[67px] left-0 w-full md:pl-[23px] border-2 border-additional rounded-smallest",
   radio: "checkbox-white",
   radioLabel: cn(
     "block w-full",
