@@ -154,18 +154,25 @@
   }
 }
 
+@utility before-item-centered { 
+  &::before {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+}
+
 @utility custom-checkbox {
   &::before {
     content: "";
-    transition: all 0.8s;
   }
 }
  
 @utility checkbox-white {
   background-color: transparent;
 
-  &:checked + label {
-
+  &:checked + * {
     &::before {
       background: var(--white-checkbox-bg) center / cover no-repeat;
     }
@@ -174,8 +181,7 @@
 
 @utility checkbox-black {
     background-color: #fff;
-
-  &:checked + label {
+  &:checked + * {
     &::before {
       background: var(--black-checkbox-bg) center / cover no-repeat;
     }
@@ -183,7 +189,7 @@
 }
 
 @utility custom-radio { 
-    &:checked + label  {
+    &:checked + *  {
       &::before {
         background-color: #fff;
       }
@@ -325,6 +331,7 @@ body {
   background: var(--background);
   font-family: var(--font-sans), sans-serif;
 }
+
 
  
 .container {
