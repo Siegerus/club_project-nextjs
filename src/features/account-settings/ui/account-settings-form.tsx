@@ -97,7 +97,10 @@ const styles = {
     "p-[12px] md:p-[20px] text-white gap-0",
   ),
   selectBody: selectBodyCommon,
-  selectDateBody: cn(selectBodyCommon),
+  selectDateBody: cn(
+    selectBodyCommon,
+    "max-h-[230px] gap-[7px] overflow-y-scroll",
+  ),
   selectArrow: "h-[20px] w-[20px] shrink-0",
   dateRow: "flex items-center justify-between gap-[10px]",
   submitButton: cn(
@@ -250,7 +253,7 @@ const AccountSettingsForm = () => {
                   labelClass={styles.radioLabel}
                   controlIconPath={accountSettingsArrowSmallPath}
                   controlIconClass={styles.selectArrow}
-                  bodyClass={styles.selectBody}
+                  bodyClass={styles.selectDateBody}
                   formValue={formValues[radios[0].name]}
                   onChange={hanleInputChange}
                 />

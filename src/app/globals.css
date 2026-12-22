@@ -221,7 +221,7 @@
     border-radius: 100%;
     border: 1px solid #fff;
   }
-} 
+}  
 
 @utility input-interactive { 
   transition: background-color 0.3s;

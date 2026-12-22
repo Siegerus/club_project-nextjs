@@ -37,6 +37,6 @@ export const MOUNTHS = [
 ];
 
 export const rangeDateYears = {
-  from: 1989,
+  from: 1926,
   to: 2026,
 };
