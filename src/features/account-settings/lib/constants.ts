@@ -19,8 +19,6 @@ export const accountSettingsSubmitText = "Сохранить изменения"
 export const accountConfirmationTitle = "Подтверждение аккаунта";
 export const accountConfirmationStatus = "Не подтверждён";
 
-export const DISABLED_SEX_VALUE = "disabled";
-
 export const MOUNTHS = [
   ["1", "Январь"],
   ["2", "Февраль"],
@@ -35,8 +33,3 @@ export const MOUNTHS = [
   ["11", "Ноябрь"],
   ["12", "Декабрь"],
 ];
-
-export const selectDateYears = {
-  from: 1989,
-  to: 2026,
-};
