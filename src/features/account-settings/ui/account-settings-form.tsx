@@ -29,7 +29,6 @@ import {
   buildMounthsRadios,
   buildYearsRadios,
   type AccountSettingsFormValues,
-  type AccountSettingsDateRadio,
 } from "../model";
 
 const selectControlCommon = cn(
@@ -106,8 +105,6 @@ const styles = {
     "disabled:bg-[#3C2720]/60 disabled:text-white-70 disabled:hover:text-white-70 button-interactive_fill",
   ),
 };
-
-const DISABLED_SEX_VALUE = "disabled";
 
 const AccountSettingsForm = () => {
   const [formValues, setFormValues] =
@@ -235,10 +232,6 @@ const AccountSettingsForm = () => {
           <div role="group" className={styles.dateRow}>
             {dateRadios.map(([dateKey, radios], i) => {
               const keyValue = `${dateKey}-${i}`;
-
-              {
-                console.log(radios);
-              }
               return (
                 <Select
                   key={keyValue}

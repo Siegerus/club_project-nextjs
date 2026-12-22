@@ -1,2 +1,2 @@
 export { getDisableStatus } from "./get-disable-status";
-export { getDaysInMounth } from "./date-radios";
+export { getDaysInMounth } from "./get-days-in-mounth";
