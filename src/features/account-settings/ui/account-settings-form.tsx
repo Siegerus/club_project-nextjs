@@ -14,14 +14,14 @@ import {
   accountSettingsName,
   accountSettingsSubmitText,
   getDisableStatus,
-  DISABLED_SEX_VALUE,
+  DISABLED_GENDER_VALUE,
   MOUNTHS,
   rangeDateYears,
   getDaysInMounth,
 } from "../lib";
 
 import {
-  accountSettingsSexRadios,
+  accountSettingsGenderRadios,
   accountSettingsVariantRadios,
   accountSettingsInputsConfig,
   initialFormValues,
@@ -87,7 +87,7 @@ const styles = {
     "gap-[20px] 2xl:gap-[15px] 3xl:gap-[20px]",
   ),
   selectGroup: "flex flex-col gap-[10px] w-full",
-  selectControlSex: cn(
+  selectControlGender: cn(
     selectControlCommon,
     "px-[30px] py-[19px] md:px-[30px] md:py-[20px] transition-[border-color] duration-base",
   ),
@@ -139,10 +139,10 @@ const AccountSettingsForm = () => {
       const nextState = { ...prevState, [e.target.name]: e.target.value };
 
       if (e.target.name === "account-settings-variant") {
-        nextState["account-settings-sex"] =
+        nextState["account-settings-gender"] =
           e.target.value === "couple"
-            ? DISABLED_SEX_VALUE
-            : prevState["account-settings-sex"];
+            ? DISABLED_GENDER_VALUE
+            : prevState["account-settings-gender"];
       }
 
       return nextState;
@@ -161,8 +161,8 @@ const AccountSettingsForm = () => {
       getDisableStatus<AccountSettingsFormValues>(
         formValues,
         isCoupleVariant,
-        "account-settings-sex",
-        DISABLED_SEX_VALUE,
+        "account-settings-gender",
+        DISABLED_GENDER_VALUE,
       ),
     [formValues, isCoupleVariant],
   );
@@ -226,14 +226,14 @@ const AccountSettingsForm = () => {
           <span className={styles.label}>{accountSettingsGenderLabel}</span>
           <Select
             isDisabled={isSelectDisabled}
-            radios={accountSettingsSexRadios}
+            radios={accountSettingsGenderRadios}
             wrapperClass="relative"
-            controlClass={styles.selectControlSex}
+            controlClass={styles.selectControlGender}
             labelClass={styles.radioLabel}
             controlIconPath={accountSettingsArrowSmallPath}
             controlIconClass={styles.selectArrow}
             bodyClass={styles.selectBody}
-            formValue={formValues["account-settings-sex"]}
+            formValue={formValues["account-settings-gender"]}
             onChange={hanleInputChange}
           />
         </div>

@@ -1,5 +1,5 @@
 export {
-  accountSettingsSexRadios,
+  accountSettingsGenderRadios,
   accountSettingsVariantRadios,
   accountSettingsInputsConfig,
   buildDayRadios,

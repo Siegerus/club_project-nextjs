@@ -1,15 +1,15 @@
 import type { AccountSettingsInput, AccountSettingsRadio } from "./types";
 
-export const accountSettingsSexRadios: AccountSettingsRadio[] = [
+export const accountSettingsGenderRadios: AccountSettingsRadio[] = [
   {
     id: "account-settings-female",
-    name: "account-settings-sex",
+    name: "account-settings-gender",
     label: "Девушка",
     value: "female",
   },
   {
     id: "account-settings-male",
-    name: "account-settings-sex",
+    name: "account-settings-gender",
     label: "Парень",
     value: "male",
   },

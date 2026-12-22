@@ -5,7 +5,7 @@ import type { Radio } from "@/shared/ui/select";
 export type RegistrationInputName =
   | "registration-user"
   | "registration-email"
-  | "registration-sex"
+  | "registration-gender"
   | "registration-password"
   | "registration-password-repeat";
 
@@ -24,7 +24,7 @@ export type RegistrationInput = {
 export type RegistrationFormValues = {
   "registration-user": string;
   "registration-email": string;
-  "registration-sex": string;
+  "registration-gender": string;
   "registration-password": string;
   "registration-password-repeat": string;
   "registration-agreement": boolean;

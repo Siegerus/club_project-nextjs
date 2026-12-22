@@ -19,7 +19,7 @@ export const accountSettingsSubmitText = "Сохранить изменения"
 export const accountConfirmationTitle = "Подтверждение аккаунта";
 export const accountConfirmationStatus = "Не подтверждён";
 
-export const DISABLED_SEX_VALUE = "disabled";
+export const DISABLED_GENDER_VALUE = "disabled";
 
 export const MOUNTHS = [
   ["1", "Январь"],

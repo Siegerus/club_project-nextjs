@@ -4,7 +4,7 @@ import type { Radio } from "@/shared/ui/select";
 export type AccountSettingsInputName =
   | "account-settings-name"
   | "account-settings-nickname"
-  | "account-settings-sex"
+  | "account-settings-gender"
   | "account-settings-variant"
   | "account-settings-date-day"
   | "account-settings-date-mounth"
