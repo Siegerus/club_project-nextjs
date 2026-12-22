@@ -167,7 +167,7 @@
 
 @utility custom-checkbox {
   &::before {
-    content: "";
+    content: ""; 
   }
 }
  

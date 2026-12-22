@@ -1,7 +1,7 @@
 "use client";
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
-import { useState, ChangeEvent, useEffect, useRef } from "react";
+import { useState, ChangeEvent, useEffect, useRef, useId } from "react";
 
 import { cn } from "@/shared/lib";
 import { notSelectedText } from "./constants";
@@ -65,6 +65,8 @@ const Select = ({
     isBodyVisible && activeControlClassName,
   );
 
+  const selectbodyId = useId();
+
   const handleBodyClose = () => {
     setIsBodyVisible(false);
   };
@@ -103,7 +105,7 @@ const Select = ({
         className={cn(controlClassName, controlClass)}
         onClick={handleControlClick}
         type="button"
-        aria-controls="select-body"
+        aria-controls={`select-body-${selectbodyId}`}
         aria-haspopup="listbox"
         aria-expanded={isBodyVisible}
       >
@@ -131,7 +133,7 @@ const Select = ({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             className={cn(styles.body, bodyClass)}
-            id="select-body"
+            id={`select-body-${selectbodyId}`}
           >
             {radios.map((radio) => {
               return (

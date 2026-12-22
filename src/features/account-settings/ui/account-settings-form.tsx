@@ -3,15 +3,15 @@
 import Image from "next/image";
 import { ChangeEvent, useMemo, useState, SubmitEvent } from "react";
 
+import { useCurrentUser } from "@/entities/user";
 import { cn } from "@/shared/lib";
 import { Input, Select, Button } from "@/shared/ui";
+
 import {
   accountSettingsArrowSmallPath,
-  accountSettingsAvatarPath,
   accountSettingsBirthDateLabel,
-  accountSettingsEmail,
+  avatarPlaceholderPath,
   accountSettingsGenderLabel,
-  accountSettingsName,
   accountSettingsSubmitText,
   getDisableStatus,
   DISABLED_GENDER_VALUE,
@@ -99,7 +99,7 @@ const styles = {
   selectBody: selectBodyCommon,
   selectDateBody: cn(
     selectBodyCommon,
-    "max-h-[230px] gap-[7px] overflow-y-scroll",
+    "max-h-[230px] gap-[7px] overflow-y-auto",
   ),
   selectArrow: "h-[20px] w-[20px] shrink-0",
   dateRow: "flex items-center justify-between gap-[10px]",
@@ -115,6 +115,11 @@ const styles = {
 const AccountSettingsForm = () => {
   const [formValues, setFormValues] =
     useState<AccountSettingsFormValues>(initialFormValues);
+  const { userData } = useCurrentUser();
+
+  const userEmail = userData?.email ?? "";
+  const userName = userData?.name ?? "";
+  const avatarIcon = userData?.avatar || avatarPlaceholderPath;
 
   const isCoupleVariant = formValues["account-settings-variant"] === "couple";
 
@@ -136,13 +141,29 @@ const AccountSettingsForm = () => {
     e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     setFormValues((prevState) => {
-      const nextState = { ...prevState, [e.target.name]: e.target.value };
+      const { name, value } = e.target;
+      const nextState = { ...prevState, [name]: value };
 
-      if (e.target.name === "account-settings-variant") {
+      if (name === "account-settings-variant") {
         nextState["account-settings-gender"] =
-          e.target.value === "couple"
+          value === "couple"
             ? DISABLED_GENDER_VALUE
             : prevState["account-settings-gender"];
+      }
+
+      if (
+        name === "account-settings-date-mounth" ||
+        name === "account-settings-date-day"
+      ) {
+        const mounth = Number(nextState["account-settings-date-mounth"]);
+        const year = Number(nextState["account-settings-date-year"]);
+
+        const maxDay = getDaysInMounth(mounth, year);
+
+        nextState["account-settings-date-day"] =
+          Number(nextState["account-settings-date-day"]) > maxDay
+            ? String(maxDay)
+            : nextState["account-settings-date-day"];
       }
 
       return nextState;
@@ -173,14 +194,14 @@ const AccountSettingsForm = () => {
         <div className={styles.avatarBlock}>
           <Image
             className={styles.avatar}
-            src={accountSettingsAvatarPath}
+            src={avatarIcon}
             width={80}
             height={80}
             alt=""
           />
           <div className={styles.userInfo}>
-            <span className={styles.name}>{accountSettingsName}</span>
-            <span className={styles.email}>{accountSettingsEmail}</span>
+            <span className={styles.name}>{userName}</span>
+            <span className={styles.email}>{userEmail}</span>
           </div>
         </div>
         <div className={styles.statusList}>
