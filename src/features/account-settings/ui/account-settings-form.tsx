@@ -39,6 +39,9 @@ const selectControlCommon = cn(
   "shadow-[0_1px_2px_rgba(16,24,40,0.05)] cursor-pointer",
 );
 
+const selectBodyCommon =
+  "z-15 absolute left-0 w-full border-2 border-additional rounded-[12px]";
+
 const styles = {
   form: cn(
     "z-10 flex w-full flex-col gap-[20px]",
@@ -93,8 +96,8 @@ const styles = {
     selectControlCommon,
     "p-[12px] md:p-[20px] text-white gap-0",
   ),
-  selectBody:
-    "z-15 absolute left-0 w-full border-2 border-additional rounded-[12px]",
+  selectBody: selectBodyCommon,
+  selectDateBody: cn(selectBodyCommon),
   selectArrow: "h-[20px] w-[20px] shrink-0",
   dateRow: "flex items-center justify-between gap-[10px]",
   submitButton: cn(
@@ -151,7 +154,13 @@ const AccountSettingsForm = () => {
   const isSelectDisabled = formValues["account-settings-variant"] === "couple";
 
   const isButtonDisabled = useMemo(
-    () => getDisableStatus(formValues, isCoupleVariant),
+    () =>
+      getDisableStatus<AccountSettingsFormValues>(
+        formValues,
+        isCoupleVariant,
+        "account-settings-sex",
+        DISABLED_SEX_VALUE,
+      ),
     [formValues, isCoupleVariant],
   );
 

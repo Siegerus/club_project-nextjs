@@ -48,7 +48,6 @@ export const accountSettingsInputsConfig: AccountSettingsInput[] = [
     autoComplete: "name",
   },
 ];
-// почему, если возвращать res, то есть ошибка, а нсли сразу return {}, то нет?
 export const buildMounthsRadios = (
   mounths: string[][],
 ): AccountSettingsRadio[] => {
