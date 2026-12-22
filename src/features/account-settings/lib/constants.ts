@@ -21,6 +21,8 @@ export const accountConfirmationStatus = "Не подтверждён";
 
 export const DISABLED_GENDER_VALUE = "disabled";
 
+export const avatarPlaceholderPath = "/icons/user-avatar.svg";
+
 export const MOUNTHS = [
   ["1", "Январь"],
   ["2", "Февраль"],

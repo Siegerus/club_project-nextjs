@@ -52,6 +52,7 @@ const AccountMenu = ({
   userData,
   authStatus,
   logout,
+  onClose,
   wrapperClass,
   modalRootRef,
 }: AccountMenuProps) => {
@@ -59,6 +60,10 @@ const AccountMenu = ({
 
   const handleButtonClick = () => {
     logout();
+  };
+
+  const handleLinkClick = () => {
+    onClose();
   };
 
   const isDisabled = authStatus === AuthStatus.Unknown;
@@ -91,7 +96,11 @@ const AccountMenu = ({
       <nav aria-label="Разделы аккаунта">
         <ul className={styles.menu}>
           <li>
-            <Link className={styles.menuItem} href={AppRoute.Account}>
+            <Link
+              className={styles.menuItem}
+              href={AppRoute.Account}
+              onClick={handleLinkClick}
+            >
               <Image
                 className={styles.icon}
                 src={accounLink.iconPath}
@@ -103,7 +112,11 @@ const AccountMenu = ({
             </Link>
           </li>
           <li>
-            <Link className={styles.menuItemBetween} href={AppRoute.Balance}>
+            <Link
+              className={styles.menuItemBetween}
+              href={AppRoute.Balance}
+              onClick={handleLinkClick}
+            >
               <span className={styles.menuItemGroup}>
                 <Image
                   className={styles.icon}
@@ -118,7 +131,11 @@ const AccountMenu = ({
             </Link>
           </li>
           <li>
-            <Link className={styles.menuItem} href={AppRoute.Security}>
+            <Link
+              className={styles.menuItem}
+              href={AppRoute.Security}
+              onClick={handleLinkClick}
+            >
               <Image
                 className={styles.icon}
                 src={settingLink.iconPath}
