@@ -30,9 +30,9 @@ const styles = {
   ),
   activeControl: "outline-[6px] outline-focus-input text-white",
   controlIcon: "duration-base",
-  body: "flex flex-col bg-select-bg",
+  body: "flex flex-col bg-select-bg pt-[10px] pb-[10px] pl-[10px] gap-[20px]",
   radio: "sr-only",
-  labelWrapper: "relative p-[10px]",
+  labelWrapper: "relative",
   label: "text-white",
 };
 
