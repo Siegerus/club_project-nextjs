@@ -5,7 +5,7 @@ export const initialFormValues: AccountSettingsFormValues = {
   "account-settings-nickname": "",
   "account-settings-sex": "disabled",
   "account-settings-variant": "couple",
-  "account-settings-date-day": "2",
-  "account-settings-date-mounth": "Февраль",
-  "account-settings-date-year": "2025",
+  "account-settings-date-day": "1",
+  "account-settings-date-mounth": "1",
+  "account-settings-date-year": "2026",
 };

@@ -90,7 +90,6 @@ const Select = ({
       document.removeEventListener("click", handleClose);
     };
   }, [rootRef]);
-
   const activeIndex = radios.findIndex((radio) => radio.value === formValue);
 
   const controlText =
