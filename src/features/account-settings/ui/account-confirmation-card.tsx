@@ -28,35 +28,37 @@ const styles = {
 
 const AccountConfirmationCard = () => {
   return (
-    <button className={styles.card}>
-      <div className={styles.info}>
-        <Image
-          className={cn(styles.icon, "block md:hidden")}
-          src={accountSettingsCheckIconPath.mobile}
-          width={27}
-          height={27}
-          alt=""
-        />
-        <Image
-          className={cn(styles.icon, "hidden md:block")}
-          src={accountSettingsCheckIconPath.desktop}
-          width={39}
-          height={39}
-          alt=""
-        />
-        <div className={styles.textBlock}>
-          <span className={styles.title}>{accountConfirmationTitle}</span>
-          <span className={styles.status}>{accountConfirmationStatus}</span>
+    <>
+      <div className={styles.card}>
+        <div className={styles.info}>
+          <Image
+            className={cn(styles.icon, "block md:hidden")}
+            src={accountSettingsCheckIconPath.mobile}
+            width={27}
+            height={27}
+            alt=""
+          />
+          <Image
+            className={cn(styles.icon, "hidden md:block")}
+            src={accountSettingsCheckIconPath.desktop}
+            width={39}
+            height={39}
+            alt=""
+          />
+          <div className={styles.textBlock}>
+            <span className={styles.title}>{accountConfirmationTitle}</span>
+            <span className={styles.status}>{accountConfirmationStatus}</span>
+          </div>
         </div>
+        <Image
+          className={styles.arrow}
+          src={accountSettingsArrowMiddlePath}
+          width={30}
+          height={30}
+          alt=""
+        />
       </div>
-      <Image
-        className={styles.arrow}
-        src={accountSettingsArrowMiddlePath}
-        width={30}
-        height={30}
-        alt=""
-      />
-    </button>
+    </>
   );
 };
 

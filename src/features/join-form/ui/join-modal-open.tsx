@@ -37,6 +37,7 @@ const JoinModalOpen = ({
         className={buttonClass}
         onClick={handleOpenModal}
         variant={buttonVariant}
+        aria-haspopup="dialog"
       >
         <span>{buttonText}</span>
       </Button>
