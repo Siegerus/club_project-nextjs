@@ -5,6 +5,7 @@ export type UserData = {
   name: string;
   avatar: string;
   balance: number;
+  confirmStatus: boolean;
 };
 
 export type AuthData = {

@@ -27,7 +27,7 @@ const AccountSettingsModal = ({
       closeItemClass={styles.close}
       onClose={onClose}
     >
-      <div>accountSettingsModal</div>;
+      <div>s</div>;
     </Modal>
   );
 };
