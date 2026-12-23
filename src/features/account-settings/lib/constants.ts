@@ -1,7 +1,3 @@
-export const accountSettingsName = "Имя";
-export const accountSettingsEmail = "info@gmail.com";
-export const accountSettingsAvatarPath = "/icons/user-avatar.svg";
-
 export const accountSettingsCheckIconPath = {
   mobile: "/icons/account-settings-confirmation.svg",
   desktop: "/icons/account-settings-confirmation-desktop.svg",
@@ -10,7 +6,6 @@ export const accountSettingsArrowMiddlePath = "/icons/arrow-down-middle.svg";
 export const accountSettingsArrowSmallPath = "/icons/arrow-down.svg";
 
 export const accountSettingsGenderLabel = "Выберете пол";
-export const accountSettingsGenderValue = "Девушка";
 
 export const accountSettingsBirthDateLabel = "Дата рождения";
 

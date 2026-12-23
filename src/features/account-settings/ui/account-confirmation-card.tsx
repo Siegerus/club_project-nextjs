@@ -1,6 +1,9 @@
+"use client";
+
 import Image from "next/image";
 
-import { cn } from "@/shared/lib";
+import { selectUserData } from "@/entities/user";
+import { cn, useAppSelector } from "@/shared/lib";
 import {
   accountConfirmationStatus,
   accountConfirmationTitle,
@@ -27,6 +30,9 @@ const styles = {
 };
 
 const AccountConfirmationCard = () => {
+  const confirmationStatus = useAppSelector(selectUserData)?.confirmStatus;
+  const isConfirmed = confirmationStatus ? "Подтверждён" : "Не подтверждён";
+
   return (
     <>
       <div className={styles.card}>
@@ -47,7 +53,7 @@ const AccountConfirmationCard = () => {
           />
           <div className={styles.textBlock}>
             <span className={styles.title}>{accountConfirmationTitle}</span>
-            <span className={styles.status}>{accountConfirmationStatus}</span>
+            <span className={styles.status}>{isConfirmed}</span>
           </div>
         </div>
         <Image
