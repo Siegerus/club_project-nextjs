@@ -21,7 +21,7 @@ const styles = {
   icon: "h-[27px] w-[27px] shrink-0 md:h-[39px] md:w-[39px]",
   textBlock: "flex flex-col justify-start gap-[10px]",
   title: cn(
-    "text-base font-extrabold leading-middle text-white",
+    "text-base text-left tracking-base md:tracking-none font-extrabold leading-middle text-white",
     "md:text-[32px] md:font-semibold md:leading-[0.8]",
   ),
   status:
