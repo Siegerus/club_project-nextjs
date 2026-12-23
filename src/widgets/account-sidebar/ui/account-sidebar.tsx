@@ -35,7 +35,6 @@ export const AccountSidebar = () => {
       <ul className={styles.list}>
         {accountNavs.map((item) => {
           const isActive = pathname === item.path;
-
           return (
             <li key={item.path}>
               <Link
