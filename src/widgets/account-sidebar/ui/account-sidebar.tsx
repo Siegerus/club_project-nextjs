@@ -1,5 +1,8 @@
+﻿"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 import { cn } from "@/shared/lib";
 import { accountNavs } from "../lib";
@@ -24,31 +27,35 @@ const styles = {
   icon: "h-[20px] w-[20px] shrink-0",
 };
 
-const AccountSidebar = () => {
+export const AccountSidebar = () => {
+  const pathname = usePathname();
+
   return (
     <nav className={styles.root} aria-label="Разделы аккаунта">
       <ul className={styles.list}>
-        {accountNavs.map((item) => (
-          <li key={item.path}>
-            <Link
-              href={item.path}
-              className={cn(styles.item, item.isActive && styles.activeItem)}
-              aria-current={item.isActive ? "page" : undefined}
-            >
-              <Image
-                className={styles.icon}
-                src={item.iconPath}
-                width={20}
-                height={20}
-                alt=""
-              />
-              <span>{item.text}</span>
-            </Link>
-          </li>
-        ))}
+        {accountNavs.map((item) => {
+          const isActive = pathname === item.path;
+
+          return (
+            <li key={item.path}>
+              <Link
+                href={item.path}
+                className={cn(styles.item, isActive && styles.activeItem)}
+                aria-current={isActive ? "page" : undefined}
+              >
+                <Image
+                  className={styles.icon}
+                  src={item.iconPath}
+                  width={20}
+                  height={20}
+                  alt=""
+                />
+                <span>{item.text}</span>
+              </Link>
+            </li>
+          );
+        })}
       </ul>
     </nav>
   );
 };
-
-export default AccountSidebar;

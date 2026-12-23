@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import { useState } from "react";
@@ -29,7 +29,7 @@ const styles = {
     "text-sm leading-middle text-white md:text-base lg:text-xl xl:text-lg 3xl:text-xl",
 };
 
-const AccountHelp = () => {
+export const AccountHelp = () => {
   const [isListVisible, setIsListVisible] = useState<boolean>(true);
 
   const handleButtonClick = () => {
@@ -76,5 +76,3 @@ const AccountHelp = () => {
     </section>
   );
 };
-
-export default AccountHelp;
