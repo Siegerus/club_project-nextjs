@@ -1,3 +1,6 @@
+export const accountConfirmationTitle = "Подтверждение аккаунта";
+export const accountConfirmationStatus = "Не подтверждён";
+
 export const accountSettingsCheckIconPath = {
   mobile: "/icons/account-settings-confirmation.svg",
   desktop: "/icons/account-settings-confirmation-desktop.svg",
@@ -10,9 +13,15 @@ export const accountSettingsGenderLabel = "Выберете пол";
 export const accountSettingsBirthDateLabel = "Дата рождения";
 
 export const accountSettingsSubmitText = "Сохранить изменения";
+export const accountSettingsTitle = "Настройки аккаунта";
 
-export const accountConfirmationTitle = "Подтверждение аккаунта";
-export const accountConfirmationStatus = "Не подтверждён";
+export const accountSettingsModalTitle = "Подтверждение личности";
+export const accountSettingsModalDescr =
+  "Для вступления в клуб необходимо подтвердить вашу личность. Это помогает нам обеспечить безопасность и комфорт для всех участников";
+export const accountSettingsModalContact =
+  "Для подтверждения личности, пожалуйста, свяжитесь с нашим администратором в Telegram";
+
+export const accountSettingsModalButtonText = "Связаться в Telegram";
 
 export const DISABLED_GENDER_VALUE = "disabled";
 

@@ -5,7 +5,7 @@ import { ChangeEvent, useMemo, useState, SubmitEvent } from "react";
 
 import { useCurrentUser } from "@/entities/user";
 import { cn } from "@/shared/lib";
-import { Input, Select, Button } from "@/shared/ui";
+import { Input, Select, Button, Heading } from "@/shared/ui";
 
 import {
   accountSettingsArrowSmallPath,
@@ -13,6 +13,7 @@ import {
   avatarPlaceholderPath,
   accountSettingsGenderLabel,
   accountSettingsSubmitText,
+  accountSettingsTitle,
   getDisableStatus,
   DISABLED_GENDER_VALUE,
   MOUNTHS,
@@ -190,6 +191,8 @@ const AccountSettingsForm = () => {
 
   return (
     <form className={styles.form} onSubmit={handleSubmit}>
+      <Heading level="h1" title={accountSettingsTitle} className="sr-only" />
+
       <div className={styles.avatarRow}>
         <div className={styles.avatarBlock}>
           <Image
