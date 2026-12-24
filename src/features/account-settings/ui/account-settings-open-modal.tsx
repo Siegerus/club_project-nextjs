@@ -3,15 +3,17 @@
 import { AnimatePresence } from "framer-motion";
 
 import { useModal } from "@/shared/lib";
+import AccountConfirmationCard from "./account-confirmation-card";
 import AccountSettingsModal from "./account-settings-modal";
 
-type AccountSettingsModaProps = {
-  children: React.ReactNode;
-};
-
-const AccountSettingsOpenModal = ({ children }: AccountSettingsModaProps) => {
-  const { isModalOpen, handleCloseModal, handleOpenModal, modalRootRef } =
-    useModal<HTMLDivElement>();
+const AccountSettingsOpenModal = () => {
+  const {
+    isModalOpen,
+    handleCloseModal,
+    handleOpenModal,
+    modalRootRef,
+    toggleNodeRef,
+  } = useModal<HTMLDivElement>();
 
   const handleOpenButtonClick = () => {
     handleOpenModal();
@@ -19,14 +21,10 @@ const AccountSettingsOpenModal = ({ children }: AccountSettingsModaProps) => {
 
   return (
     <>
-      <button
-        type="button"
+      <AccountConfirmationCard
         onClick={handleOpenButtonClick}
-        aria-label="Открыть окно подтверждения личности"
-        aria-haspopup="dialog"
-      >
-        {children}
-      </button>
+        buttonRef={toggleNodeRef}
+      />
       <AnimatePresence>
         {isModalOpen && (
           <AccountSettingsModal

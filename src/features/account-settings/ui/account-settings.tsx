@@ -1,4 +1,3 @@
-import AccountConfirmationCard from "./account-confirmation-card";
 import AccountSettingsForm from "./account-settings-form";
 import AccountSettingsOpenModal from "./account-settings-open-modal";
 
@@ -10,9 +9,7 @@ const AccountSettings = () => {
   return (
     <div className={styles.root}>
       <AccountSettingsForm />
-      <AccountSettingsOpenModal>
-        <AccountConfirmationCard />
-      </AccountSettingsOpenModal>
+      <AccountSettingsOpenModal />
     </div>
   );
 };

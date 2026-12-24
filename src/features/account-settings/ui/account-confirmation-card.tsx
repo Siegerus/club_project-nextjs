@@ -5,11 +5,15 @@ import Image from "next/image";
 import { selectUserData } from "@/entities/user";
 import { cn, useAppSelector } from "@/shared/lib";
 import {
-  accountConfirmationStatus,
   accountConfirmationTitle,
   accountSettingsArrowMiddlePath,
   accountSettingsCheckIconPath,
 } from "../lib";
+
+type AccountConfirmationCardProps = {
+  buttonRef: React.RefObject<HTMLButtonElement | null>;
+  onClick: () => void;
+};
 
 const styles = {
   card: cn(
@@ -29,42 +33,54 @@ const styles = {
   arrow: "h-[30px] w-[30px] shrink-0",
 };
 
-const AccountConfirmationCard = () => {
-  const confirmationStatus = useAppSelector(selectUserData)?.confirmStatus;
-  const isConfirmed = confirmationStatus ? "Подтверждён" : "Не подтверждён";
+const AccountConfirmationCard = ({
+  onClick,
+  buttonRef,
+}: AccountConfirmationCardProps) => {
+  const isConfirmed = useAppSelector(selectUserData)?.confirmStatus;
+  const confirmationStatus = isConfirmed ? "Подтверждён" : "Не подтверждён";
+
+  const handleButtonClick = () => {
+    onClick();
+  };
 
   return (
-    <>
-      <div className={styles.card}>
-        <div className={styles.info}>
-          <Image
-            className={cn(styles.icon, "block md:hidden")}
-            src={accountSettingsCheckIconPath.mobile}
-            width={27}
-            height={27}
-            alt=""
-          />
-          <Image
-            className={cn(styles.icon, "hidden md:block")}
-            src={accountSettingsCheckIconPath.desktop}
-            width={39}
-            height={39}
-            alt=""
-          />
-          <div className={styles.textBlock}>
-            <span className={styles.title}>{accountConfirmationTitle}</span>
-            <span className={styles.status}>{isConfirmed}</span>
-          </div>
-        </div>
+    <button
+      ref={buttonRef}
+      className={styles.card}
+      type="button"
+      onClick={handleButtonClick}
+      aria-label="Открыть окно подтверждения личности"
+      aria-haspopup="dialog"
+    >
+      <div className={styles.info}>
         <Image
-          className={styles.arrow}
-          src={accountSettingsArrowMiddlePath}
-          width={30}
-          height={30}
+          className={cn(styles.icon, "block md:hidden")}
+          src={accountSettingsCheckIconPath.mobile}
+          width={27}
+          height={27}
           alt=""
         />
+        <Image
+          className={cn(styles.icon, "hidden md:block")}
+          src={accountSettingsCheckIconPath.desktop}
+          width={39}
+          height={39}
+          alt=""
+        />
+        <div className={styles.textBlock}>
+          <span className={styles.title}>{accountConfirmationTitle}</span>
+          <span className={styles.status}>{confirmationStatus}</span>
+        </div>
       </div>
-    </>
+      <Image
+        className={styles.arrow}
+        src={accountSettingsArrowMiddlePath}
+        width={30}
+        height={30}
+        alt=""
+      />
+    </button>
   );
 };
 

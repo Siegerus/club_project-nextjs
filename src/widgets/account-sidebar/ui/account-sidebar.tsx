@@ -20,7 +20,7 @@ const styles = {
   item: cn(
     "flex shrink-0 items-center gap-[12px]",
     "text-sm leading-middle font-medium text-white-70",
-    "duration-base transition-colors hover:text-white",
+    "hover:text-white",
     "md:text-base lg:text-xl xl:text-lg 3xl:text-xl",
   ),
   activeItem: "font-extrabold text-white",
