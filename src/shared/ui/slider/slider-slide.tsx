@@ -1,3 +1,5 @@
+"use client";
+
 import { motion } from "framer-motion";
 
 import Image from "next/image";
@@ -7,7 +9,7 @@ import { ratingIconPath } from "./lib";
 import { Slide } from "./types";
 
 type SliderSlideProps = {
-  currentSlide: Slide;
+  currentSlide?: Slide;
 };
 
 const styles = {

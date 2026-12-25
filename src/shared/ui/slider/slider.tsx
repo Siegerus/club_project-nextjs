@@ -52,7 +52,10 @@ const Slider = ({
           status={status}
           reload={reload}
         />
-        <SliderArrows sliderItems={sliderItems} onClick={handleArrowClick} />
+        <SliderArrows
+          slidesLength={sliderItems.length}
+          onClick={handleArrowClick}
+        />
       </div>
     </article>
   );
