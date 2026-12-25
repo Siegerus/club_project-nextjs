@@ -1,5 +1,4 @@
 export const accountConfirmationTitle = "Подтверждение аккаунта";
-export const accountConfirmationStatus = "Не подтверждён";
 
 export const accountSettingsCheckIconPath = {
   mobile: "/icons/account-settings-confirmation.svg",
@@ -8,7 +7,7 @@ export const accountSettingsCheckIconPath = {
 export const accountSettingsArrowMiddlePath = "/icons/arrow-down-middle.svg";
 export const accountSettingsArrowSmallPath = "/icons/arrow-down.svg";
 
-export const accountSettingsGenderLabel = "Выберете пол";
+export const accountSettingsGenderLabel = "Выберите пол";
 
 export const accountSettingsBirthDateLabel = "Дата рождения";
 
@@ -45,4 +44,9 @@ export const MOUNTHS = [
 export const rangeDateYears = {
   from: 1926,
   to: 2026,
+};
+
+export const confirmationText = {
+  true: "Подтверждён",
+  false: "Не подтверждён",
 };

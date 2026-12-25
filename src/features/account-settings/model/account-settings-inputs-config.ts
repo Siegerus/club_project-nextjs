@@ -18,15 +18,15 @@ export const accountSettingsGenderRadios: AccountSettingsRadio[] = [
 export const accountSettingsVariantRadios: AccountSettingsRadio[] = [
   {
     id: "account-settings-couple",
-    name: "account-settings-variant",
+    name: "account-settings-couple-variant",
     label: "Мы пара",
-    value: "couple",
+    value: "true",
   },
   {
     id: "account-settings-single",
-    name: "account-settings-variant",
+    name: "account-settings-couple-variant",
     label: "Я одиночка",
-    value: "single",
+    value: "false",
   },
 ];
 

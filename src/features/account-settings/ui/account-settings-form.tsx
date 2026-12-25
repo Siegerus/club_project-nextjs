@@ -4,7 +4,7 @@ import Image from "next/image";
 import { ChangeEvent, useMemo, useState, SubmitEvent } from "react";
 
 import { useCurrentUser } from "@/entities/user";
-import { cn } from "@/shared/lib";
+import { cn, LoadingStatus } from "@/shared/lib";
 import { Input, Select, Button, Heading } from "@/shared/ui";
 
 import {
@@ -114,15 +114,50 @@ const styles = {
 };
 
 const AccountSettingsForm = () => {
+  const { userData, loadingStatus } = useCurrentUser();
+
+  const userDataValues: AccountSettingsFormValues = useMemo(() => {
+    return {
+      "account-settings-name":
+        userData?.name ?? initialFormValues["account-settings-name"],
+      "account-settings-nickname":
+        userData?.nickName ?? initialFormValues["account-settings-nickname"],
+      "account-settings-gender":
+        userData?.gender ?? initialFormValues["account-settings-gender"],
+      "account-settings-couple-variant": userData?.isCouple
+        ? String(userData?.isCouple)
+        : String(initialFormValues["account-settings-couple-variant"]),
+      "account-settings-date-day":
+        userData?.birthday?.day ??
+        initialFormValues["account-settings-date-day"],
+      "account-settings-date-mounth":
+        userData?.birthday?.mounth ??
+        initialFormValues["account-settings-date-mounth"],
+      "account-settings-date-year":
+        userData?.birthday?.year ??
+        initialFormValues["account-settings-date-year"],
+    };
+  }, [userData]);
+
   const [formValues, setFormValues] =
     useState<AccountSettingsFormValues>(initialFormValues);
-  const { userData } = useCurrentUser();
+  const [prevUserData, setPrevUserData] = useState<typeof userData>(null);
+
+  if (
+    loadingStatus === LoadingStatus.Success &&
+    userData &&
+    userData !== prevUserData
+  ) {
+    setPrevUserData(userData);
+    setFormValues(userDataValues);
+  }
 
   const userEmail = userData?.email ?? "";
   const userName = userData?.name ?? "";
   const avatarIcon = userData?.avatar || avatarPlaceholderPath;
 
-  const isCoupleVariant = formValues["account-settings-variant"] === "couple";
+  const isCoupleVariant =
+    formValues["account-settings-couple-variant"] === "true";
 
   const daysInMounth = () => {
     const mounth = Number(formValues["account-settings-date-mounth"]);
@@ -145,9 +180,9 @@ const AccountSettingsForm = () => {
       const { name, value } = e.target;
       const nextState = { ...prevState, [name]: value };
 
-      if (name === "account-settings-variant") {
+      if (name === "account-settings-couple-variant") {
         nextState["account-settings-gender"] =
-          value === "couple"
+          value === "true"
             ? DISABLED_GENDER_VALUE
             : prevState["account-settings-gender"];
       }
@@ -176,8 +211,6 @@ const AccountSettingsForm = () => {
     console.log(formValues);
   };
 
-  const isSelectDisabled = formValues["account-settings-variant"] === "couple";
-
   const isButtonDisabled = useMemo(
     () =>
       getDisableStatus<AccountSettingsFormValues>(
@@ -192,7 +225,6 @@ const AccountSettingsForm = () => {
   return (
     <form className={styles.form} onSubmit={handleSubmit}>
       <Heading level="h1" title={accountSettingsTitle} className="sr-only" />
-
       <div className={styles.avatarRow}>
         <div className={styles.avatarBlock}>
           <Image
@@ -249,7 +281,7 @@ const AccountSettingsForm = () => {
         <div className={styles.selectGroup}>
           <span className={styles.label}>{accountSettingsGenderLabel}</span>
           <Select
-            isDisabled={isSelectDisabled}
+            isDisabled={isCoupleVariant}
             radios={accountSettingsGenderRadios}
             wrapperClass="relative"
             controlClass={styles.selectControlGender}

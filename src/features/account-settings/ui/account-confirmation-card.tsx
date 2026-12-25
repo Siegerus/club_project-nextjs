@@ -8,6 +8,7 @@ import {
   accountConfirmationTitle,
   accountSettingsArrowMiddlePath,
   accountSettingsCheckIconPath,
+  confirmationText,
 } from "../lib";
 
 type AccountConfirmationCardProps = {
@@ -38,7 +39,9 @@ const AccountConfirmationCard = ({
   buttonRef,
 }: AccountConfirmationCardProps) => {
   const isConfirmed = useAppSelector(selectUserData)?.confirmStatus;
-  const confirmationStatus = isConfirmed ? "Подтверждён" : "Не подтверждён";
+  const confirmationStatus = isConfirmed
+    ? confirmationText.true
+    : confirmationText.false;
 
   const handleButtonClick = () => {
     onClick();
