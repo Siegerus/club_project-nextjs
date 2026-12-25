@@ -1,35 +1,22 @@
 "use client";
 
 import Image from "next/image";
-import { ChangeEvent, useMemo, useState, SubmitEvent } from "react";
 
-import { useCurrentUser } from "@/entities/user";
-import { cn, LoadingStatus } from "@/shared/lib";
-import { Input, Select, Button, Heading } from "@/shared/ui";
+import { cn } from "@/shared/lib";
+import { Button, Heading, Input, Select } from "@/shared/ui";
 
 import {
   accountSettingsArrowSmallPath,
   accountSettingsBirthDateLabel,
-  avatarPlaceholderPath,
   accountSettingsGenderLabel,
   accountSettingsSubmitText,
   accountSettingsTitle,
-  getDisableStatus,
-  DISABLED_GENDER_VALUE,
-  MOUNTHS,
-  rangeDateYears,
-  getDaysInMounth,
 } from "../lib";
-
 import {
   accountSettingsGenderRadios,
-  accountSettingsVariantRadios,
   accountSettingsInputsConfig,
-  initialFormValues,
-  buildDayRadios,
-  buildMounthsRadios,
-  buildYearsRadios,
-  type AccountSettingsFormValues,
+  accountSettingsVariantRadios,
+  useAccountSettingsForm,
 } from "../model";
 
 const selectControlCommon = cn(
@@ -114,113 +101,17 @@ const styles = {
 };
 
 const AccountSettingsForm = () => {
-  const { userData, loadingStatus } = useCurrentUser();
-
-  const userDataValues: AccountSettingsFormValues = useMemo(() => {
-    return {
-      "account-settings-name":
-        userData?.name ?? initialFormValues["account-settings-name"],
-      "account-settings-nickname":
-        userData?.nickName ?? initialFormValues["account-settings-nickname"],
-      "account-settings-gender":
-        userData?.gender ?? initialFormValues["account-settings-gender"],
-      "account-settings-couple-variant": userData?.isCouple
-        ? String(userData?.isCouple)
-        : String(initialFormValues["account-settings-couple-variant"]),
-      "account-settings-date-day":
-        userData?.birthday?.day ??
-        initialFormValues["account-settings-date-day"],
-      "account-settings-date-mounth":
-        userData?.birthday?.mounth ??
-        initialFormValues["account-settings-date-mounth"],
-      "account-settings-date-year":
-        userData?.birthday?.year ??
-        initialFormValues["account-settings-date-year"],
-    };
-  }, [userData]);
-
-  const [formValues, setFormValues] =
-    useState<AccountSettingsFormValues>(initialFormValues);
-  const [prevUserData, setPrevUserData] = useState<typeof userData>(null);
-
-  if (
-    loadingStatus === LoadingStatus.Success &&
-    userData &&
-    userData !== prevUserData
-  ) {
-    setPrevUserData(userData);
-    setFormValues(userDataValues);
-  }
-
-  const userEmail = userData?.email ?? "";
-  const userName = userData?.name ?? "";
-  const avatarIcon = userData?.avatar || avatarPlaceholderPath;
-
-  const isCoupleVariant =
-    formValues["account-settings-couple-variant"] === "true";
-
-  const daysInMounth = () => {
-    const mounth = Number(formValues["account-settings-date-mounth"]);
-    const year = Number(formValues["account-settings-date-year"]);
-
-    return getDaysInMounth(mounth, year);
-  };
-
-  const dateObject = {
-    days: buildDayRadios(daysInMounth()),
-    mounths: buildMounthsRadios(MOUNTHS),
-    years: buildYearsRadios(rangeDateYears.from, rangeDateYears.to),
-  };
-  const dateRadios = Object.entries(dateObject);
-
-  const hanleInputChange = (
-    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-  ) => {
-    setFormValues((prevState) => {
-      const { name, value } = e.target;
-      const nextState = { ...prevState, [name]: value };
-
-      if (name === "account-settings-couple-variant") {
-        nextState["account-settings-gender"] =
-          value === "true"
-            ? DISABLED_GENDER_VALUE
-            : prevState["account-settings-gender"];
-      }
-
-      if (
-        name === "account-settings-date-mounth" ||
-        name === "account-settings-date-day"
-      ) {
-        const mounth = Number(nextState["account-settings-date-mounth"]);
-        const year = Number(nextState["account-settings-date-year"]);
-
-        const maxDay = getDaysInMounth(mounth, year);
-
-        nextState["account-settings-date-day"] =
-          Number(nextState["account-settings-date-day"]) > maxDay
-            ? String(maxDay)
-            : nextState["account-settings-date-day"];
-      }
-
-      return nextState;
-    });
-  };
-
-  const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    console.log(formValues);
-  };
-
-  const isButtonDisabled = useMemo(
-    () =>
-      getDisableStatus<AccountSettingsFormValues>(
-        formValues,
-        isCoupleVariant,
-        "account-settings-gender",
-        DISABLED_GENDER_VALUE,
-      ),
-    [formValues, isCoupleVariant],
-  );
+  const {
+    dateRadios,
+    formValues,
+    handleInputChange,
+    handleSubmit,
+    isButtonDisabled,
+    isCoupleVariant,
+    userName,
+    userEmail,
+    avatarIcon,
+  } = useAccountSettingsForm();
 
   return (
     <form className={styles.form} onSubmit={handleSubmit}>
@@ -248,7 +139,7 @@ const AccountSettingsForm = () => {
                 name={radio.name}
                 value={radio.value}
                 checked={radio.value === formValues[radio.name]}
-                onChange={hanleInputChange}
+                onChange={handleInputChange}
               />
               <span
                 className={cn(styles.statusCircle, styles.statusCircleChecked)}
@@ -272,7 +163,7 @@ const AccountSettingsForm = () => {
               autoComplete={input.autoComplete}
               type={input.type}
               value={formValues[input.name]}
-              onChange={hanleInputChange}
+              onChange={handleInputChange}
             />
           </div>
         ))}
@@ -290,7 +181,7 @@ const AccountSettingsForm = () => {
             controlIconClass={styles.selectArrow}
             bodyClass={styles.selectBody}
             formValue={formValues["account-settings-gender"]}
-            onChange={hanleInputChange}
+            onChange={handleInputChange}
           />
         </div>
         <div className={styles.selectGroup}>
@@ -298,23 +189,20 @@ const AccountSettingsForm = () => {
             {accountSettingsBirthDateLabel}
           </span>
           <div role="group" className={styles.dateRow}>
-            {dateRadios.map(([dateKey, radios], i) => {
-              const keyValue = `${dateKey}-${i}`;
-              return (
-                <Select
-                  key={keyValue}
-                  radios={radios}
-                  wrapperClass={styles.selectDateWrapper}
-                  controlClass={styles.selectControlDate}
-                  labelClass={styles.radioLabel}
-                  controlIconPath={accountSettingsArrowSmallPath}
-                  controlIconClass={styles.selectArrow}
-                  bodyClass={styles.selectDateBody}
-                  formValue={formValues[radios[0].name]}
-                  onChange={hanleInputChange}
-                />
-              );
-            })}
+            {dateRadios.map(([key, radios]) => (
+              <Select
+                key={key}
+                radios={radios}
+                wrapperClass={styles.selectDateWrapper}
+                controlClass={styles.selectControlDate}
+                labelClass={styles.radioLabel}
+                controlIconPath={accountSettingsArrowSmallPath}
+                controlIconClass={styles.selectArrow}
+                bodyClass={styles.selectDateBody}
+                formValue={formValues[radios[0].name]}
+                onChange={handleInputChange}
+              />
+            ))}
           </div>
         </div>
       </div>
