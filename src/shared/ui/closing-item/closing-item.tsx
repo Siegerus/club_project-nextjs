@@ -7,10 +7,6 @@ type ClosingItemProps = {
   variant?: "button" | "div";
 };
 
-const styles = {
-  button: "",
-};
-
 const ClosingItem = ({
   label,
   buttonClass,
@@ -19,7 +15,7 @@ const ClosingItem = ({
 }: ClosingItemProps) => {
   const closeElement = {
     CloseTag: variant,
-    className: cn(styles.button, buttonClass),
+    className: buttonClass,
     extraProps:
       variant === "button"
         ? // В изменяемом объекте-литерале литералы «расширяются» до базовых типов:

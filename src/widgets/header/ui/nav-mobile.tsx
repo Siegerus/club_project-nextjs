@@ -25,7 +25,7 @@ const styles = {
     "bg-nav-gradient overflow-y-scroll",
   ),
   topBar: cn(
-    "flex justify-between items-center",
+    "flex justify-between items-start",
     "max-w-[600px] mx-auto p-[14px]",
     "rounded-full bg-main-bg",
   ),

@@ -20,7 +20,7 @@ export const registrationInputsConfig: RegistrationInput[] = [
     autoComplete: "email",
     mbSmall: true,
   },
-  { id: "registration-sex", name: "registration-sex", isSelect: true },
+  { id: "registration-gender", name: "registration-gender", isSelect: true },
   {
     id: "registration-password",
     name: "registration-password",
@@ -45,19 +45,19 @@ export const registrationInputsConfig: RegistrationInput[] = [
 export const registrationRadiosConfig: RegistrationRadio[] = [
   {
     id: "female",
-    name: "registration-sex",
+    name: "registration-gender",
     label: "Девушка",
     value: "female",
   },
   {
     id: "male",
-    name: "registration-sex",
+    name: "registration-gender",
     label: "Парень",
     value: "male",
   },
   {
     id: "couple",
-    name: "registration-sex",
+    name: "registration-gender",
     label: "Пара",
     value: "couple",
   },

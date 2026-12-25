@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import { useState } from "react";
@@ -22,14 +22,13 @@ const styles = {
     "text-sm font-extrabold leading-middle text-white md:text-xl xl:text-lg 3xl:text-xl",
   arrow: "h-[24px] w-[24px] shrink-0 duration-base",
   contactList: "flex items-center",
-  contactItem:
-    "flex items-center gap-[12px] h-0 overflow-hidden opacity-0 duration-base",
+  contactItem: "h-0 overflow-hidden opacity-0 duration-base",
   contactIcon: "h-[24px] w-[24px] shrink-0",
   contactText:
     "text-sm leading-middle text-white md:text-base lg:text-xl xl:text-lg 3xl:text-xl",
 };
 
-const AccountHelp = () => {
+export const AccountHelp = () => {
   const [isListVisible, setIsListVisible] = useState<boolean>(true);
 
   const handleButtonClick = () => {
@@ -61,14 +60,21 @@ const AccountHelp = () => {
                 isListVisible && "max-h-[unset] h-auto opacity-[1]",
               )}
             >
-              <Image
-                className={styles.contactIcon}
-                src={item.iconPath}
-                width={24}
-                height={24}
-                alt=""
-              />
-              <span className={styles.contactText}>{item.label}</span>
+              <a
+                className="flex items-center gap-[12px]"
+                href={item.link}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Image
+                  className={styles.contactIcon}
+                  src={item.iconPath}
+                  width={24}
+                  height={24}
+                  alt=""
+                />
+                <span className={styles.contactText}>{item.label}</span>
+              </a>
             </li>
           );
         })}
@@ -76,5 +82,3 @@ const AccountHelp = () => {
     </section>
   );
 };
-
-export default AccountHelp;
