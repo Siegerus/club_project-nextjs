@@ -7,7 +7,7 @@ import { RefObject } from "react";
 
 import type { UserData } from "@/entities/user";
 import { cn, LoadingStatus, AuthStatus, AppRoute } from "@/shared/lib";
-import { accounLink, balanceLink, settingLink, exitButtonText } from "../lib";
+import { accountMenuItems, exitButtonText } from "../lib";
 
 type AccountMenuProps = {
   userAvatar: string;
@@ -95,57 +95,46 @@ const AccountMenu = ({
       </div>
       <nav aria-label="Разделы аккаунта">
         <ul className={styles.menu}>
-          <li>
-            <Link
-              className={styles.menuItem}
-              href={AppRoute.Account}
-              onClick={handleLinkClick}
-            >
-              <Image
-                className={styles.icon}
-                src={accounLink.iconPath}
-                width={24}
-                height={24}
-                alt=""
-              />
-              <span className={styles.menuText}>{accounLink.text}</span>
-            </Link>
-          </li>
-          <li>
-            <Link
-              className={styles.menuItemBetween}
-              href={AppRoute.Balance}
-              onClick={handleLinkClick}
-            >
-              <span className={styles.menuItemGroup}>
-                <Image
-                  className={styles.icon}
-                  src={balanceLink.iconPath}
-                  width={24}
-                  height={24}
-                  alt=""
-                />
-                <span className={styles.menuText}>{balanceLink.text}</span>
-              </span>
-              <span className={styles.balance}>{balance}</span>
-            </Link>
-          </li>
-          <li>
-            <Link
-              className={styles.menuItem}
-              href={AppRoute.Security}
-              onClick={handleLinkClick}
-            >
-              <Image
-                className={styles.icon}
-                src={settingLink.iconPath}
-                width={24}
-                height={24}
-                alt=""
-              />
-              <span className={styles.menuText}>{settingLink.text}</span>
-            </Link>
-          </li>
+          {accountMenuItems.map((item) => (
+            <li key={item.href}>
+              <Link
+                className={
+                  item.href === AppRoute.Balance
+                    ? styles.menuItemBetween
+                    : styles.menuItem
+                }
+                href={item.href}
+                onClick={handleLinkClick}
+              >
+                {item.href === AppRoute.Balance ? (
+                  <>
+                    <span className={styles.menuItemGroup}>
+                      <Image
+                        className={styles.icon}
+                        src={item.iconPath}
+                        width={24}
+                        height={24}
+                        alt=""
+                      />
+                      <span className={styles.menuText}>{item.text}</span>
+                    </span>
+                    <span className={styles.balance}>{balance}</span>
+                  </>
+                ) : (
+                  <>
+                    <Image
+                      className={styles.icon}
+                      src={item.iconPath}
+                      width={24}
+                      height={24}
+                      alt=""
+                    />
+                    <span className={styles.menuText}>{item.text}</span>
+                  </>
+                )}
+              </Link>
+            </li>
+          ))}
         </ul>
       </nav>
       <button
