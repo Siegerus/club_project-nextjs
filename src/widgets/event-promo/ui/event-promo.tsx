@@ -142,6 +142,7 @@ const EventPromo = ({ eventId }: EventPromoProps) => {
   const { tabs, date, image, title, watermark } = activeEvent;
   const visibleTabs = isMobile ? tabs.slice(0, 3) : tabs;
   const { day, genitiveMonth, year } = getFormattedDate(date);
+
   return (
     <>
       <Watermark text={watermark} markClass={styles.watermark} />

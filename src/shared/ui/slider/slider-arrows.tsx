@@ -2,7 +2,6 @@ import Image from "next/image";
 
 import { cn } from "@/shared/lib";
 import { arrowsPath } from "./lib";
-import { Slide } from "./types";
 
 const styles = {
   arrows: cn(
@@ -21,11 +20,11 @@ const styles = {
 };
 
 type SliderArrowsProps = {
-  sliderItems: Slide[];
+  slidesLength: number;
   onClick: (num: number) => void;
 };
 
-const SliderArrows = ({ sliderItems, onClick }: SliderArrowsProps) => {
+const SliderArrows = ({ slidesLength, onClick }: SliderArrowsProps) => {
   const handleArrowClick = (num: number) => {
     onClick(num);
   };
@@ -36,7 +35,7 @@ const SliderArrows = ({ sliderItems, onClick }: SliderArrowsProps) => {
         onClick={() => handleArrowClick(-1)}
         type="button"
         className={styles.arrowButton}
-        disabled={sliderItems.length <= 1}
+        disabled={slidesLength <= 1}
         aria-label="Предыдущий слайд"
       >
         <Image
@@ -52,7 +51,7 @@ const SliderArrows = ({ sliderItems, onClick }: SliderArrowsProps) => {
         onClick={() => handleArrowClick(1)}
         type="button"
         className={styles.arrowButton}
-        disabled={sliderItems.length <= 1}
+        disabled={slidesLength <= 1}
         aria-label="Следующий слайд"
       >
         <Image

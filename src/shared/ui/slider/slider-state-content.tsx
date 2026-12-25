@@ -6,7 +6,7 @@ import type { Slide } from "./types";
 
 type SliderStateContentProps = {
   slides: Slide[];
-  currentSlide: Slide;
+  currentSlide?: Slide;
   status: keyof typeof LoadingStatus;
   reload: () => void;
 };
