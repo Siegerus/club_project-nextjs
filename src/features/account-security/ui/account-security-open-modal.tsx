@@ -9,9 +9,10 @@ import AccountSecurityModal from "./account-security-modal";
 type AccountSecurityOpenModalProps = {
   title: string;
   description: string;
-  placeholder: string;
-  type: "email" | "tel";
+  placeholder?: string;
+  type: string;
   prefix?: string;
+  buttonText: string;
 };
 
 const styles = {
@@ -25,6 +26,7 @@ const AccountSecurityOpenModal = ({
   placeholder,
   type,
   prefix,
+  buttonText,
 }: AccountSecurityOpenModalProps) => {
   const {
     isModalOpen,
@@ -43,14 +45,14 @@ const AccountSecurityOpenModal = ({
         onClick={handleOpenModal}
         aria-haspopup="dialog"
       >
-        Изменить
+        {buttonText}
       </button>
       <AnimatePresence>
         {isModalOpen && (
           <AccountSecurityModal
             title={title}
             description={description}
-            placeholder={placeholder}
+            placeholder={placeholder ?? ""}
             type={type}
             prefix={prefix}
             modalRootRef={modalRootRef}

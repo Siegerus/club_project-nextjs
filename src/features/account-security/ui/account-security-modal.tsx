@@ -5,7 +5,7 @@ type AccountSecurityModalProps = {
   title: string;
   description: string;
   placeholder: string;
-  type: "email" | "tel";
+  type: string;
   prefix?: string;
   onClose: () => void;
   modalRootRef: React.RefObject<HTMLDivElement | null>;

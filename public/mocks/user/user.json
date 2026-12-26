@@ -1,7 +1,7 @@
 {
   "id": "1",
   "token": "T123",
-  "email": "Siegerus@mail.ru",  
+  "email": "siegerus@mail.ru",  
   "name": "Константин",
   "nickName": "Siegerus",
   "birthday": {
@@ -9,6 +9,7 @@
     "mounth": "10",
     "year": "1989"
   },
+  "phone":"+7 978-802-00-00",
   "gender": "male",
   "isCouple": false,
   "avatar": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfuedupYKwAiD4eYREHN2jHy8-C2C2Qe_Wl-Z2v6cojw&s=10",

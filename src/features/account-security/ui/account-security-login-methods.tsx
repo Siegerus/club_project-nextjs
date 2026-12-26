@@ -1,6 +1,7 @@
 ﻿import Image from "next/image";
 
 import { cn } from "@/shared/lib";
+import { Heading } from "@/shared/ui";
 
 import { accountSecurityArrowPath } from "../lib";
 
@@ -12,17 +13,17 @@ const styles = {
   ),
   title: "text-2xl font-medium leading-middle text-white md:text-4xl",
   rows: "flex flex-col gap-[20px]",
-  row: "flex items-center justify-between gap-[20px]",
-  rowInfo: "flex flex-wrap items-center gap-[10px]",
+  row: "flex items-center justify-between gap-[20px] cursor-pointer",
+  rowInfo: "flex flex-col items-start gap-[10px] ",
   rowLabel: "text-sm font-semibold leading-middle text-white md:text-xl",
   rowValue: "text-sm font-medium leading-middle text-white-70 md:text-xl",
-  arrow: "h-[20px] w-[20px] shrink-0 md:h-[24px] md:w-[24px]",
+  arrow: "h-[20px] w-[20px] shrink-0 md:h-[24px] md:w-[24px] -rotate-90",
 };
 
 const AccountSecurityLoginMethods = () => {
   return (
     <section className={styles.card}>
-      <h2 className={styles.title}>Способы входа</h2>
+      <Heading className={styles.title} level="h2" title="Способы входа" />
       <ul className={styles.rows}>
         <li className={styles.row}>
           <div className={styles.rowInfo}>
@@ -37,7 +38,7 @@ const AccountSecurityLoginMethods = () => {
             alt=""
           />
         </li>
-        <li className={styles.row}>
+        {/* <li className={styles.row}>
           <div className={styles.rowInfo}>
             <span className={styles.rowLabel}>
               Двухфакторная аутентификация
@@ -51,7 +52,7 @@ const AccountSecurityLoginMethods = () => {
             height={24}
             alt=""
           />
-        </li>
+        </li> */}
       </ul>
     </section>
   );
