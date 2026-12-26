@@ -10,8 +10,8 @@ const AccountSecurity = () => {
   return (
     <div className={styles.root}>
       <AccountSecurityDetails />
-      <AccountSecurityLoginMethods />
-      <AccountSecurityVerifyingMethods />
+      {/* <AccountSecurityLoginMethods />
+      <AccountSecurityVerifyingMethods /> */}
     </div>
   );
 };

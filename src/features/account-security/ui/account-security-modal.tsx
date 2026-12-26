@@ -1,0 +1,103 @@
+﻿import { cn } from "@/shared/lib";
+import { Button, Modal } from "@/shared/ui";
+
+type AccountSecurityModalProps = {
+  title: string;
+  description: string;
+  placeholder: string;
+  type: "email" | "tel";
+  prefix?: string;
+  onClose: () => void;
+  modalRootRef: React.RefObject<HTMLDivElement | null>;
+};
+
+const styles = {
+  root: cn(
+    "max-w-[320px] md:max-w-[603px]",
+    "rounded-[20px] md:rounded-[40px]",
+    "bg-main-modal box-shadow-main overflow-x-hidden md:overflow-x-visible",
+  ),
+  wrapper:
+    "min-h-[unset] md:min-h-auto px-[20px] py-[20px] md:px-[40px] md:py-[40px]",
+  close: cn(
+    "top-[15px] right-0 md:-right-[82px] md:top-0",
+    "h-[55px] w-[55px] md:h-[62px] md:w-[62px]",
+    "before:h-[21px] before:w-[3px] after:h-[3px] after:w-[21px]",
+    "bg-main-modal",
+  ),
+  card: "flex w-full flex-col gap-[20px]",
+  title: cn(
+    "text-center text-2xl font-semibold leading-middle text-white",
+    "md:text-4xl",
+  ),
+  description: cn(
+    "text-center text-sm font-medium leading-middle text-white-70",
+    "md:text-xl",
+  ),
+  field: cn(
+    "flex w-full items-center gap-[10px]",
+    "rounded-[16px] border-2 border-additional",
+    "px-[30px] py-[20px]",
+  ),
+  input: cn(
+    "w-full bg-transparent text-base font-medium leading-middle text-white",
+    "outline-hidden placeholder:text-white-40",
+  ),
+  inputStandalone: cn(
+    "w-full rounded-[16px] border-2 border-additional",
+    "px-[30px] py-[20px]",
+    "text-base font-medium leading-middle text-white",
+    "outline-hidden placeholder:text-white-40 input-interactive",
+  ),
+  prefix: "text-base font-medium leading-middle text-white",
+  submit: cn(
+    "button-interactive_fill",
+    "disabled:bg-[#3C2720]/60 disabled:text-white-70 disabled:hover:text-white-70",
+  ),
+};
+
+const AccountSecurityModal = ({
+  title,
+  description,
+  placeholder,
+  type,
+  prefix,
+  onClose,
+  modalRootRef,
+}: AccountSecurityModalProps) => {
+  return (
+    <Modal
+      modalRootRef={modalRootRef}
+      rootClass={styles.root}
+      wrapperClass={styles.wrapper}
+      closeItemClass={styles.close}
+      onClose={onClose}
+    >
+      <div className={styles.card}>
+        <h2 className={styles.title}>{title}</h2>
+        <p className={styles.description}>{description}</p>
+        {prefix ? (
+          <div className={styles.field}>
+            <span className={styles.prefix}>{prefix}</span>
+            <input
+              className={styles.input}
+              type={type}
+              placeholder={placeholder}
+            />
+          </div>
+        ) : (
+          <input
+            className={styles.inputStandalone}
+            type={type}
+            placeholder={placeholder}
+          />
+        )}
+        <Button className={styles.submit} disabled>
+          Получить код
+        </Button>
+      </div>
+    </Modal>
+  );
+};
+
+export default AccountSecurityModal;

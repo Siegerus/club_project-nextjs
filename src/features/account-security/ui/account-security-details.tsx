@@ -1,8 +1,10 @@
 ﻿import { cn } from "@/shared/lib";
 
+import AccountSecurityOpenModal from "./account-security-open-modal";
+
 const styles = {
   card: cn(
-    "flex w-full flex-col gap-[20px]",
+    "z-10 flex w-full flex-col gap-[20px]",
     "rounded-[20px] bg-main-bg p-[20px] backdrop-blur-[12px]",
     "md:rounded-[30px] md:p-[30px]",
   ),
@@ -15,8 +17,6 @@ const styles = {
   rowInfo: "flex flex-wrap items-center gap-[10px]",
   rowLabel: "text-sm font-semibold leading-middle text-white md:text-xl",
   rowValue: "text-sm font-medium leading-middle text-white-70 md:text-xl",
-  action: "shrink-0 text-sm font-semibold leading-middle md:text-xl",
-  actionAccent: "text-additional",
 };
 
 const AccountSecurityDetails = () => {
@@ -32,18 +32,25 @@ const AccountSecurityDetails = () => {
             <span className={styles.rowLabel}>Телефон</span>
             <span className={styles.rowValue}>+7 ***-**-00-00</span>
           </div>
-          <span className={cn(styles.action, styles.actionAccent)}>
-            Изменить
-          </span>
+          <AccountSecurityOpenModal
+            title="Новый номер телефона"
+            description="Введите новый номер телефона, который будет связан с вашим аккаунтом"
+            placeholder="*** ***-00-00"
+            type="tel"
+            prefix="+7"
+          />
         </li>
         <li className={styles.row}>
           <div className={styles.rowInfo}>
             <span className={styles.rowLabel}>Электронная почта</span>
             <span className={styles.rowValue}>in***@gmail.com</span>
           </div>
-          <span className={cn(styles.action, styles.actionAccent)}>
-            Изменить
-          </span>
+          <AccountSecurityOpenModal
+            title="Новая электронная почта"
+            description="Введите новую электронную почту, которая будет связана с аккаунтом"
+            placeholder="info@gmail.com"
+            type="email"
+          />
         </li>
       </ul>
     </section>

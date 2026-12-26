@@ -1,25 +1,63 @@
-import { useModal } from "@/shared/lib";
-import { Modal } from "@/shared/ui";
+﻿"use client";
 
-type AccountSecurityOpenModalProps = { "": "" };
+import { AnimatePresence } from "framer-motion";
+
+import { useModal } from "@/shared/lib";
+
+import AccountSecurityModal from "./account-security-modal";
+
+type AccountSecurityOpenModalProps = {
+  title: string;
+  description: string;
+  placeholder: string;
+  type: "email" | "tel";
+  prefix?: string;
+};
 
 const styles = {
   button:
-    "shrink-0 text-sm font-semibold leading-middle md:text-xl text-additional",
+    "shrink-0 text-sm font-semibold leading-middle md:text-xl text-additional cursor-pointer",
 };
 
-const AccountSecurityOpenModal = ({}: AccountSecurityOpenModalProps) => {
+const AccountSecurityOpenModal = ({
+  title,
+  description,
+  placeholder,
+  type,
+  prefix,
+}: AccountSecurityOpenModalProps) => {
   const {
     isModalOpen,
     modalRootRef,
     toggleNodeRef,
     handleCloseModal,
     handleOpenModal,
-  } = useModal();
+  } = useModal<HTMLDivElement>();
+
   return (
     <>
-      {/* {isModalOpen && } */}
-      <button className={styles.button}>Изменить</button>
+      <button
+        ref={toggleNodeRef}
+        className={styles.button}
+        type="button"
+        onClick={handleOpenModal}
+        aria-haspopup="dialog"
+      >
+        Изменить
+      </button>
+      <AnimatePresence>
+        {isModalOpen && (
+          <AccountSecurityModal
+            title={title}
+            description={description}
+            placeholder={placeholder}
+            type={type}
+            prefix={prefix}
+            modalRootRef={modalRootRef}
+            onClose={handleCloseModal}
+          />
+        )}
+      </AnimatePresence>
     </>
   );
 };
