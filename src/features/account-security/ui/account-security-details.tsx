@@ -39,6 +39,7 @@ const AccountSecurityDetails = () => {
         {modals.map(([key, value], i) => {
           const keyValue = `${key}-${i}`;
           const prefix = key === "phoneModal" ? "+7" : undefined;
+          const isShort = key === "phoneModal";
           return (
             <li className={styles.row} key={keyValue}>
               <div className={styles.rowInfo}>
@@ -51,6 +52,7 @@ const AccountSecurityDetails = () => {
                 type={value.type}
                 prefix={prefix}
                 buttonText={value.rowButtonText}
+                shortRootHeight={isShort}
               />
             </li>
           );

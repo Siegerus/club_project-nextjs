@@ -1,5 +1,5 @@
 ﻿import { cn } from "@/shared/lib";
-import { Button, Modal } from "@/shared/ui";
+import { Button, Modal, Heading } from "@/shared/ui";
 
 type AccountSecurityModalProps = {
   title: string;
@@ -7,31 +7,32 @@ type AccountSecurityModalProps = {
   placeholder: string;
   type: string;
   prefix?: string;
+  shortRootHeight?: boolean;
   onClose: () => void;
   modalRootRef: React.RefObject<HTMLDivElement | null>;
 };
 
 const styles = {
   root: cn(
-    "max-w-[320px] md:max-w-[603px] max-h-[263px] md:max-h-[unset]",
+    "max-w-[320px] md:max-w-[603px] md:max-h-[unset]",
     "rounded-[20px] md:rounded-[40px]",
     "bg-main-modal box-shadow-main overflow-x-hidden md:overflow-x-visible",
   ),
   wrapper:
-    "min-h-[unset] md:min-h-auto px-[20px] py-[20px] md:px-[40px] md:py-[40px]",
+    "min-h-[unset]  h-[unset] px-[20px] py-[20px] md:px-[40px] md:py-[40px]",
   close: cn(
-    "top-[15px] right-0 md:-right-[82px] md:top-0",
+    "hidden md:block top-[15px] right-0 md:-right-[82px] md:top-0",
     "h-[55px] w-[55px] md:h-[62px] md:w-[62px]",
     "before:h-[21px] before:w-[3px] after:h-[3px] after:w-[21px]",
     "bg-main-modal",
   ),
   card: "flex w-full flex-col",
   title: cn(
-    "text-center text-2xl font-semibold leading-middle text-white",
+    "text-center text-2xl font-semibold leading-main text-white",
     "md:text-4xl",
   ),
   description: cn(
-    "text-center text-sm font-medium leading-middle text-white-70",
+    "mt-[5px] text-center text-sm font-medium leading-middle text-white-70",
     "md:text-xl",
   ),
   field: cn(
@@ -45,7 +46,7 @@ const styles = {
   ),
   inputStandalone: cn(
     "w-full rounded-[16px] border-2 border-additional",
-    "px-[30px] py-[20px]",
+    "mt-[20px]   px-[30px] py-[20px]",
     "text-base font-medium leading-middle text-white",
     "outline-hidden placeholder:text-white-40 input-interactive",
   ),
@@ -62,19 +63,25 @@ const AccountSecurityModal = ({
   placeholder,
   type,
   prefix,
+  shortRootHeight = false,
   onClose,
   modalRootRef,
 }: AccountSecurityModalProps) => {
+  const rootClassName = cn(
+    styles.root,
+    shortRootHeight ? "max-h-[263px]" : "max-h-[296px]",
+  );
+
   return (
     <Modal
       modalRootRef={modalRootRef}
-      rootClass={styles.root}
+      rootClass={rootClassName}
       wrapperClass={styles.wrapper}
       closeItemClass={styles.close}
       onClose={onClose}
     >
       <div className={styles.card}>
-        <h2 className={styles.title}>{title}</h2>
+        <Heading className={styles.title} level="h2" title={title} />
         <p className={styles.description}>{description}</p>
         {prefix ? (
           <div className={styles.field}>
@@ -92,7 +99,7 @@ const AccountSecurityModal = ({
             placeholder={placeholder}
           />
         )}
-        <Button className={styles.submit} disabled>
+        <Button className={styles.submit} disabled={true}>
           Получить код
         </Button>
       </div>

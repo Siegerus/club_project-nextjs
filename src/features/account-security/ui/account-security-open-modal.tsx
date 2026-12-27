@@ -12,6 +12,7 @@ type AccountSecurityOpenModalProps = {
   placeholder?: string;
   type: string;
   prefix?: string;
+  shortRootHeight?: boolean;
   buttonText: string;
 };
 
@@ -26,6 +27,7 @@ const AccountSecurityOpenModal = ({
   placeholder,
   type,
   prefix,
+  shortRootHeight,
   buttonText,
 }: AccountSecurityOpenModalProps) => {
   const {
@@ -57,6 +59,7 @@ const AccountSecurityOpenModal = ({
             prefix={prefix}
             modalRootRef={modalRootRef}
             onClose={handleCloseModal}
+            shortRootHeight={shortRootHeight}
           />
         )}
       </AnimatePresence>
