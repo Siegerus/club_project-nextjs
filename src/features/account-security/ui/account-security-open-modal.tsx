@@ -3,7 +3,6 @@
 import { AnimatePresence } from "framer-motion";
 
 import { useModal } from "@/shared/lib";
-
 import type { AccountSecurityContactType } from "../model";
 import AccountSecurityModal from "./account-security-modal";
 

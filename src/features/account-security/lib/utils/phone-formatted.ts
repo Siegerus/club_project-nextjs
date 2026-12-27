@@ -15,7 +15,7 @@
 
   const masked = normalized
     .split("")
-    .map((item, i) => (i > 1 && i < normalized.length - 4 ? "*" : item));
+    .map((item, i) => (i >= 0 && i < normalized.length - 4 ? "*" : item));
 
   const parts = [
     masked.slice(0, 3).join(""),

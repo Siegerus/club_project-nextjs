@@ -5,8 +5,11 @@ import { useState, ChangeEvent, SubmitEvent } from "react";
 import { cn } from "@/shared/lib";
 import { Button, Heading, Input, Modal } from "@/shared/ui";
 import { AccountSecurityModalButtonText } from "../lib";
-import type { AccountSecurityContactType } from "../model";
-import { getAccountSecurityInputConfig } from "../model";
+import type {
+  AccountSecurityContactType,
+  AccountSecurityFormValues,
+} from "../model";
+import { getAccountSecurityInputConfig, getInitialFormValues } from "../model";
 
 type AccountSecurityModalProps = {
   title: string;
@@ -44,12 +47,14 @@ const styles = {
   field: cn(
     "flex w-full items-center gap-[10px]",
     "rounded-[16px] border-2 border-additional",
-    "px-[30px] py-[20px]",
+    "px-[30px] py-[20px] input-interactive",
+    "focus-within:[outline:6px_solid_var(--color-focus-input)]",
   ),
   inputWrapper: "w-full",
   input: cn(
     "w-full bg-transparent text-base font-medium leading-middle text-white",
     "outline-hidden placeholder:text-white-40 p-0",
+    "focus:placeholder:text-transparent",
   ),
   inputStandalone: cn(
     "w-full rounded-[16px] border-2 border-additional",
@@ -81,12 +86,17 @@ const AccountSecurityModal = ({
     contactType === "phone" ? "max-h-[270px]" : "max-h-[305px]",
   );
 
-  const [formValue, setFormValue] = useState("");
+  const [formValue, setFormValue] = useState<
+    Partial<AccountSecurityFormValues>
+  >(getInitialFormValues(contactType));
 
   const handleInputChange = (
     e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
-    setFormValue(e.target.value);
+    setFormValue({
+      ...formValue,
+      [e.target.name]: e.target.value,
+    });
   };
 
   const handleSubmit = (e: SubmitEvent) => {
@@ -114,7 +124,7 @@ const AccountSecurityModal = ({
                 id={inputsConfig.id}
                 name={inputsConfig.name}
                 type={inputsConfig.type}
-                value={formValue}
+                value={formValue[inputsConfig.id]}
                 onChange={handleInputChange}
                 placeholder={placeholder}
                 autoComplete={inputsConfig.autoComplete}
@@ -128,7 +138,7 @@ const AccountSecurityModal = ({
               id={inputsConfig.id}
               name={inputsConfig.name}
               type={inputsConfig.type}
-              value={formValue}
+              value={formValue[inputsConfig.id]}
               onChange={handleInputChange}
               placeholder={placeholder}
               autoComplete={inputsConfig.autoComplete}

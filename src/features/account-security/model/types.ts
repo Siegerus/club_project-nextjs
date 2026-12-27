@@ -6,8 +6,8 @@ export type AccountSecurityContactFormValues = {
 };
 
 export type AccountSecurityContactInputConfig = {
-  name: AccountSecurityContactType;
-  id: string;
+  name: keyof AccountSecurityFormValues;
+  id: keyof AccountSecurityFormValues;
   type: "tel" | "email";
   label: string;
   placeholder: string;
@@ -22,4 +22,9 @@ export type AccountSecurityModalConfig = {
   field: AccountSecurityContactInputConfig;
   rowValue: string;
   rowButtonText: string;
+};
+
+export type AccountSecurityFormValues = {
+  "account-security-phone": string;
+  "account-security-email": string;
 };

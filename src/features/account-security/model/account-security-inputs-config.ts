@@ -8,7 +8,7 @@ export const accountSecurityContactInputsConfig: Record<
   AccountSecurityContactInputConfig
 > = {
   phone: {
-    name: "phone",
+    name: "account-security-phone",
     id: "account-security-phone",
     type: "tel",
     label: "Новый номер телефона",
@@ -17,7 +17,7 @@ export const accountSecurityContactInputsConfig: Record<
     prefix: "+7",
   },
   email: {
-    name: "email",
+    name: "account-security-email",
     id: "account-security-email",
     type: "email",
     label: "Электронная почта",
