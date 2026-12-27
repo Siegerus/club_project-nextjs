@@ -39,7 +39,6 @@ export const getAccountSecurityModalsConfig = (
       description:
         "Введите новую электронную почту, которая будет связана с аккаунтом",
       type: "email",
-      prefix: "",
       placeholder: "Адрес почты",
       rowValue: userData?.email ?? "",
       rowButtonText: userData?.email ? "Изменить" : "Добавить",

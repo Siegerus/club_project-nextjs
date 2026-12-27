@@ -1,4 +1,6 @@
 export const phoneFormatted = (phone: string): string => {
+  if (!phone || !phone.length) return "";
+
   const covertArr = phone.split("").map((item, i, array) => {
     if (i > 1 && i < array.length - 4) return "*";
     return item;

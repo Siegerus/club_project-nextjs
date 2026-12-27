@@ -1,5 +1,5 @@
 ﻿import { cn } from "@/shared/lib";
-import { Button, Modal, Heading } from "@/shared/ui";
+import { Button, Modal, Heading, Input } from "@/shared/ui";
 
 type AccountSecurityModalProps = {
   title: string;
@@ -88,14 +88,16 @@ const AccountSecurityModal = ({
         {prefix ? (
           <div className={styles.field}>
             <span className={styles.prefix}>{prefix}</span>
-            <input
+            <Input
+              id=""
               className={styles.input}
               type={type}
               placeholder={placeholder}
             />
           </div>
         ) : (
-          <input
+          <Input
+            id=""
             className={styles.inputStandalone}
             type={type}
             placeholder={placeholder}

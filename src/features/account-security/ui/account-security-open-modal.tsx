@@ -46,6 +46,7 @@ const AccountSecurityOpenModal = ({
         type="button"
         onClick={handleOpenModal}
         aria-haspopup="dialog"
+        aria-expanded={isModalOpen}
       >
         {buttonText}
       </button>
