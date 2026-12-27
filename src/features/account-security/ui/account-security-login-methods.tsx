@@ -3,7 +3,11 @@
 import { cn } from "@/shared/lib";
 import { Heading } from "@/shared/ui";
 
-import { accountSecurityArrowPath } from "../lib";
+import {
+  accountSecurityArrowPath,
+  accountSecurityLoginMethodsTitle,
+  accountSecurityMethodsConfig,
+} from "../lib";
 
 const styles = {
   card: cn(
@@ -17,27 +21,37 @@ const styles = {
   rowInfo: "flex flex-col items-start gap-[10px] ",
   rowLabel: "text-sm font-semibold leading-middle text-white md:text-xl",
   rowValue: "text-sm font-medium leading-middle text-white-70 md:text-xl",
-  arrow: "h-[20px] w-[20px] shrink-0 md:h-[24px] md:w-[24px] -rotate-90",
+  arrow: "h-[24px] w-[24px] shrink-0 md:h-[30px] md:w-[30px]",
 };
 
 const AccountSecurityLoginMethods = () => {
   return (
     <section className={styles.card}>
-      <Heading className={styles.title} level="h2" title="Способы входа" />
+      <Heading
+        className={styles.title}
+        level="h2"
+        title={accountSecurityLoginMethodsTitle}
+      />
       <ul className={styles.rows}>
-        <li className={styles.row}>
-          <div className={styles.rowInfo}>
-            <span className={styles.rowLabel}>Пароль</span>
-            <span className={styles.rowValue}>обновлён 8 месяцев назад</span>
-          </div>
-          <Image
-            className={styles.arrow}
-            src={accountSecurityArrowPath}
-            width={24}
-            height={24}
-            alt=""
-          />
-        </li>
+        {accountSecurityMethodsConfig.map((method, i) => {
+          const keyValue = `${method.name}-${i}`;
+          return (
+            <li className={styles.row} key={keyValue}>
+              <div className={styles.rowInfo}>
+                <span className={styles.rowLabel}>{method.name}</span>
+                <span className={styles.rowValue}>{method.info}</span>
+              </div>
+              <Image
+                className={styles.arrow}
+                src={accountSecurityArrowPath}
+                width={24}
+                height={24}
+                alt=""
+              />
+            </li>
+          );
+        })}
+
         {/* <li className={styles.row}>
           <div className={styles.rowInfo}>
             <span className={styles.rowLabel}>

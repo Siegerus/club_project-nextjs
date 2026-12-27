@@ -33,7 +33,7 @@ const styles = {
   ),
   description: cn(
     "mt-[5px] text-center text-sm font-medium leading-middle text-white-70",
-    "md:text-xl",
+    "md:text-xl tracking-base",
   ),
   field: cn(
     "flex w-full items-center gap-[10px] mt-[20px]",
@@ -52,8 +52,10 @@ const styles = {
   ),
   prefix: "text-base font-medium leading-middle text-white",
   submit: cn(
-    "button-interactive_fill mt-[20px]",
+    "md:max-w-[unset] 3xl:max-w-[unset]",
+    "mt-[20px] pb-[15px] pt-[14px]",
     "disabled:bg-[#3C2720]/60 disabled:text-white-70 disabled:hover:text-white-70",
+    "button-interactive_fill",
   ),
 };
 
@@ -69,7 +71,7 @@ const AccountSecurityModal = ({
 }: AccountSecurityModalProps) => {
   const rootClassName = cn(
     styles.root,
-    shortRootHeight ? "max-h-[263px]" : "max-h-[296px]",
+    shortRootHeight ? "max-h-[270px]" : "max-h-[305px]",
   );
 
   return (

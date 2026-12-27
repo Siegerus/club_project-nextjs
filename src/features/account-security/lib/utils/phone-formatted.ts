@@ -1,16 +1,28 @@
 export const phoneFormatted = (phone: string): string => {
-  const arr = phone.split("").map((item, i, array) => {
+  const covertArr = phone.split("").map((item, i, array) => {
     if (i > 1 && i < array.length - 4) return "*";
     return item;
   });
 
-  const p1 = [...arr].splice(0, 2);
-  const p2 = [...arr].splice(2, 3);
-  const p3 = [...arr].splice(5, 3);
-  const p4 = [...arr].splice(8, 2);
-  const p5 = [...arr].splice(10, 2);
+  const parts = {
+    1: [...covertArr].splice(0, 2),
+    2: [...covertArr].splice(2, 3),
+    3: [...covertArr].splice(5, 3),
+    4: [...covertArr].splice(8, 2),
+    5: [...covertArr].splice(10, 2),
+  };
 
-  const res = [...p1, " ", ...p2, "-", ...p3, "-", ...p4, "-", ...p5];
+  const res = [
+    ...parts["1"],
+    " ",
+    ...parts["2"],
+    "-",
+    ...parts["3"],
+    "-",
+    ...parts["4"],
+    "-",
+    ...parts["5"],
+  ];
 
   return res.join("");
 };

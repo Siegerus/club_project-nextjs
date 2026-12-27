@@ -3,7 +3,7 @@ import AccountSecurityLoginMethods from "./account-security-login-methods";
 import AccountSecurityVerifyingMethods from "./account-security-verifying-methods";
 
 const styles = {
-  root: "flex w-full flex-col gap-[20px]",
+  root: "flex w-full flex-col gap-[10px] md:gap-[20px]",
 };
 
 const AccountSecurity = () => {

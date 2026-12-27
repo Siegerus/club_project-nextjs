@@ -1,6 +1,17 @@
-export const accountSecurityArrowPath = "/icons/arrow-down.svg";
+export const accountSecurityArrowPath = "/icons/arrow-down-middle.svg";
 import type { UserData } from "@/entities/user";
 import { phoneFormatted } from "./utils";
+
+export const accountSecurityyDetails = {
+  title: "Данные аккаунта",
+  subTitle: "Видны только вам",
+};
+
+export const accountSecurityLoginMethodsTitle = "Способы входа";
+
+export const accountSecurityMethodsConfig = [
+  { name: "Пароль", info: "обновлён 8 месяцев назад" },
+];
 
 type AccountSecurityModalsConfig = {
   phoneModal: Record<string, string>;
