@@ -4,15 +4,14 @@ import { AnimatePresence } from "framer-motion";
 
 import { useModal } from "@/shared/lib";
 
+import type { AccountSecurityContactType } from "../model";
 import AccountSecurityModal from "./account-security-modal";
 
 type AccountSecurityOpenModalProps = {
   title: string;
   description: string;
-  placeholder?: string;
-  type: string;
-  prefix?: string;
-  shortRootHeight?: boolean;
+  placeholder: string;
+  contactType: AccountSecurityContactType;
   buttonText: string;
 };
 
@@ -25,9 +24,7 @@ const AccountSecurityOpenModal = ({
   title,
   description,
   placeholder,
-  type,
-  prefix,
-  shortRootHeight,
+  contactType,
   buttonText,
 }: AccountSecurityOpenModalProps) => {
   const {
@@ -55,12 +52,10 @@ const AccountSecurityOpenModal = ({
           <AccountSecurityModal
             title={title}
             description={description}
-            placeholder={placeholder ?? ""}
-            type={type}
-            prefix={prefix}
+            placeholder={placeholder}
+            contactType={contactType}
             modalRootRef={modalRootRef}
             onClose={handleCloseModal}
-            shortRootHeight={shortRootHeight}
           />
         )}
       </AnimatePresence>

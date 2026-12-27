@@ -31,7 +31,7 @@ const AccountSecurityDetails = () => {
 
   const data = userData || emptyUserData;
 
-  const modals = Object.entries(getAccountSecurityModalsConfig(data));
+  const modals = getAccountSecurityModalsConfig(data);
 
   return (
     <section className={styles.card}>
@@ -44,27 +44,21 @@ const AccountSecurityDetails = () => {
         <p className={styles.subtitle}>{accountSecurityyDetails.subTitle}</p>
       </div>
       <ul className={styles.rows}>
-        {modals.map(([key, value], i) => {
-          const keyValue = `${key}-${i}`;
-          const isShort = key === "phoneModal";
-          return (
-            <li className={styles.row} key={keyValue}>
-              <div className={styles.rowInfo}>
-                <span className={styles.rowLabel}>{value.label}</span>
-                <span className={styles.rowValue}>{value.rowValue}</span>
-              </div>
-              <AccountSecurityOpenModal
-                title={value.title}
-                description={value.description}
-                type={value.type}
-                prefix={value.prefix}
-                buttonText={value.rowButtonText}
-                shortRootHeight={isShort}
-                placeholder={value.placeholder}
-              />
-            </li>
-          );
-        })}
+        {modals.map((modal) => (
+          <li className={styles.row} key={modal.contactType}>
+            <div className={styles.rowInfo}>
+              <span className={styles.rowLabel}>{modal.rowLabel}</span>
+              <span className={styles.rowValue}>{modal.rowValue}</span>
+            </div>
+            <AccountSecurityOpenModal
+              title={modal.title}
+              description={modal.description}
+              placeholder={modal.placeholder}
+              contactType={modal.contactType}
+              buttonText={modal.rowButtonText}
+            />
+          </li>
+        ))}
       </ul>
     </section>
   );

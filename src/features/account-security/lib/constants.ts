@@ -1,5 +1,6 @@
-export const accountSecurityArrowPath = "/icons/arrow-down-middle.svg";
+﻿export const accountSecurityArrowPath = "/icons/arrow-down-middle.svg";
 import type { UserData } from "@/entities/user";
+import type { AccountSecurityContactType } from "../model";
 import { phoneFormatted } from "./utils";
 
 export const accountSecurityyDetails = {
@@ -8,40 +9,43 @@ export const accountSecurityyDetails = {
 };
 
 export const accountSecurityLoginMethodsTitle = "Способы входа";
+export const AccountSecurityModalButtonText = "Получить код";
 
 export const accountSecurityMethodsConfig = [
   { name: "Пароль", info: "обновлён 8 месяцев назад" },
 ];
 
-type AccountSecurityModalsConfig = {
-  phoneModal: Record<string, string>;
-  emailModal: Record<string, string>;
+export type AccountSecurityModalItem = {
+  contactType: AccountSecurityContactType;
+  rowLabel: string;
+  title: string;
+  description: string;
+  placeholder: string;
+  rowValue: string;
+  rowButtonText: string;
 };
 
 export const getAccountSecurityModalsConfig = (
   userData: UserData,
-): AccountSecurityModalsConfig => {
-  return {
-    phoneModal: {
-      label: "Телефон",
-      title: "Новый номер телефона",
-      description:
-        "Введите новый номер телефона, который будет связан с вашим аккаунтом",
-      type: "tel",
-      prefix: "+7",
-      placeholder: "Номер телефона",
-      rowValue: phoneFormatted(userData?.phone) ?? "",
-      rowButtonText: userData?.phone ? "Изменить" : "Добавить",
-    },
-    emailModal: {
-      label: "Электронная почта",
-      title: "Новая электронная почта",
-      description:
-        "Введите новую электронную почту, которая будет связана с аккаунтом",
-      type: "email",
-      placeholder: "Адрес почты",
-      rowValue: userData?.email ?? "",
-      rowButtonText: userData?.email ? "Изменить" : "Добавить",
-    },
-  };
-};
+): AccountSecurityModalItem[] => [
+  {
+    contactType: "phone",
+    rowLabel: "Телефон",
+    title: "Новый номер телефона",
+    description:
+      "Введите новый номер телефона, который будет связан с вашим аккаунтом",
+    placeholder: "Номер телефона",
+    rowValue: userData?.phone ? phoneFormatted(userData.phone) : "",
+    rowButtonText: userData?.phone ? "Изменить" : "Добавить",
+  },
+  {
+    contactType: "email",
+    rowLabel: "Электронная почта",
+    title: "Новая электронная почта",
+    description:
+      "Введите новую электронную почту, которая будет связана с аккаунтом",
+    placeholder: "Адрес почты",
+    rowValue: userData?.email ?? "",
+    rowButtonText: userData?.email ? "Изменить" : "Добавить",
+  },
+];

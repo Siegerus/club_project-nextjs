@@ -1,13 +1,18 @@
-﻿import { cn } from "@/shared/lib";
-import { Button, Modal, Heading, Input } from "@/shared/ui";
+﻿"use client";
+
+import { useState, ChangeEvent, SubmitEvent } from "react";
+
+import { cn } from "@/shared/lib";
+import { Button, Heading, Input, Modal } from "@/shared/ui";
+import { AccountSecurityModalButtonText } from "../lib";
+import type { AccountSecurityContactType } from "../model";
+import { getAccountSecurityInputConfig } from "../model";
 
 type AccountSecurityModalProps = {
   title: string;
   description: string;
+  contactType: AccountSecurityContactType;
   placeholder: string;
-  type: string;
-  prefix?: string;
-  shortRootHeight?: boolean;
   onClose: () => void;
   modalRootRef: React.RefObject<HTMLDivElement | null>;
 };
@@ -19,7 +24,7 @@ const styles = {
     "bg-main-modal box-shadow-main overflow-x-hidden md:overflow-x-visible",
   ),
   wrapper:
-    "min-h-[unset]  h-[unset] px-[20px] py-[20px] md:px-[40px] md:py-[40px]",
+    "min-h-[unset] h-[unset] px-[20px] py-[20px] md:px-[40px] md:py-[40px]",
   close: cn(
     "hidden md:block top-[15px] right-0 md:-right-[82px] md:top-0",
     "h-[55px] w-[55px] md:h-[62px] md:w-[62px]",
@@ -35,25 +40,27 @@ const styles = {
     "mt-[5px] text-center text-sm font-medium leading-middle text-white-70",
     "md:text-xl tracking-base",
   ),
+  form: "mt-[20px] flex w-full flex-col",
   field: cn(
-    "flex w-full items-center gap-[10px] mt-[20px]",
+    "flex w-full items-center gap-[10px]",
     "rounded-[16px] border-2 border-additional",
     "px-[30px] py-[20px]",
   ),
+  inputWrapper: "w-full",
   input: cn(
     "w-full bg-transparent text-base font-medium leading-middle text-white",
-    "outline-hidden placeholder:text-white-40",
+    "outline-hidden placeholder:text-white-40 p-0",
   ),
   inputStandalone: cn(
     "w-full rounded-[16px] border-2 border-additional",
-    "mt-[20px]   px-[30px] py-[20px]",
+    "px-[30px] py-[20px]",
     "text-base font-medium leading-middle text-white",
     "outline-hidden placeholder:text-white-40 input-interactive",
   ),
   prefix: "text-base font-medium leading-middle text-white",
   submit: cn(
     "md:max-w-[unset] 3xl:max-w-[unset]",
-    "mt-[20px] pb-[15px] pt-[14px]",
+    "mt-[10px] md:mt-[20px] pb-[15px] pt-[14px]",
     "disabled:bg-[#3C2720]/60 disabled:text-white-70 disabled:hover:text-white-70",
     "button-interactive_fill",
   ),
@@ -62,17 +69,30 @@ const styles = {
 const AccountSecurityModal = ({
   title,
   description,
+  contactType,
   placeholder,
-  type,
-  prefix,
-  shortRootHeight = false,
   onClose,
   modalRootRef,
 }: AccountSecurityModalProps) => {
+  const inputsConfig = getAccountSecurityInputConfig(contactType);
+
   const rootClassName = cn(
     styles.root,
-    shortRootHeight ? "max-h-[270px]" : "max-h-[305px]",
+    contactType === "phone" ? "max-h-[270px]" : "max-h-[305px]",
   );
+
+  const [formValue, setFormValue] = useState("");
+
+  const handleInputChange = (
+    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
+    setFormValue(e.target.value);
+  };
+
+  const handleSubmit = (e: SubmitEvent) => {
+    e.preventDefault();
+    console.log("submit");
+  };
 
   return (
     <Modal
@@ -85,27 +105,42 @@ const AccountSecurityModal = ({
       <div className={styles.card}>
         <Heading className={styles.title} level="h2" title={title} />
         <p className={styles.description}>{description}</p>
-        {prefix ? (
-          <div className={styles.field}>
-            <span className={styles.prefix}>{prefix}</span>
+
+        <form className={styles.form} onSubmit={handleSubmit} noValidate>
+          {inputsConfig.prefix ? (
+            <div className={styles.field}>
+              <span className={styles.prefix}>{inputsConfig.prefix}</span>
+              <input
+                id={inputsConfig.id}
+                name={inputsConfig.name}
+                type={inputsConfig.type}
+                value={formValue}
+                onChange={handleInputChange}
+                placeholder={placeholder}
+                autoComplete={inputsConfig.autoComplete}
+                inputMode="tel"
+                aria-label={inputsConfig.label}
+                className={styles.input}
+              />
+            </div>
+          ) : (
             <Input
-              id=""
-              className={styles.input}
-              type={type}
+              id={inputsConfig.id}
+              name={inputsConfig.name}
+              type={inputsConfig.type}
+              value={formValue}
+              onChange={handleInputChange}
               placeholder={placeholder}
+              autoComplete={inputsConfig.autoComplete}
+              aria-label={inputsConfig.label}
+              wrapperClass={styles.inputWrapper}
+              inputClass={styles.inputStandalone}
             />
-          </div>
-        ) : (
-          <Input
-            id=""
-            className={styles.inputStandalone}
-            type={type}
-            placeholder={placeholder}
-          />
-        )}
-        <Button className={styles.submit} disabled={true}>
-          Получить код
-        </Button>
+          )}
+          <Button className={styles.submit} type="submit" disabled={true}>
+            <span>{AccountSecurityModalButtonText}</span>
+          </Button>
+        </form>
       </div>
     </Modal>
   );
