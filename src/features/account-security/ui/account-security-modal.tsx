@@ -13,7 +13,7 @@ type AccountSecurityModalProps = {
 
 const styles = {
   root: cn(
-    "max-w-[320px] md:max-w-[603px]",
+    "max-w-[320px] md:max-w-[603px] max-h-[263px] md:max-h-[unset]",
     "rounded-[20px] md:rounded-[40px]",
     "bg-main-modal box-shadow-main overflow-x-hidden md:overflow-x-visible",
   ),
@@ -25,7 +25,7 @@ const styles = {
     "before:h-[21px] before:w-[3px] after:h-[3px] after:w-[21px]",
     "bg-main-modal",
   ),
-  card: "flex w-full flex-col gap-[20px]",
+  card: "flex w-full flex-col",
   title: cn(
     "text-center text-2xl font-semibold leading-middle text-white",
     "md:text-4xl",
@@ -35,7 +35,7 @@ const styles = {
     "md:text-xl",
   ),
   field: cn(
-    "flex w-full items-center gap-[10px]",
+    "flex w-full items-center gap-[10px] mt-[20px]",
     "rounded-[16px] border-2 border-additional",
     "px-[30px] py-[20px]",
   ),
@@ -51,7 +51,7 @@ const styles = {
   ),
   prefix: "text-base font-medium leading-middle text-white",
   submit: cn(
-    "button-interactive_fill",
+    "button-interactive_fill mt-[20px]",
     "disabled:bg-[#3C2720]/60 disabled:text-white-70 disabled:hover:text-white-70",
   ),
 };

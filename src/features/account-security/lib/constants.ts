@@ -1,5 +1,6 @@
 export const accountSecurityArrowPath = "/icons/arrow-down.svg";
 import type { UserData } from "@/entities/user";
+import { phoneFormatted } from "./utils";
 
 type AccountSecurityModalsConfig = {
   phoneModal: Record<string, string>;
@@ -17,8 +18,8 @@ export const getAccountSecurityModalsConfig = (
         "Введите новый номер телефона, который будет связан с вашим аккаунтом",
       type: "tel",
       prefix: "+7",
-      placeholder: "*** ***-00-00",
-      rowValue: userData?.phone ?? "",
+      placeholder: "Номер телефона",
+      rowValue: phoneFormatted(userData?.phone) ?? "",
       rowButtonText: userData?.phone ? "Изменить" : "Добавить",
     },
     emailModal: {
@@ -28,7 +29,7 @@ export const getAccountSecurityModalsConfig = (
         "Введите новую электронную почту, которая будет связана с аккаунтом",
       type: "email",
       prefix: "",
-      placeholder: "info@gmail.com",
+      placeholder: "Адрес почты",
       rowValue: userData?.email ?? "",
       rowButtonText: userData?.email ? "Изменить" : "Добавить",
     },
