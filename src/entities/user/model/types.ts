@@ -13,6 +13,7 @@ export type UserData = {
   name: string;
   nickName: string;
   birthday: BirthdayDate;
+  phone: string;
   gender?: Gender;
   isCouple: boolean;
   avatar: string;

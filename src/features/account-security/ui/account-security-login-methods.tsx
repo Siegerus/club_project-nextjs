@@ -1,0 +1,75 @@
+﻿import Image from "next/image";
+
+import { cn } from "@/shared/lib";
+import { Heading } from "@/shared/ui";
+
+import {
+  accountSecurityArrowPath,
+  accountSecurityLoginMethodsTitle,
+  accountSecurityMethodsConfig,
+} from "../lib";
+
+const styles = {
+  card: cn(
+    "flex w-full flex-col gap-[20px]",
+    "rounded-[20px] bg-main-bg p-[20px] backdrop-blur-[12px]",
+    "md:rounded-[30px] md:p-[30px]",
+  ),
+  title: "text-2xl font-medium leading-middle text-white md:text-4xl",
+  rows: "flex flex-col gap-[20px]",
+  row: "flex items-center justify-between gap-[20px] cursor-pointer",
+  rowInfo: "flex flex-col items-start gap-[10px] ",
+  rowLabel: "text-sm font-semibold leading-middle text-white md:text-xl",
+  rowValue: "text-sm font-medium leading-middle text-white-70 md:text-xl",
+  arrow: "h-[24px] w-[24px] shrink-0 md:h-[30px] md:w-[30px]",
+};
+
+const AccountSecurityLoginMethods = () => {
+  return (
+    <section className={styles.card}>
+      <Heading
+        className={styles.title}
+        level="h2"
+        title={accountSecurityLoginMethodsTitle}
+      />
+      <ul className={styles.rows}>
+        {accountSecurityMethodsConfig.map((method, i) => {
+          const keyValue = `${method.name}-${i}`;
+          return (
+            <li className={styles.row} key={keyValue}>
+              <div className={styles.rowInfo}>
+                <span className={styles.rowLabel}>{method.name}</span>
+                <span className={styles.rowValue}>{method.info}</span>
+              </div>
+              <Image
+                className={styles.arrow}
+                src={accountSecurityArrowPath}
+                width={24}
+                height={24}
+                alt=""
+              />
+            </li>
+          );
+        })}
+
+        {/* <li className={styles.row}>
+          <div className={styles.rowInfo}>
+            <span className={styles.rowLabel}>
+              Двухфакторная аутентификация
+            </span>
+            <span className={styles.rowValue}>Не подключено</span>
+          </div>
+          <Image
+            className={styles.arrow}
+            src={accountSecurityArrowPath}
+            width={24}
+            height={24}
+            alt=""
+          />
+        </li> */}
+      </ul>
+    </section>
+  );
+};
+
+export default AccountSecurityLoginMethods;
