@@ -3,14 +3,14 @@
 import { cn } from "@/shared/lib";
 import { Button, Heading, Input, Modal } from "@/shared/ui";
 
-type ResetPasswordProps = {
+type RecoveryPasswordProps = {
   onClose: () => void;
   modalRootRef: React.RefObject<HTMLDivElement | null>;
 };
 
 const styles = {
   root: cn(
-    "max-w-[320px] md:max-w-[603px] md:max-h-[unset]",
+    "max-w-[320px] md:max-w-[603px] max-h-[275px] md:max-h-[unset]",
     "rounded-[20px] md:rounded-[40px]",
     "bg-main-modal box-shadow-main overflow-x-hidden md:overflow-x-visible",
   ),
@@ -39,13 +39,17 @@ const styles = {
     "text-base font-medium leading-middle text-white",
     "outline-hidden placeholder:text-white-40 input-interactive",
   ),
+
+  // submit: cn("md:max-w-[unset] 3xl:max-w-[unset]", "button-interactive_fill"),
   submit: cn(
     "md:max-w-[unset] 3xl:max-w-[unset]",
+    "mt-[10px] md:mt-[20px] pb-[15px] pt-[14px]",
+    "disabled:bg-[#3C2720]/60 disabled:text-white-70 disabled:hover:text-white-70",
     "button-interactive_fill",
   ),
 };
 
-const ResetPassword = ({ onClose, modalRootRef }: ResetPasswordProps) => {
+const RecoveryPassword = ({ onClose, modalRootRef }: RecoveryPasswordProps) => {
   return (
     <Modal
       modalRootRef={modalRootRef}
@@ -66,8 +70,8 @@ const ResetPassword = ({ onClose, modalRootRef }: ResetPasswordProps) => {
         </p>
         <form className={styles.form} onSubmit={(e) => e.preventDefault()}>
           <Input
-            id="reset-password-contact"
-            name="reset-password-contact"
+            id="recovery-password-contact"
+            name="recovery-password-contact"
             type="text"
             placeholder="info@gmail.com"
             autoComplete="username"
@@ -84,4 +88,4 @@ const ResetPassword = ({ onClose, modalRootRef }: ResetPasswordProps) => {
   );
 };
 
-export default ResetPassword;
+export default RecoveryPassword;

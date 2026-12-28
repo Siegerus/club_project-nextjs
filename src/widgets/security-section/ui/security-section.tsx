@@ -1,14 +1,14 @@
 ﻿"use client";
 
 import { AccountSecurity } from "@/features/account-security";
-import { ResetPassword } from "@/features/reset-password";
+import { RecoveryPassword } from "@/features/recovery-password";
 
 const SecuritySection = () => {
   return (
     <>
       <AccountSecurity
         passwordAction={({ onClose, modalRootRef }) => (
-          <ResetPassword onClose={onClose} modalRootRef={modalRootRef} />
+          <RecoveryPassword onClose={onClose} modalRootRef={modalRootRef} />
         )}
       />
     </>
