@@ -1,7 +1,7 @@
-import { AccountSecurity } from "@/features/account-security";
+import { SecuritySection } from "@/widgets/security-section";
 
 const Security = () => {
-  return <AccountSecurity />;
+  return <SecuritySection />;
 };
 
 export default Security;

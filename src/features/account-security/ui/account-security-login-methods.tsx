@@ -1,4 +1,7 @@
-﻿import Image from "next/image";
+﻿"use client";
+
+import Image from "next/image";
+import { ReactNode, useState } from "react";
 
 import { cn } from "@/shared/lib";
 import { Heading } from "@/shared/ui";
@@ -9,6 +12,10 @@ import {
   accountSecurityMethodsConfig,
 } from "../lib";
 
+type AccountSecurityLoginMethodsProps = {
+  passwordAction: ReactNode;
+};
+
 const styles = {
   card: cn(
     "flex w-full flex-col gap-[20px]",
@@ -17,14 +24,24 @@ const styles = {
   ),
   title: "text-2xl font-medium leading-middle text-white md:text-4xl",
   rows: "flex flex-col gap-[20px]",
-  row: "flex items-center justify-between gap-[20px] cursor-pointer",
+  rowItem: "cursor-pointer",
+  rowButton:
+    "flex items-center justify-between w-full gap-[20px] cursor-pointer",
   rowInfo: "flex flex-col items-start gap-[10px] ",
   rowLabel: "text-sm font-semibold leading-middle text-white md:text-xl",
   rowValue: "text-sm font-medium leading-middle text-white-70 md:text-xl",
   arrow: "h-[24px] w-[24px] shrink-0 md:h-[30px] md:w-[30px]",
 };
 
-const AccountSecurityLoginMethods = () => {
+const AccountSecurityLoginMethods = ({
+  passwordAction,
+}: AccountSecurityLoginMethodsProps) => {
+  const [isVisible, seIsVisible] = useState(false);
+
+  const handleRowButtonClick = () => {
+    seIsVisible((prevState) => !prevState);
+  };
+
   return (
     <section className={styles.card}>
       <Heading
@@ -36,23 +53,36 @@ const AccountSecurityLoginMethods = () => {
         {accountSecurityMethodsConfig.map((method, i) => {
           const keyValue = `${method.name}-${i}`;
           return (
-            <li className={styles.row} key={keyValue}>
-              <div className={styles.rowInfo}>
-                <span className={styles.rowLabel}>{method.name}</span>
-                <span className={styles.rowValue}>{method.info}</span>
-              </div>
-              <Image
-                className={styles.arrow}
-                src={accountSecurityArrowPath}
-                width={24}
-                height={24}
-                alt=""
-              />
+            <li className={styles.rowItem} key={keyValue}>
+              <button
+                className={styles.rowButton}
+                onClick={handleRowButtonClick}
+              >
+                <div className={styles.rowInfo}>
+                  <span className={styles.rowLabel}>{method.name}</span>
+                  <span className={styles.rowValue}>{method.info}</span>
+                </div>
+                <Image
+                  className={styles.arrow}
+                  src={accountSecurityArrowPath}
+                  width={24}
+                  height={24}
+                  alt=""
+                />
+              </button>
             </li>
           );
         })}
+      </ul>
+      {isVisible && passwordAction}
+    </section>
+  );
+};
 
-        {/* <li className={styles.row}>
+export default AccountSecurityLoginMethods;
+
+{
+  /* <li className={styles.row}>
           <div className={styles.rowInfo}>
             <span className={styles.rowLabel}>
               Двухфакторная аутентификация
@@ -66,10 +96,5 @@ const AccountSecurityLoginMethods = () => {
             height={24}
             alt=""
           />
-        </li> */}
-      </ul>
-    </section>
-  );
-};
-
-export default AccountSecurityLoginMethods;
+        </li> */
+}
