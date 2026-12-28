@@ -11,10 +11,12 @@ import {
   accountSecurityArrowPath,
   accountSecurityLoginMethodsTitle,
   accountSecurityMethodsConfig,
+  createMethodNodes,
+  getMethodNode,
 } from "../lib";
 
 type AccountSecurityLoginMethodsProps = {
-  passwordAction: (props: {
+  passwordAction?: (props: {
     onClose: () => void;
     modalRootRef: RefObject<HTMLDivElement | null>;
   }) => ReactNode;
@@ -42,6 +44,11 @@ const AccountSecurityLoginMethods = ({
 }: AccountSecurityLoginMethodsProps) => {
   const { isModalOpen, modalRootRef, handleCloseModal, handleOpenModal } =
     useModal<HTMLDivElement>();
+
+  const methodNodes = createMethodNodes(passwordAction, {
+    onClose: handleCloseModal,
+    modalRootRef,
+  });
 
   return (
     <section className={styles.card}>
@@ -74,17 +81,13 @@ const AccountSecurityLoginMethods = ({
                   alt=""
                 />
               </button>
+              <AnimatePresence>
+                {isModalOpen && getMethodNode(methodNodes, method.id)}
+              </AnimatePresence>
             </li>
           );
         })}
       </ul>
-      <AnimatePresence>
-        {isModalOpen &&
-          passwordAction({
-            onClose: handleCloseModal,
-            modalRootRef,
-          })}
-      </AnimatePresence>
     </section>
   );
 };

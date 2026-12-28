@@ -5,7 +5,7 @@ import AccountSecurityLoginMethods from "./account-security-login-methods";
 import AccountSecurityVerifyingMethods from "./account-security-verifying-methods";
 
 type AccountSecurityProps = {
-  passwordAction: (props: {
+  passwordAction?: (props: {
     onClose: () => void;
     modalRootRef: RefObject<HTMLDivElement | null>;
   }) => ReactNode;

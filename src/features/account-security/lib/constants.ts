@@ -1,7 +1,11 @@
-﻿export const accountSecurityArrowPath = "/icons/arrow-down-middle.svg";
+﻿import type { ReactNode, RefObject } from "react";
+
 import type { UserData } from "@/entities/user";
+
 import type { AccountSecurityContactType } from "../model";
 import { phoneFormatted } from "./utils";
+
+export const accountSecurityArrowPath = "/icons/arrow-down-middle.svg";
 
 export const accountSecurityyDetails = {
   title: "Данные аккаунта",
@@ -11,9 +15,40 @@ export const accountSecurityyDetails = {
 export const accountSecurityLoginMethodsTitle = "Способы входа";
 export const AccountSecurityModalButtonText = "Получить код";
 
-export const accountSecurityMethodsConfig = [
-  { name: "Пароль", info: "обновлён 8 месяцев назад" },
+export type MethodId = "passMethod";
+
+type AccountSecurityMethod = {
+  id: MethodId;
+  name: string;
+  info: string;
+};
+
+export const accountSecurityMethodsConfig: AccountSecurityMethod[] = [
+  { id: "passMethod", name: "Пароль", info: "обновлён 8 месяцев назад" },
 ];
+
+export type MethodNode = Record<MethodId, ReactNode>;
+
+type PasswordAction = (props: {
+  onClose: () => void;
+  modalRootRef: RefObject<HTMLDivElement | null>;
+}) => ReactNode;
+
+type CreateMethodNodesParams = {
+  onClose: () => void;
+  modalRootRef: RefObject<HTMLDivElement | null>;
+};
+
+export const createMethodNodes = (
+  passwordAction: PasswordAction | undefined,
+  params: CreateMethodNodesParams,
+): MethodNode => ({
+  passMethod: passwordAction ? passwordAction(params) : null,
+});
+
+export const getMethodNode = (methodNodes: MethodNode, methodId: MethodId) => {
+  return methodNodes[methodId];
+};
 
 export type AccountSecurityModalItem = {
   contactType: AccountSecurityContactType;
