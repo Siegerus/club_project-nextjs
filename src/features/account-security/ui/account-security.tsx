@@ -1,11 +1,14 @@
-﻿import { ReactNode } from "react";
+﻿import { ReactNode, RefObject } from "react";
 
 import AccountSecurityDetails from "./account-security-details";
 import AccountSecurityLoginMethods from "./account-security-login-methods";
 import AccountSecurityVerifyingMethods from "./account-security-verifying-methods";
 
 type AccountSecurityProps = {
-  passwordAction: ReactNode;
+  passwordAction: (props: {
+    onClose: () => void;
+    modalRootRef: RefObject<HTMLDivElement | null>;
+  }) => ReactNode;
 };
 
 const styles = {

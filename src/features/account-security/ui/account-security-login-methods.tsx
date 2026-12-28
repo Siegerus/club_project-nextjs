@@ -1,9 +1,10 @@
 ﻿"use client";
 
+import { AnimatePresence } from "framer-motion";
 import Image from "next/image";
-import { ReactNode, useState } from "react";
+import { ReactNode, RefObject } from "react";
 
-import { cn } from "@/shared/lib";
+import { cn, useModal } from "@/shared/lib";
 import { Heading } from "@/shared/ui";
 
 import {
@@ -13,13 +14,16 @@ import {
 } from "../lib";
 
 type AccountSecurityLoginMethodsProps = {
-  passwordAction: ReactNode;
+  passwordAction: (props: {
+    onClose: () => void;
+    modalRootRef: RefObject<HTMLDivElement | null>;
+  }) => ReactNode;
 };
 
 const styles = {
   card: cn(
     "flex w-full flex-col gap-[20px]",
-    "rounded-[20px] bg-main-bg p-[20px] backdrop-blur-[12px]",
+    "rounded-[20px] bg-main-bg p-[20px]",
     "md:rounded-[30px] md:p-[30px]",
   ),
   title: "text-2xl font-medium leading-middle text-white md:text-4xl",
@@ -36,11 +40,8 @@ const styles = {
 const AccountSecurityLoginMethods = ({
   passwordAction,
 }: AccountSecurityLoginMethodsProps) => {
-  const [isVisible, seIsVisible] = useState(false);
-
-  const handleRowButtonClick = () => {
-    seIsVisible((prevState) => !prevState);
-  };
+  const { isModalOpen, modalRootRef, handleCloseModal, handleOpenModal } =
+    useModal<HTMLDivElement>();
 
   return (
     <section className={styles.card}>
@@ -56,7 +57,10 @@ const AccountSecurityLoginMethods = ({
             <li className={styles.rowItem} key={keyValue}>
               <button
                 className={styles.rowButton}
-                onClick={handleRowButtonClick}
+                type="button"
+                onClick={handleOpenModal}
+                aria-haspopup="dialog"
+                aria-expanded={isModalOpen}
               >
                 <div className={styles.rowInfo}>
                   <span className={styles.rowLabel}>{method.name}</span>
@@ -74,7 +78,13 @@ const AccountSecurityLoginMethods = ({
           );
         })}
       </ul>
-      {isVisible && passwordAction}
+      <AnimatePresence>
+        {isModalOpen &&
+          passwordAction({
+            onClose: handleCloseModal,
+            modalRootRef,
+          })}
+      </AnimatePresence>
     </section>
   );
 };
