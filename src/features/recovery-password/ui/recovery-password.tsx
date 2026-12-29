@@ -2,6 +2,11 @@
 
 import { cn } from "@/shared/lib";
 import { Button, Heading, Input, Modal } from "@/shared/ui";
+import {
+  recoveryPasswordTitle,
+  recoveryPasswordDescription,
+  recoveryPasswordButtonText,
+} from "../lib";
 
 type RecoveryPasswordProps = {
   onClose: () => void;
@@ -39,8 +44,6 @@ const styles = {
     "text-base font-medium leading-middle text-white",
     "outline-hidden placeholder:text-white-40 input-interactive",
   ),
-
-  // submit: cn("md:max-w-[unset] 3xl:max-w-[unset]", "button-interactive_fill"),
   submit: cn(
     "md:max-w-[unset] 3xl:max-w-[unset]",
     "mt-[10px] md:mt-[20px] pb-[15px] pt-[14px]",
@@ -62,12 +65,9 @@ const RecoveryPassword = ({ onClose, modalRootRef }: RecoveryPasswordProps) => {
         <Heading
           className={styles.title}
           level="h2"
-          title="Восстановление пароля"
+          title={recoveryPasswordTitle}
         />
-        <p className={styles.description}>
-          Введите электронную почту или номер телефона, указанные при
-          регистрации
-        </p>
+        <p className={styles.description}>{recoveryPasswordDescription}</p>
         <form className={styles.form} onSubmit={(e) => e.preventDefault()}>
           <Input
             id="recovery-password-contact"
@@ -80,7 +80,7 @@ const RecoveryPassword = ({ onClose, modalRootRef }: RecoveryPasswordProps) => {
             inputClass={styles.input}
           />
           <Button className={styles.submit} type="submit">
-            Получить код
+            <span>{recoveryPasswordButtonText}</span>
           </Button>
         </form>
       </div>
