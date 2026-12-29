@@ -1,4 +1,5 @@
 ﻿"use client";
+
 import { useCurrentUser, emptyUserData } from "@/entities/user";
 import { cn } from "@/shared/lib";
 import { Heading } from "@/shared/ui";
